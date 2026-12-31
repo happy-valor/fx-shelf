@@ -47,6 +47,7 @@ export { default as SpringDrawerHandle } from './effects/spring-drawer-handle/Sp
 export { default as StaggerList } from './effects/stagger-list/StaggerList.vue'
 export { default as StickyStack } from './effects/sticky-stack/StickyStack.vue'
 export { default as StretchArrow } from './effects/stretch-arrow/StretchArrow.vue'
+export { default as TextMaskReveal } from './effects/text-mask-reveal/TextMaskReveal.vue'
 export { default as TextScramble } from './effects/text-scramble/TextScramble.vue'
 export { default as TiltCard } from './effects/tilt-card/TiltCard.vue'
 export { default as TypewriterText } from './effects/typewriter-text/TypewriterText.vue'

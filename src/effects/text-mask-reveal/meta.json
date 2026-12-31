@@ -1,0 +1,51 @@
+{
+  "slug": "text-mask-reveal",
+  "name": "TextMaskReveal",
+  "title": "逐行遮罩揭示",
+  "category": "文字",
+  "trigger": "mount",
+  "summary": "挂载后每行文字从遮罩下缘升起，依次显示，可循环演示。",
+  "props": [
+    {
+      "name": "lines",
+      "type": "string[]",
+      "default": "[\"正在同步\", \"3 个文件\", \"已保存\"]",
+      "desc": "要逐行揭示的文字，数组每项是一行。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "650",
+      "desc": "每行从遮罩下升到到位的毫秒数。"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "90",
+      "desc": "相邻两行开始动画的间隔毫秒数。"
+    },
+    {
+      "name": "hold",
+      "type": "number",
+      "default": "1200",
+      "desc": "全部行揭示后停留多久再退场或结束。"
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": "true",
+      "desc": "是否循环演示；关闭后只播放一次并停在最终状态。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Line Mask Reveal（逐行遮罩揭示）",
+    "prompt": "文本列表用 Line Mask Reveal：挂载后每行在遮罩内从下移 110% 升到 0，每行 650ms，ease-out，相邻行错开 90ms；到位后停留 1200ms，循环时倒序错开 90ms 退场，退场 ease-in，退场后重播，不循环则停在最终状态。减弱动态直接显示；位移只按行高，不加缩放、模糊。"
+  }
+}
