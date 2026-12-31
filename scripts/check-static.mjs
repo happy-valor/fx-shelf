@@ -15,6 +15,8 @@ const BANNED = [
   [/\b(localStorage|sessionStorage|indexedDB|document\.cookie)\b/, '不许存数据'],
   [/<\s*(iframe|object|embed|link|base)\b/i, '不许内嵌外部内容'],
   [/@import\b/, '不许 @import 样式'],
+  [/\bconsole\s*\./, '不许留 console 输出'],
+  [/(^|[\s;{])color:\s*var\(--fx-line\b/m, '--fx-line 太淡，不能当文字色，用 color-mix 把 --fx-ink 调淡'],
   [/<\s*teleport\b/i, '不许用 Teleport，浮层放在组件自己里面'],
   [/transition:\s*all\b/, 'transition 要写明属性，不许 all'],
 ]
