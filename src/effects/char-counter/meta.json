@@ -1,0 +1,51 @@
+{
+  "slug": "char-counter",
+  "name": "CharCounterRing",
+  "title": "字数环",
+  "category": "表单",
+  "trigger": "type",
+  "summary": "输入时右下角圆环随字数顺时针填充，接近上限时由强调色转为文字色。",
+  "props": [
+    {
+      "name": "max",
+      "type": "number",
+      "default": "140",
+      "desc": "最大字数，决定圆环满圈对应的字符数。"
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": "0.75",
+      "desc": "触发变色的比例，取值 0 到 1。"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "36",
+      "desc": "圆环直径，单位 px。"
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "default": "3",
+      "desc": "圆环线宽，单位 px。"
+    },
+    {
+      "name": "transitionMs",
+      "type": "number",
+      "default": "180",
+      "desc": "弧长变化时长，单位 ms。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Progress Ring（进度环）",
+    "prompt": "输入框右下角字数限制用 Progress Ring：输入时从顶部顺时针填充，弧长随字数/140变化，180ms cubic-bezier(0.22,1,0.36,1)；到 75% 后描边由强调色转文字色，200ms ease；停止后停在当前比例，满 140 闭合。减弱动态时取消过渡直接更新；不要加旋转、缩放、发光，环保持 36px、线宽 3px。"
+  }
+}
