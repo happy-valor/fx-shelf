@@ -1,0 +1,51 @@
+
+.fx-spec[data-v-048101bf] {
+  position: relative;
+  max-width: 100%;
+  padding: 20px 44px;
+  border: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 70%, var(--fx-surface, #fff));
+  border-radius: 14px;
+  /* 抛光金属底：上下两层深浅都从文字色和底色混出来 */
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--fx-surface, #fff) 16%, var(--fx-ink, #16181d)), var(--fx-ink, #16181d)),
+    var(--fx-ink, #16181d);
+  color: var(--fx-surface, #fff);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fx-surface, #fff) 22%, transparent),
+    0 6px 16px rgb(0 0 0 / 0.22);
+}
+.fx-spec__band[data-v-048101bf] {
+  position: absolute;
+  top: var(--fx-spec-y, 38%);
+  left: var(--fx-spec-x, 50%);
+  width: calc(var(--fx-spec-w, 0.28) * 100%);
+  height: 220%;
+  transform: translate(-50%, -50%) rotate(var(--fx-spec-tilt, 0deg));
+  /* 高光只用底色调亮的浅色，不引入第二种颜色 */
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--fx-surface, #fff) 88%, transparent) 50%, transparent 100%);
+  mask: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent);
+  opacity: calc(var(--fx-spec-int, 0.45) * var(--fx-spec-str, 0.35) * var(--fx-spec-dim, 1));
+  pointer-events: none;
+}
+.fx-spec__label[data-v-048101bf] {
+  position: relative;
+}
+.fx-spec[data-v-048101bf]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-spec[data-v-048101bf]:disabled {
+  --fx-spec-dim: 0.5;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-spec__band[data-v-048101bf] {
+    /* 阻尼跟随已由 JS 关掉，这里确保没有任何过渡让静止的高光看起来在动 */
+    transition: none;
+}
+}
