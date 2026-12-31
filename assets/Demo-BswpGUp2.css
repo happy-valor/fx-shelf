@@ -1,0 +1,65 @@
+
+.fx-ccr[data-v-d957fc2d] {
+  position: relative;
+  display: inline-block;
+  width: min(300px, 100%);
+}
+.fx-ccr__input[data-v-d957fc2d] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px calc(var(--fx-ccr-gutter, 52px)) 10px 14px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+}
+.fx-ccr__input[data-v-d957fc2d]::placeholder {
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}
+.fx-ccr__input[data-v-d957fc2d]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+.fx-ccr__ring[data-v-d957fc2d] {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+}
+.fx-ccr__svg[data-v-d957fc2d] {
+  position: absolute;
+  inset: 0;
+}
+.fx-ccr__track[data-v-d957fc2d] {
+  stroke: var(--fx-line, #d9dce1);
+}
+.fx-ccr__progress[data-v-d957fc2d] {
+  stroke: var(--fx-accent, #e5482d);
+  stroke-linecap: round;
+  transition-property: stroke-dashoffset, stroke;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease;
+  /* 弧长按 transitionMs（内联变量传入），颜色固定 200ms */
+  transition-duration: var(--fx-ccr-arc-ms, 180ms), 200ms;
+}
+.fx-ccr__ring.is-warn .fx-ccr__progress[data-v-d957fc2d] {
+  stroke: var(--fx-ink, #16181d);
+}
+.fx-ccr__count[data-v-d957fc2d] {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fx-ink, #16181d);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-ccr__progress[data-v-d957fc2d] {
+    transition: none;
+}
+}
+
+.demo[data-v-1d2e18d3] {
+  display: grid;
+  place-items: center;
+  width: min(320px, 100%);
+}

@@ -1,0 +1,101 @@
+
+.fx-tag[data-v-bfad1d14] {
+  --fx-tag-h: 34px;
+  width: min(340px, 100%);
+  display: grid;
+  gap: calc(var(--fx-tag-gap) + 4px);
+  color: var(--fx-ink, #16181d);
+}
+.fx-tag__row[data-v-bfad1d14] {
+  display: flex;
+  gap: var(--fx-tag-gap);
+}
+.fx-tag__input[data-v-bfad1d14] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--fx-tag-h);
+  padding: 0 12px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+}
+.fx-tag__input[data-v-bfad1d14]::placeholder {
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 55%, transparent);
+}
+.fx-tag__add[data-v-bfad1d14] {
+  height: var(--fx-tag-h);
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fx-accent, #e5482d);
+  color: var(--fx-surface, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fx-tag__add[data-v-bfad1d14]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.fx-tag__list[data-v-bfad1d14] {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  /* 空列表也留两行高度：删到只剩一两枚时，上面的输入框和按钮不跟着上下跳 */
+  min-height: calc(var(--fx-tag-h) * 2 + var(--fx-tag-gap));
+}
+.fx-tag__chip[data-v-bfad1d14] {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--fx-tag-h);
+  padding: 0 6px 0 14px;
+  margin: 0 var(--fx-tag-gap) var(--fx-tag-gap) 0;
+  border: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 14%, var(--fx-surface, #fff));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 6%, var(--fx-surface, #fff));
+  transform-origin: left center;
+  overflow: hidden;
+}
+.fx-tag__chip.is-leaving[data-v-bfad1d14] {
+  position: absolute;
+  margin: 0;
+}
+.fx-tag__text[data-v-bfad1d14] {
+  max-width: 120px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.fx-tag__del[data-v-bfad1d14] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.fx-tag__del[data-v-bfad1d14]:hover {
+  color: var(--fx-ink, #16181d);
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 10%, transparent);
+}
+.fx-tag__input[data-v-bfad1d14]:focus-visible,
+.fx-tag__add[data-v-bfad1d14]:focus-visible,
+.fx-tag__del[data-v-bfad1d14]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-tag__del[data-v-bfad1d14] {
+    transition: none;
+}
+}

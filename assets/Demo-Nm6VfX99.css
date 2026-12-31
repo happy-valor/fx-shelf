@@ -1,0 +1,167 @@
+
+.fx-starsr[data-v-f12f3ba3] {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  color: var(--fx-ink, #16181d);
+}
+.fx-starsr__star[data-v-f12f3ba3] {
+  flex: 1 1 0;
+  min-width: 28px; /* 窄容器里热区下限，避免误点 */
+  max-width: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fx-starsr__star[data-v-f12f3ba3]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.fx-starsr__star[data-v-f12f3ba3]:disabled {
+  cursor: not-allowed;
+}
+.fx-starsr__body[data-v-f12f3ba3] {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fx-starsr__base[data-v-f12f3ba3],
+.fx-starsr__fill[data-v-f12f3ba3] {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+}
+.fx-starsr__base path[data-v-f12f3ba3] {
+  fill: var(--fx-surface, #fff);
+  stroke: var(--fx-line, #d9dce1);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.fx-starsr__star:disabled .fx-starsr__base path[data-v-f12f3ba3] {
+  /* 禁用时线条色向底色掺，对比降低 */
+  stroke: color-mix(in srgb, var(--fx-line, #d9dce1) 55%, var(--fx-surface, #fff));
+}
+.fx-starsr__fill[data-v-f12f3ba3] {
+  transform: scale(0.15);
+  opacity: 0;
+  transform-origin: 50% 50%;
+}
+.fx-starsr__fill path[data-v-f12f3ba3] {
+  fill: var(--fx-accent, #e5482d);
+}
+.fx-starsr__star.is-on .fx-starsr__fill[data-v-f12f3ba3] {
+  transform: scale(1);
+  opacity: 1;
+}
+.fx-starsr__star.is-on:disabled .fx-starsr__fill[data-v-f12f3ba3] {
+  opacity: 0.55;
+}
+.fx-starsr__ring[data-v-f12f3ba3] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160%; /* 直径 = 星宽 1.6 倍，scale 0 → 1 即扩散到位 */
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  border: 1.5px solid var(--fx-line, #d9dce1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 点亮：实心星从中心扩张；整星前 60% 放大、后 40% 回正 */
+.fx-starsr__star.is-light .fx-starsr__fill[data-v-f12f3ba3] {
+  animation: fx-starsr-light-f12f3ba3 var(--dur, 260ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both;
+}
+.fx-starsr__star.is-light .fx-starsr__body[data-v-f12f3ba3] {
+  animation: fx-starsr-pop-f12f3ba3 var(--dur, 260ms) ease-out var(--d, 0ms) both;
+}
+@keyframes fx-starsr-light-f12f3ba3 {
+0% { transform: scale(0.15); opacity: 0;
+}
+12% { transform: scale(0.24); opacity: 1;
+}
+100% { transform: scale(1); opacity: 1;
+}
+}
+@keyframes fx-starsr-pop-f12f3ba3 {
+0% { transform: scale(1);
+}
+60% { transform: scale(1.1);
+}
+100% { transform: scale(1);
+}
+}
+
+/* 熄灭：实心星向中心收缩；整星轻微缩小 */
+.fx-starsr__star.is-dim .fx-starsr__fill[data-v-f12f3ba3] {
+  animation: fx-starsr-dim-f12f3ba3 var(--dur, 260ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both;
+}
+.fx-starsr__star.is-dim .fx-starsr__body[data-v-f12f3ba3] {
+  animation: fx-starsr-shrink-f12f3ba3 var(--dur, 260ms) ease-out var(--d, 0ms) both;
+}
+@keyframes fx-starsr-dim-f12f3ba3 {
+0% { transform: scale(1); opacity: 1;
+}
+88% { transform: scale(0.18); opacity: 1;
+}
+100% { transform: scale(0.15); opacity: 0;
+}
+}
+@keyframes fx-starsr-shrink-f12f3ba3 {
+0% { transform: scale(1);
+}
+60% { transform: scale(0.92);
+}
+100% { transform: scale(1);
+}
+}
+
+/* 点亮瞬间的细圆环，400ms ease-out 淡出 */
+.fx-starsr__star.is-light .fx-starsr__ring[data-v-f12f3ba3] {
+  animation: fx-starsr-ring-f12f3ba3 400ms ease-out var(--d, 0ms) both;
+}
+@keyframes fx-starsr-ring-f12f3ba3 {
+0% { transform: translate(-50%, -50%) scale(0); opacity: 0.35;
+}
+100% { transform: translate(-50%, -50%) scale(1); opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-starsr__fill[data-v-f12f3ba3],
+  .fx-starsr__body[data-v-f12f3ba3],
+  .fx-starsr__ring[data-v-f12f3ba3] {
+    animation: none !important;
+}
+.fx-starsr__ring[data-v-f12f3ba3] {
+    opacity: 0;
+}
+}
+
+.demo[data-v-622112ec] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(320px, 100%);
+  color: var(--fx-ink, #16181d);
+}
+.demo__label[data-v-622112ec] {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.demo__stars[data-v-622112ec] {
+  flex: 1 1 160px;
+}
+.demo__score[data-v-622112ec] {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

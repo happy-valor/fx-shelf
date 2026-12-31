@@ -1,0 +1,59 @@
+
+.fx-rsc[data-v-60b4b25a] {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  width: min(100%, 440px);
+}
+.fx-rsc__frame[data-v-60b4b25a] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  border: 2px solid var(--fx-accent, #e5482d);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 10%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.fx-rsc__card[data-v-60b4b25a] {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.fx-rsc__card[data-v-60b4b25a]:hover {
+  border-color: color-mix(in srgb, var(--fx-ink, #16181d) 40%, var(--fx-line, #d9dce1));
+}
+.fx-rsc__card[data-v-60b4b25a]:active {
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 5%, var(--fx-surface, #fff));
+}
+.fx-rsc__card[data-v-60b4b25a]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+.fx-rsc__label[data-v-60b4b25a] {
+  font-size: 15px;
+  font-weight: 600;
+}
+.fx-rsc__note[data-v-60b4b25a] {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-rsc__card[data-v-60b4b25a] {
+    transition: none;
+}
+}
