@@ -1,0 +1,51 @@
+{
+  "slug": "drag-reorder",
+  "name": "DragReorder",
+  "title": "拖放排序",
+  "category": "列表",
+  "trigger": "drag",
+  "summary": "按住列表行拖动时，被拖行浮起跟随指针，其他行实时让位，松手后落位到新顺序。",
+  "props": [
+    {
+      "name": "items",
+      "type": "string[]",
+      "default": "['整理需求', '确认方案', '安排评审']",
+      "desc": "列表行文字内容，按数组顺序显示"
+    },
+    {
+      "name": "itemHeight",
+      "type": "number",
+      "default": "48",
+      "desc": "每行高度，单位 px"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "8",
+      "desc": "行与行之间的间距，单位 px"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "180",
+      "desc": "让位和落位动画时长，单位 ms"
+    },
+    {
+      "name": "liftScale",
+      "type": "number",
+      "default": "1.02",
+      "desc": "拖拽行浮起时的缩放比例"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Drag and Drop Reorder（拖放排序）",
+    "prompt": "列表行用 Drag and Drop Reorder：按住超过 4px 后拖拽，被拖行浮起缩放 1.02 并跟指针；其他行按 48px 高、8px 距实时让位，让位和落位均用 180ms 缓出，松手落位新顺序。减弱动态时取消过渡和缩放，直接显示新顺序；浮起别超 1.02，拖拽行不加过渡。"
+  }
+}
