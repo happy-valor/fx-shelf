@@ -1,0 +1,51 @@
+{
+  "slug": "orbit-loader",
+  "name": "OrbitLoader",
+  "title": "轨道加载",
+  "category": "加载",
+  "trigger": "loop",
+  "summary": "一个强调色小点沿椭圆轨道绕中心转，近端快而大、远端慢而小。",
+  "props": [
+    {
+      "name": "radiusX",
+      "type": "number",
+      "default": "28",
+      "desc": "椭圆长轴半径，决定轨道左右宽度"
+    },
+    {
+      "name": "radiusY",
+      "type": "number",
+      "default": "12",
+      "desc": "椭圆短轴半径，决定轨道上下深度"
+    },
+    {
+      "name": "period",
+      "type": "number",
+      "default": "1800",
+      "desc": "小点平均绕一圈的时间，单位毫秒"
+    },
+    {
+      "name": "speedRatio",
+      "type": "number",
+      "default": "2.6",
+      "desc": "近端最大角速度相对远端角速度的倍数"
+    },
+    {
+      "name": "dotCount",
+      "type": "number",
+      "default": "1",
+      "desc": "轨道上的小点数量，1 到 5"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Orbit Loader（轨道加载器）",
+    "prompt": "加载指示器用 Orbit Loader：1 个 8px 强调色小点沿 28×12 椭圆轨道循环，1800ms 一圈；近端快 2.6 倍，缩放 1→0.55、透明度 1→0.6，带 70/140ms 残影。结束 240ms 缓出收进中心、缩到 0.4 淡出。减弱动态时停在下半轨近端，隐藏残影；残影最多两层，轨道别过大。"
+  }
+}
