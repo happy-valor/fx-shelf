@@ -1,0 +1,51 @@
+{
+  "slug": "star-rating",
+  "name": "StarRating",
+  "title": "星级评分",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击某颗星时，从第一颗到该颗依次点亮；取消或降低评分时从右向左依次熄灭。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "number",
+      "default": "0",
+      "desc": "当前评分，范围 0 到 maxStars；点击后通过 update:modelValue 通知父级。"
+    },
+    {
+      "name": "maxStars",
+      "type": "number",
+      "default": "5",
+      "desc": "星星数量。"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "70",
+      "desc": "相邻星点亮或熄灭之间的延迟毫秒数。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "260",
+      "desc": "单颗星点亮或熄灭动画的持续毫秒数。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用：不响应点击，星形描边降低对比。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Star Rating Animation（星级评分动画）",
+    "prompt": "星级评分用 Star Rating Animation：点击某颗星时，从第一颗到该颗依次点亮，每颗实心星从 0.15 扩到 1、整星放大到 1.1 再回正，单颗 260ms，cubic-bezier(0.2,0.8,0.2,1)，相邻延迟 70ms，并有一圈细环 400ms 淡出；降低或取消时从右向左依次收缩熄灭。减弱动态时只切换颜色、不延迟不扩散；缩放别超过 1.1，圆环透明度最高 0.35。"
+  }
+}
