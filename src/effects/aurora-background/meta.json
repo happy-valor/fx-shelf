@@ -1,0 +1,51 @@
+{
+  "slug": "aurora-background",
+  "name": "AuroraBackground",
+  "title": "极光背景",
+  "category": "背景",
+  "trigger": "loop",
+  "summary": "深色背景上出现两三层柔和垂落的极光幕，上缘亮、向下化开，并像帘子一样缓慢横向波动。",
+  "props": [
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "desc": "极光循环速度倍率，数值越大波动越快。"
+    },
+    {
+      "name": "layers",
+      "type": "number",
+      "default": "3",
+      "desc": "极光幕层数，建议 2～4 层，层数越多越厚重。"
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.7",
+      "desc": "极光整体亮度和不透明度，用于控制背景是否抢过前景文字。"
+    },
+    {
+      "name": "hueSpread",
+      "type": "number",
+      "default": "0.22",
+      "desc": "从强调色向邻近色相偏移的幅度，越大极光颜色越丰富。"
+    },
+    {
+      "name": "softness",
+      "type": "number",
+      "default": "0.6",
+      "desc": "光幕边缘柔和程度，越大越像雾状极光，越小越接近清晰光带。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Aurora Background（极光背景）",
+    "prompt": "Hero背景用Aurora Background：深色底叠3层光幕，上缘探出10%、高65%，向下透明；18s正弦横移，幅度12%宽，窄于480px收至9%，scaleY±8%、亮度±10%，模糊30px，循环。减弱动态或速度0时冻结回中心。约束：亮度0.7，低对比压0.45，中央遮罩保文字可读，勿加粒子闪烁。"
+  }
+}
