@@ -1,0 +1,57 @@
+{
+  "slug": "confetti-burst",
+  "name": "ConfettiBurst",
+  "title": "纸屑庆祝",
+  "category": "反馈",
+  "trigger": "click",
+  "summary": "点击完成按钮后，少量纸屑从按钮上缘喷出并落下消失。",
+  "props": [
+    {
+      "name": "particleCount",
+      "type": "number",
+      "default": "18",
+      "desc": "一次点击生成的纸屑数量，建议 8–30。"
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": "70",
+      "desc": "纸屑初始散开的总角度，单位为度。"
+    },
+    {
+      "name": "fallDistance",
+      "type": "number",
+      "default": "88",
+      "desc": "纸屑从按钮上缘到最终落点的竖直距离，单位为 px。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "950",
+      "desc": "单片纸屑从喷出到淡出移除的总时长，单位为 ms。"
+    },
+    {
+      "name": "hueSpread",
+      "type": "number",
+      "default": "24",
+      "desc": "彩色纸屑相对强调色允许的最大色相偏移，单位为度。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用按钮，点击不生成纸屑。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Confetti Burst（纸屑迸发）",
+    "prompt": "完成按钮用 Confetti Burst：点击后从按钮上缘 70% 宽度处喷出 18 片纸屑，散开 70°，先上抛 31px 再落到 88px，950ms 后淡出移除；起抛缓出、下落缓入。禁用不生成；减弱动态只出 4 片、450ms 淡出，同屏最多 48 片，连点移除最早，别盖住按钮文字。"
+  }
+}
