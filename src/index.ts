@@ -78,6 +78,7 @@ export { default as ScrollProgress } from './effects/scroll-progress/ScrollProgr
 export { default as ScrollScrubChart } from './effects/scroll-scrub-chart/ScrollScrubChart.vue'
 export { default as ScrollytellingSteps } from './effects/scrollytelling-steps/ScrollytellingSteps.vue'
 export { default as SearchExpand } from './effects/search-expand/SearchExpand.vue'
+export { default as SendButton } from './effects/send-button/SendButton.vue'
 export { default as ShakeError } from './effects/shake-error/ShakeError.vue'
 export { default as SharedElementCard } from './effects/shared-element/SharedElementCard.vue'
 export { default as ShineButton } from './effects/shine-button/ShineButton.vue'

@@ -1,0 +1,45 @@
+{
+  "slug": "send-button",
+  "name": "SendButton",
+  "title": "纸飞机发送",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击发送按钮时，纸飞机图标从按钮右侧飞出，再从左侧飞回原位。",
+  "props": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "纸飞机飞出或返回的单段动画时长，单位毫秒"
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": "120",
+      "desc": "纸飞机飞出和返回的位移距离，单位像素"
+    },
+    {
+      "name": "returnDelay",
+      "type": "number",
+      "default": "120",
+      "desc": "纸飞机完全飞出后，开始从另一侧返回前的等待时间，单位毫秒"
+    },
+    {
+      "name": "planeSize",
+      "type": "number",
+      "default": "18",
+      "desc": "纸飞机图标大小，单位像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Paper Plane Send（纸飞机发送）",
+    "prompt": "发送按钮用 Paper Plane Send：点击后纸飞机向右飞120px、上移42px、旋转12°、缩到0.92并淡出，420ms缓出；停120ms后从左下120px、42px、-12°、0.92飞回，420ms缓出，结束后恢复。减弱动态只淡入淡出160ms；位移不超过120px，不要加多余缩放和模糊。"
+  }
+}
