@@ -1,0 +1,51 @@
+{
+  "slug": "stepper-roll",
+  "name": "StepperRoll",
+  "title": "步进数字滚动",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击上下加减按钮时，数字沿按钮方向整体滚过一格。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "number",
+      "default": "1",
+      "desc": "当前数值，支持 v-model"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "desc": "最小值，到达后减按钮禁用"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "99",
+      "desc": "最大值，到达后加按钮禁用"
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "desc": "每次点击增减的步长"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "280",
+      "desc": "数字滚动时长，单位毫秒"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Number Roll（数字滚动）",
+    "prompt": "数字步进器用 Number Roll：点击加减按钮时，当前数字沿按钮方向整体滚过一格，旧值移出、新值从另一侧进入，位移 100%，时长 280ms，缓出曲线；按钮图标同向轻移 2px，窗口宽度同步过渡。连点逐格排队，超过 3 次合并到目标，到 0/99 禁用按钮。减弱动态直接切换；别加缩放模糊，别无限排队。"
+  }
+}
