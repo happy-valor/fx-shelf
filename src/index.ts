@@ -63,6 +63,7 @@ export { default as LayeredShadowCard } from './effects/layered-shadow/LayeredSh
 export { default as LightboxZoom } from './effects/lightbox-zoom/LightboxZoom.vue'
 export { default as LiquidGlassSegmented } from './effects/liquid-glass/LiquidGlassSegmented.vue'
 export { default as LoadingButton } from './effects/loading-button/LoadingButton.vue'
+export { default as LoginCardFlow } from './effects/login-card/LoginCardFlow.vue'
 export { default as MagneticButton } from './effects/magnetic-button/MagneticButton.vue'
 export { default as MarqueeText } from './effects/marquee-text/MarqueeText.vue'
 export { default as MasonryFilter } from './effects/masonry-filter/MasonryFilter.vue'

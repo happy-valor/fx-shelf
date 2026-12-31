@@ -1,0 +1,45 @@
+{
+  "slug": "login-card",
+  "name": "LoginCardFlow",
+  "title": "登录流程卡",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击登录按钮后，按钮进度线、输入框锁定、记住我状态和第三方登录退场按失败或成功联动。",
+  "props": [
+    {
+      "name": "submitDuration",
+      "type": "number",
+      "default": "900",
+      "desc": "登录按钮进度线从左到右的时长，单位毫秒"
+    },
+    {
+      "name": "successHold",
+      "type": "number",
+      "default": "1200",
+      "desc": "成功对勾和完成态停留时长，单位毫秒"
+    },
+    {
+      "name": "errorRecover",
+      "type": "number",
+      "default": "600",
+      "desc": "失败回退和卡片恢复时长，单位毫秒"
+    },
+    {
+      "name": "motionScale",
+      "type": "number",
+      "default": "1",
+      "desc": "位移、缩放、退开幅度倍率，0 表示只切换状态"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Async Button（异步按钮）",
+    "prompt": "登录卡片用 Async Button：点击登录按钮后，进度线900ms缓入缓出展开，输入框锁定、记住我未选框缩0.88、第三方按钮外移6px；成功对勾360ms ease-out画出并停1200ms，失败卡片320ms抖动、进度线600ms ease-in回退。减弱动态只切状态；抖动与退场克制，不超过12px。"
+  }
+}
