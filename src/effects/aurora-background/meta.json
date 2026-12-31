@@ -1,0 +1,51 @@
+{
+  "slug": "aurora-background",
+  "name": "AuroraBackground",
+  "title": "极光背景",
+  "category": "背景",
+  "trigger": "loop",
+  "summary": "三四条细长斜向光带在底色上缓慢起伏，色相从强调色向两侧拉开。",
+  "props": [
+    {
+      "name": "bands",
+      "type": "number",
+      "default": "3",
+      "desc": "光带数量；3 条最清楚，5 条更密，超过 5 容易糊成一片。"
+    },
+    {
+      "name": "hueSpread",
+      "type": "number",
+      "default": "160",
+      "desc": "总色相跨度，单位度；120 起才有极光分离感。"
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "desc": "速度倍率；1 表示主周期 16 秒，0 暂停。"
+    },
+    {
+      "name": "wave",
+      "type": "number",
+      "default": "1",
+      "desc": "起伏幅度倍率；0 只平移，1 是默认，1.5 更明显。"
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "0.55",
+      "desc": "光带透明度；0.55 可保证中央文字可读。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Aurora Background（极光背景）",
+    "prompt": "页面 Hero 背景用 Aurora Background：3 条斜向光带循环，色相从强调色两侧拉开 160°，透明度 0.55。各带错相，主周期 16 秒，横移 ±10% 宽、纵移 ±4% 高、旋转 -12°±2°，正弦曲线，离开视口暂停。减弱动态时停止循环，保留静态光带；别超过 5 条，透明度别高于 0.55。"
+  }
+}
