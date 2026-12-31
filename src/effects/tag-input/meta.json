@@ -1,0 +1,57 @@
+{
+  "slug": "tag-input",
+  "name": "TagInput",
+  "title": "标签增删",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击添加或删除标签时，新标签从末尾展开出现，被删标签收拢消失，其余标签平滑补位。",
+  "props": [
+    {
+      "name": "maxTags",
+      "type": "number",
+      "default": "8",
+      "desc": "最多允许添加的标签数量，达到上限后添加按钮禁用。"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "8",
+      "desc": "标签之间的间距，新增和删除补位时保持该间距。"
+    },
+    {
+      "name": "enterDuration",
+      "type": "number",
+      "default": "240",
+      "desc": "新增标签展开出现所需时长，单位毫秒。"
+    },
+    {
+      "name": "exitDuration",
+      "type": "number",
+      "default": "180",
+      "desc": "删除标签收拢消失所需时长，单位毫秒。"
+    },
+    {
+      "name": "initialTags",
+      "type": "string[]",
+      "default": "[]",
+      "desc": "初始标签列表。"
+    },
+    {
+      "name": "initialDraft",
+      "type": "string",
+      "default": "''",
+      "desc": "输入框初始内容。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "FLIP Animation（FLIP 动画）",
+    "prompt": "标签输入区的 Chip 列表用 FLIP Animation：点击添加时末尾标签从 0 宽展开到实际宽，间距补到 8px，240ms ease-out，文字延迟 120ms 淡入；点击删除时被删标签 180ms ease-in 收拢到 0 宽并缩到 0.82，结束后移除，其余标签 260ms cubic-bezier(0.2,0.8,0.2,1) 补位归位。减弱动态直接增删；补位别加弹跳过冲，缩放不超过 0.82。"
+  }
+}
