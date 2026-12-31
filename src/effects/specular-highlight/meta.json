@@ -1,0 +1,51 @@
+{
+  "slug": "specular-highlight",
+  "name": "SpecularHighlightButton",
+  "title": "镜面高光",
+  "category": "按钮",
+  "trigger": "move",
+  "summary": "按钮表面有一条金属高光随指针移动而滑动、倾斜，停下后缓慢回到默认位置。",
+  "props": [
+    {
+      "name": "damping",
+      "type": "number",
+      "default": "0.14",
+      "desc": "高光跟随指针的阻尼系数，越大移动越慢、越有惯性。"
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "12",
+      "desc": "高光随指针左右倾斜的最大角度，单位为 deg。"
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "0.28",
+      "desc": "高光带宽度占按钮宽度的比例。"
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.45",
+      "desc": "高光峰值强度，0 到 1。"
+    },
+    {
+      "name": "idleReturn",
+      "type": "number",
+      "default": "420",
+      "desc": "指针离开后高光回到默认状态的时长，单位为 ms。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Specular Highlight（镜面高光）",
+    "prompt": "按钮表面用 Specular Highlight：指针移动时高光带按 0.14 阻尼跟随，倾斜最大 12deg，带宽 28%，峰值强度 45%，离中心越远越暗到边缘 40%；离开后 420ms ease-out 回到中心 50%/38%、0deg、强度 35%。减弱动态时直接定位、无过渡；高光别过亮或过宽。"
+  }
+}
