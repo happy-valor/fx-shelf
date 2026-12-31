@@ -1,0 +1,59 @@
+
+.fx-stagger[data-v-40c5bc4f] {
+  display: grid;
+  gap: 12px;
+  width: min(320px, 100%);
+}
+.fx-stagger__refresh[data-v-40c5bc4f] {
+  justify-self: start;
+  padding: 8px 18px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 999px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-accent, #e5482d);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.fx-stagger__refresh[data-v-40c5bc4f]:hover {
+  border-color: color-mix(in srgb, var(--fx-accent, #e5482d) 50%, var(--fx-line, #d9dce1));
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 8%, var(--fx-surface, #fff));
+}
+.fx-stagger__refresh[data-v-40c5bc4f]:active {
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 16%, var(--fx-surface, #fff));
+}
+.fx-stagger__refresh[data-v-40c5bc4f]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+.fx-stagger__list[data-v-40c5bc4f] {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fx-stagger__item[data-v-40c5bc4f] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font-size: 14px;
+}
+.fx-stagger__empty[data-v-40c5bc4f] {
+  margin: 0;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+  font-size: 13px;
+}
+
+.demo[data-v-4ceedc47] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
