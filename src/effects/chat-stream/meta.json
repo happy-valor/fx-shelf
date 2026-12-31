@@ -1,0 +1,51 @@
+{
+  "slug": "chat-stream",
+  "name": "ChatStream",
+  "title": "流式回答",
+  "category": "文字",
+  "trigger": "loop",
+  "summary": "助手回复按文字片段逐段淡入，末尾光标跟随闪烁，循环重播。",
+  "props": [
+    {
+      "name": "segments",
+      "type": "string[]",
+      "default": "[\"正在整理答案：\", \"先确认问题，\", \"再给出三条建议。\"]",
+      "desc": "按顺序逐段出现的文字片段。"
+    },
+    {
+      "name": "enterDuration",
+      "type": "number",
+      "default": "320",
+      "desc": "每段淡入上移时长，单位 ms。"
+    },
+    {
+      "name": "segmentDelay",
+      "type": "number",
+      "default": "160",
+      "desc": "两段开始出现之间的间隔，单位 ms。"
+    },
+    {
+      "name": "holdDuration",
+      "type": "number",
+      "default": "1200",
+      "desc": "全部出现后保持时长，单位 ms。"
+    },
+    {
+      "name": "cursorBlink",
+      "type": "number",
+      "default": "1000",
+      "desc": "光标闪烁周期，单位 ms；0 表示常亮。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Streaming Text Reveal（流式文字揭示）",
+    "prompt": "回答区用 Streaming Text Reveal：循环时片段按序淡入上移8px，320ms，间隔160ms，ease-out；光标跟随末段末尾，1000ms闪烁，全显后保持1200ms，淡出上移6px 192ms，停300ms重播。减弱动态直接全显、光标常亮；别调快闪烁，别让光标滑回起点。"
+  }
+}
