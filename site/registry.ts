@@ -8,6 +8,8 @@ export interface Effect {
   trigger: 'move' | 'hover' | 'click' | 'scroll' | 'type' | 'drag' | 'press' | 'loop' | 'mount'
   summary: string
   props: { name: string; type: string; default: string; desc: string }[]
+  /** 描述词：术语，加一段能直接贴给 AI 的话 */
+  vibe?: { term: string; prompt: string }
   source: { title: string; url: string; license: string }
   author: string
   added: string

@@ -1,30 +1,17 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import { useCopy } from '../useCopy'
 
-const props = defineProps<{ code: string; label: string }>()
-const state = ref('复制')
-let timer: ReturnType<typeof setTimeout> | undefined
-
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(props.code)
-    state.value = '已复制'
-  } catch {
-    state.value = '复制失败，请手动选中'
-  }
-  clearTimeout(timer)
-  timer = setTimeout(() => (state.value = '复制'), 1600)
-}
-onBeforeUnmount(() => clearTimeout(timer))
+defineProps<{ code: string; label: string; wrap?: boolean }>()
+const { label: state, copy } = useCopy('复制')
 </script>
 
 <template>
   <figure>
     <figcaption>
       <span>{{ label }}</span>
-      <button type="button" @click="copy">{{ state }}</button>
+      <button type="button" @click="copy(code)">{{ state }}</button>
     </figcaption>
-    <pre tabindex="0"><code>{{ code.trim() }}</code></pre>
+    <pre tabindex="0" :class="{ wrap }"><code>{{ code.trim() }}</code></pre>
   </figure>
 </template>
 
@@ -55,5 +42,12 @@ pre {
   margin: 0;
   padding: 14px;
   overflow: auto;
+}
+.wrap {
+  font: inherit;
+  white-space: pre-wrap;
+}
+.wrap code {
+  font: inherit;
 }
 </style>

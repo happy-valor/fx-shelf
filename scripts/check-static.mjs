@@ -58,6 +58,7 @@ function checkMeta(m, slug, errs) {
   if (!TRIGGERS.includes(m.trigger)) errs.push(`meta.trigger 只能是：${TRIGGERS.join('、')}`)
   if (!/^\d{4}-\d\d-\d\d$/.test(m.added ?? '')) errs.push('meta.added 要写成 YYYY-MM-DD')
   if (!m.source || typeof m.source.url !== 'string' || (m.source.url && !/^https:\/\//.test(m.source.url))) errs.push('meta.source.url 要是 https 网址或空字符串')
+  if (m.vibe && (!/^[^（）]+（[^（）]+）$/.test(m.vibe.term ?? '') || !(m.vibe.prompt?.length >= 50 && m.vibe.prompt.length <= 220))) errs.push('meta.vibe 要有「英文术语（中文译名）」和 50～220 字的描述词')
   if (!Array.isArray(m.props) || m.props.some((p) => ['name', 'type', 'default', 'desc'].some((k) => typeof p?.[k] !== 'string'))) errs.push('meta.props 每项要有 name/type/default/desc 四个字符串')
 }
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { effects, triggerText } from '../registry'
-import LiveStage from './LiveStage.vue'
+import { effects } from '../registry'
+import EffectCard from './EffectCard.vue'
 
 const query = ref('')
 const category = ref('')
@@ -14,14 +14,14 @@ const shown = computed(() => {
   return effects.filter(
     (e) =>
       (!category.value || e.category === category.value) &&
-      (!q || `${e.title} ${e.name} ${e.slug} ${e.summary}`.toLowerCase().includes(q)),
+      (!q || `${e.title} ${e.name} ${e.slug} ${e.summary} ${e.vibe?.term ?? ''}`.toLowerCase().includes(q)),
   )
 })
 </script>
 
 <template>
   <div class="tools">
-    <input v-model="query" type="search" placeholder="搜名字或描述" aria-label="搜索效果" />
+    <input v-model="query" type="search" placeholder="搜名字、术语或描述" aria-label="搜索效果" />
     <button type="button" :aria-pressed="!category" @click="category = ''">全部</button>
     <button
       v-for="c in categories"
@@ -35,14 +35,7 @@ const shown = computed(() => {
   </div>
 
   <ul v-if="shown.length" class="grid">
-    <li v-for="e in shown" :key="e.slug" class="item">
-      <LiveStage :slug="e.slug" class="stage" />
-      <a :href="`#/e/${e.slug}`" class="label">
-        <strong>{{ e.title }}</strong>
-        <span class="how">{{ triggerText[e.trigger] }}</span>
-        <span class="sum">{{ e.summary }}</span>
-      </a>
-    </li>
+    <EffectCard v-for="e in shown" :key="e.slug" :effect="e" />
   </ul>
   <p v-else class="none">没有匹配的效果，换个词或点「全部」。</p>
 </template>
@@ -86,38 +79,7 @@ small {
   padding: 0;
   list-style: none;
 }
-.item {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--fx-surface);
-}
-.stage {
-  height: 240px;
-}
-.label {
-  display: grid;
-  flex: 1;
-  grid-template-columns: 1fr auto;
-  align-content: start;
-  gap: 2px 12px;
-  padding: 12px 16px 14px;
-  border-top: 1px solid var(--fx-line);
-  text-decoration: none;
-}
-.label:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.how,
-.sum,
 .none {
   color: var(--muted);
-  font-size: 13px;
-}
-.sum {
-  grid-column: 1 / -1;
 }
 </style>

@@ -30,6 +30,12 @@ onMounted(async () => {
     <span class="how">{{ triggerText[effect.trigger] }}看效果</span>
   </div>
 
+  <section v-if="effect.vibe">
+    <h2>描述词</h2>
+    <p class="note">贴给任何 AI 编程助手，不用这个库也能做出差不多的效果。</p>
+    <CodeBlock :code="effect.vibe.prompt" :label="effect.vibe.term" wrap />
+  </section>
+
   <div class="cols">
     <CodeBlock :code="install" label="装包使用" />
     <CodeBlock :code="demo" label="示例写法" />
