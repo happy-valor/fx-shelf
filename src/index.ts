@@ -21,3 +21,4 @@ export { default as SpecularHighlightButton } from './effects/specular-highlight
 export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'
 export { default as StaggerList } from './effects/stagger-list/StaggerList.vue'
 export { default as StretchArrow } from './effects/stretch-arrow/StretchArrow.vue'
+export { default as TiltCard } from './effects/tilt-card/TiltCard.vue'

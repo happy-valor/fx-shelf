@@ -1,0 +1,45 @@
+{
+  "slug": "tilt-card",
+  "name": "TiltCard",
+  "title": "立体倾斜卡",
+  "category": "卡片",
+  "trigger": "move",
+  "summary": "指针在卡片上移动时，卡片按指针位置立体倾斜，标题和正文分层浮起，离开后回平。",
+  "props": [
+    {
+      "name": "maxTilt",
+      "type": "number",
+      "default": "10",
+      "desc": "最大倾斜角度，单位度；数值越大立体感越强，但文字可读性下降。"
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "24",
+      "desc": "内容分层浮起距离，单位 px；控制标题、正文、强调线之间的前后距离。"
+    },
+    {
+      "name": "perspective",
+      "type": "number",
+      "default": "900",
+      "desc": "3D 透视距离，单位 px；越小倾斜越夸张，越大越平缓。"
+    },
+    {
+      "name": "resetDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "指针离开后卡片回平所需时间，单位 ms。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "3D Tilt Card（3D 倾斜卡片）",
+    "prompt": "卡片用3D Tilt Card：指针进入并移动时，卡片按指针位置绕X/Y轴倾斜，最大10°，透视900px；标题、正文、强调线分别浮起24px、10.8px、16.8px。离开后420ms用cubic-bezier(0.22,1,0.36,1)回平。触屏和减弱动态不触发，倾斜不超过10°，浮起不超过24px。"
+  }
+}
