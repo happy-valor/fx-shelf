@@ -1,0 +1,41 @@
+{
+  "slug": "checkbox-tick",
+  "name": "CheckboxTick",
+  "title": "勾选框动效",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击复选框时，方框轻微内缩，对勾从左下向右上绘制完成确认。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "boolean",
+      "default": "false",
+      "desc": "复选框是否选中，支持 v-model。"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "20",
+      "desc": "方框边长，单位 px，影响对勾和边框比例。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "180",
+      "desc": "状态切换动画总时长，单位 ms。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用状态，禁用时不播放动画并降低对比度。"
+    }
+  ],
+  "source": {
+    "title": "Ahmad Shadeed：Accessible Checkbox",
+    "url": "https://ishadeed.com/article/accessible-checkbox/",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31"
+}

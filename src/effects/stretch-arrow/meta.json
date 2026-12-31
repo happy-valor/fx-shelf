@@ -1,0 +1,41 @@
+{
+  "slug": "stretch-arrow",
+  "name": "StretchArrow",
+  "title": "箭头拉伸",
+  "category": "导航",
+  "trigger": "hover",
+  "summary": "悬停时箭头横向拉伸，箭头头部轻微内收，离开后平滑恢复。",
+  "props": [
+    {
+      "name": "stretch",
+      "type": "number",
+      "default": "4",
+      "desc": "箭头横向拉伸距离，单位 px，建议 2～8。"
+    },
+    {
+      "name": "squeeze",
+      "type": "number",
+      "default": "0.12",
+      "desc": "箭头头部纵向压缩比例，0～0.3，越大越显挤压。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "220",
+      "desc": "进入动效时长，单位 ms；离开恢复时长自动略长。"
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "箭头线宽，单位 px，用于匹配不同尺寸图标。"
+    }
+  ],
+  "source": {
+    "title": "Josh W. Comeau：Squash and Stretch",
+    "url": "https://www.joshwcomeau.com/animation/squash-and-stretch/",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31"
+}

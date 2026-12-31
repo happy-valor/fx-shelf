@@ -1,0 +1,65 @@
+{
+  "name": "fx-shelf",
+  "version": "0.1.0",
+  "description": "Vue 3 动效组件：装包即用，也可以直接复制单个组件的源码",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "vue3",
+    "animation",
+    "micro-interactions",
+    "ui",
+    "components",
+    "css-animation",
+    "typescript"
+  ],
+  "homepage": "https://happy-valor.github.io/fx-shelf/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/happy-valor/fx-shelf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/happy-valor/fx-shelf/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "scripts": {
+    "gen": "node scripts/gen-index.mjs",
+    "dev": "vite --config vite.site.config.ts",
+    "check": "node scripts/check.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "build:lib": "npm run gen && vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.types.json",
+    "build:site": "npm run gen && vite build --config vite.site.config.ts",
+    "preview": "vite preview --config vite.site.config.ts --port 5178",
+    "prepublishOnly": "npm run check -- --all && npm run build:lib"
+  },
+  "peerDependencies": {
+    "vue": ">=3.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.5"
+  }
+}

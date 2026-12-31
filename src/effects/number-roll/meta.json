@@ -1,0 +1,16 @@
+{
+  "slug": "number-roll",
+  "name": "NumberRoll",
+  "title": "数字滚动",
+  "category": "数据",
+  "trigger": "click",
+  "summary": "数值变化时每一位单独滚到新数字，低位先动。",
+  "props": [
+    { "name": "value", "type": "number", "default": "必填", "desc": "要显示的数字" },
+    { "name": "duration", "type": "number", "default": "700", "desc": "每一位滚动的毫秒数" },
+    { "name": "stagger", "type": "number", "default": "50", "desc": "相邻两位的错开时间，单位毫秒" }
+  ],
+  "source": { "title": "手写样板", "url": "", "license": "" },
+  "author": "claude",
+  "added": "2026-12-31"
+}

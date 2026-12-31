@@ -1,0 +1,45 @@
+/* --fx-* 是组件库对外的 4 个颜色变量，展示页和组件共用同一套 */
+:root {
+  color-scheme: light;
+  --fx-ink: #16181d;
+  --fx-surface: #ffffff;
+  --fx-line: #d9dce1;
+  --fx-accent: #e5482d;
+  --page: #eef0f2;
+  --muted: #616773;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --fx-ink: #eceef1;
+  --fx-surface: #1b1e23;
+  --fx-line: #343941;
+  --fx-accent: #ff6a4d;
+  --page: #111316;
+  --muted: #9aa1ad;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--fx-ink);
+  font: 15px/1.6 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--fx-accent);
+  outline-offset: 2px;
+}
+code,
+pre {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 13px;
+}

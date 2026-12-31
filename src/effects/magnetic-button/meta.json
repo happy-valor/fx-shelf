@@ -1,0 +1,16 @@
+{
+  "slug": "magnetic-button",
+  "name": "MagneticButton",
+  "title": "磁吸按钮",
+  "category": "按钮",
+  "trigger": "move",
+  "summary": "指针靠近时按钮被吸过去，离开后弹回原位。",
+  "props": [
+    { "name": "strength", "type": "number", "default": "0.3", "desc": "按钮跟随指针的幅度，0 不动，1 完全贴着指针" },
+    { "name": "labelStrength", "type": "number", "default": "0.15", "desc": "文字比按钮多走的幅度，拉出前后层次" },
+    { "name": "disabled", "type": "boolean", "default": "false", "desc": "禁用按钮，同时关掉磁吸" }
+  ],
+  "source": { "title": "手写样板", "url": "", "license": "" },
+  "author": "claude",
+  "added": "2026-12-31"
+}

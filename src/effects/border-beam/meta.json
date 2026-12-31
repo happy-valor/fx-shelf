@@ -1,0 +1,16 @@
+{
+  "slug": "border-beam",
+  "name": "BorderBeam",
+  "title": "边框流光",
+  "category": "卡片",
+  "trigger": "loop",
+  "summary": "一束光沿着卡片边框匀速绕圈，适合标出正在处理的内容。",
+  "props": [
+    { "name": "duration", "type": "number", "default": "5", "desc": "光束绕一圈的秒数" },
+    { "name": "thickness", "type": "number", "default": "2", "desc": "边框粗细，单位 px" },
+    { "name": "radius", "type": "number", "default": "16", "desc": "圆角，单位 px" }
+  ],
+  "source": { "title": "手写样板", "url": "", "license": "" },
+  "author": "claude",
+  "added": "2026-12-31"
+}
