@@ -1,0 +1,51 @@
+{
+  "slug": "skeleton-shimmer",
+  "name": "SkeletonShimmer",
+  "title": "骨架微光",
+  "category": "加载",
+  "trigger": "loop",
+  "summary": "加载时，一组灰色占位块上有一道微光从左到右循环扫过。",
+  "props": [
+    {
+      "name": "rows",
+      "type": "number",
+      "default": "3",
+      "desc": "占位块行数"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1200",
+      "desc": "单行扫光一轮的毫秒数"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "120",
+      "desc": "相邻占位块扫光启动的延迟毫秒数"
+    },
+    {
+      "name": "highlightWidth",
+      "type": "number",
+      "default": "120",
+      "desc": "高光带宽度，单位 px"
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "default": "true",
+      "desc": "是否循环扫光；停止时高光在 150ms 内淡出"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Skeleton Shimmer（骨架微光）",
+    "prompt": "加载占位块用 Skeleton Shimmer：灰块上 120px 高光带从左到右循环扫过，单轮 1200ms，相邻行错开 120ms；位移从块外 -20% 到 120%，70% 行程完成，移动线性、透明度 ease-in-out，后 30% 停在块外。停止时高光原地 150ms ease-out 淡出；减弱动态时关闭扫光；高光别铺满或闪烁过快。"
+  }
+}
