@@ -1,0 +1,51 @@
+{
+  "slug": "radio-slide",
+  "name": "RadioSlideCard",
+  "title": "单选卡片滑动",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击单选卡片时，强调色选中框从旧卡片滑到新卡片，经过间隙时横向拉伸，到达后贴合新卡片轮廓。",
+  "props": [
+    {
+      "name": "options",
+      "type": "Array<{ value: string; label: string; note?: string }>",
+      "default": "[]",
+      "desc": "单选卡片选项，包含值、标题和可选说明"
+    },
+    {
+      "name": "modelValue",
+      "type": "string | number",
+      "default": "''",
+      "desc": "当前选中值"
+    },
+    {
+      "name": "slideDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "选中框从旧卡片移动到新卡片的时长（毫秒）"
+    },
+    {
+      "name": "gapStretch",
+      "type": "number",
+      "default": "1.24",
+      "desc": "选中框经过卡片间隙时横向拉伸倍数"
+    },
+    {
+      "name": "settleScale",
+      "type": "number",
+      "default": "1.04",
+      "desc": "选中框到达新卡片后轻微放大的比例"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Sliding Indicator（滑动指示器）",
+    "prompt": "单选卡片用 Sliding Indicator：点击卡片时，强调色选中框从旧卡片移到新卡片，420ms，cubic-bezier(0.22,0.72,0.18,1)；过间隙横向拉伸到1.24倍，后段放大1.04倍再收回，最后贴合新卡片轮廓。减弱动态直接贴到新卡片；拉伸不超过1.24倍，放大不超过1.04倍。"
+  }
+}
