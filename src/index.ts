@@ -14,4 +14,5 @@ export { default as MeshGradient } from './effects/mesh-gradient/MeshGradient.vu
 export { default as NavSlideIndicator } from './effects/nav-slide-indicator/NavSlideIndicator.vue'
 export { default as NeumorphicToggle } from './effects/neumorphic-toggle/NeumorphicToggle.vue'
 export { default as NumberRoll } from './effects/number-roll/NumberRoll.vue'
+export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'
 export { default as StretchArrow } from './effects/stretch-arrow/StretchArrow.vue'

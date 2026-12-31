@@ -1,0 +1,45 @@
+{
+  "slug": "spotlight-card",
+  "name": "SpotlightCard",
+  "title": "聚光灯卡片",
+  "category": "卡片",
+  "trigger": "move",
+  "summary": "指针在卡片上移动时，一束柔光跟随指针照亮卡片局部，靠近的边框也被点亮；离开后光回到中心淡出。",
+  "props": [
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "180",
+      "desc": "光斑半径（px），决定照亮范围。"
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.32",
+      "desc": "柔光最大强度，0 到 1。"
+    },
+    {
+      "name": "followDuration",
+      "type": "number",
+      "default": "120",
+      "desc": "光斑跟随指针的缓动时长（ms），越大拖尾越明显。"
+    },
+    {
+      "name": "borderStrength",
+      "type": "number",
+      "default": "0.65",
+      "desc": "靠近指针的边框强调色不透明度，0 到 1。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Spotlight Hover（聚光悬停）",
+    "prompt": "卡片用 Spotlight Hover：进入 180ms ease-out 到指针，移动 120ms cubic-bezier(.22,.61,.36,1) 跟随；180px、强度 0.32，近处边框 0.65 点亮；离开 260ms ease-in 回中心淡到 25%。减弱动态时取消过渡；半径别超短边 80%。"
+  }
+}
