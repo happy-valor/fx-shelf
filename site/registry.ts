@@ -5,7 +5,7 @@ export interface Effect {
   name: string
   title: string
   category: string
-  trigger: 'move' | 'hover' | 'click' | 'scroll' | 'type' | 'loop' | 'mount'
+  trigger: 'move' | 'hover' | 'click' | 'scroll' | 'type' | 'drag' | 'press' | 'loop' | 'mount'
   summary: string
   props: { name: string; type: string; default: string; desc: string }[]
   source: { title: string; url: string; license: string }
@@ -34,6 +34,8 @@ export const triggerText: Record<Effect['trigger'], string> = {
   click: '点击',
   scroll: '滚动',
   type: '输入文字',
+  drag: '按住拖动',
+  press: '按住不放',
   loop: '自动播放',
   mount: '出现时播放',
 }

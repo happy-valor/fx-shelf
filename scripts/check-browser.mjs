@@ -64,7 +64,7 @@ async function open(browser, base, slug, opts, errs, tag) {
 }
 
 /** 按触发方式操作一遍，返回截图序列里最大的差异 */
-async function act(page, trigger, shot) {
+async function act(page, trigger, shot, keep) {
   const target = page.locator('[data-fx-target]').first()
   if (trigger === 'mount') {
     const first = await shot()
@@ -74,18 +74,40 @@ async function act(page, trigger, shot) {
   }
   await sleep(900) // 等入场动画播完，下面量的才是操作带来的变化
   const base = await shot()
+  keep(base)
   const box = await target.boundingBox()
   if (!box) throw new Error('data-fx-target 元素看不见')
   if (trigger === 'hover' || trigger === 'move') {
     await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5, { steps: 6 })
     await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.7, { steps: 6 })
   } else if (trigger === 'click') await target.click()
+  else if (trigger === 'press') {
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+  } else if (trigger === 'drag') return drag(page, box, base, shot)
   else if (trigger === 'scroll') {
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await page.mouse.wheel(0, 260)
   } else if (trigger === 'type') { await target.click(); await page.keyboard.type('hello 123', { delay: 40 }) }
   let max = 0
   for (let i = 0; i < 6; i++) { await sleep(130); max = Math.max(max, diff(base, await shot())) }
+  if (trigger === 'press') { await sleep(900); max = Math.max(max, diff(base, await shot())); await page.mouse.up() }
+  return max
+}
+
+/** 按住往右下、再往左下拖，拖着的时候也要看得到变化 */
+async function drag(page, box, base, shot) {
+  const x = box.x + box.width / 2, y = box.y + box.height / 2
+  let max = 0
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  for (const [dx, dy] of [[60, 45], [-70, 45]]) {
+    await page.mouse.move(x + dx, y + dy, { steps: 10 })
+    await sleep(150)
+    max = Math.max(max, diff(base, await shot()))
+  }
+  await page.mouse.up()
+  await sleep(200)
   return max
 }
 
@@ -97,10 +119,10 @@ export async function checkBrowser(browser, base, meta, shotDir) {
   const normal = async () => {
     const { ctx, page, before } = await open(browser, base, slug, {}, errs, '')
     const shot = () => page.screenshot()
-    info.diff = await act(page, trigger, shot)
+    info.diff = await act(page, trigger, shot, (b) => writeFileSync(`${shotDir}/${slug}-before.png`, b))
     writeFileSync(`${shotDir}/${slug}.png`, await shot())
     if (info.diff < MIN_DIFF) errs.push(`按「${trigger}」操作后画面几乎没变（差 ${info.diff} 像素，至少要 ${MIN_DIFF}）`)
-    if (['click', 'type'].includes(trigger)) {
+    if (['click', 'type', 'press'].includes(trigger)) {
       const ok = await page.locator('[data-fx-target]').first().evaluate((el) => {
         const sel = 'a[href],button,input,textarea,select,[tabindex]:not([tabindex="-1"])'
         return el.matches(sel) || !!el.querySelector(sel)

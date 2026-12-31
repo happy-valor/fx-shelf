@@ -27,6 +27,7 @@ onBeforeUnmount(() => io?.disconnect())
   display: grid;
   place-items: center;
   overflow: hidden;
+  contain: layout paint; /* 组件里的 fixed 浮层只铺满这个台子，不盖住整页 */
   padding: 20px;
 }
 </style>
