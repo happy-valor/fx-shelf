@@ -1,0 +1,45 @@
+{
+  "slug": "chromatic-aberration",
+  "name": "ChromaticAberration",
+  "title": "色散文字",
+  "category": "文字",
+  "trigger": "hover",
+  "summary": "悬停时文字的红蓝通道向两侧短暂分开，再合拢回轻微色散状态。",
+  "props": [
+    {
+      "name": "separation",
+      "type": "number",
+      "default": "8",
+      "desc": "悬停时通道最大水平分离距离，单位 px"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "620",
+      "desc": "一次分开再合拢的总时长，单位 ms"
+    },
+    {
+      "name": "hueSpread",
+      "type": "number",
+      "default": "120",
+      "desc": "两个通道相对强调色的色相偏移，单位 deg"
+    },
+    {
+      "name": "restRatio",
+      "type": "number",
+      "default": "0.12",
+      "desc": "静止和合拢后的保持分离比例，范围 0 到 1"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Chromatic Aberration（色散）",
+    "prompt": "链接文字用 Chromatic Aberration：hover 时左右通道副本从约 1px 分离，620ms 内 ease-out 到最大 8px，再 ease-in-out 合拢到约 1px；离开 240ms 回约 1px；通道色相对强调色 ±120deg，透明度 0.5，低对比降到 0.25；分离不超过文字宽度 15%。减弱动态直接显示普通文字；克制重影，别循环、别超过 8px。"
+  }
+}
