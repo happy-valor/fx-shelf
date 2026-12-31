@@ -1,0 +1,45 @@
+{
+  "slug": "cursor-trail",
+  "name": "CursorTrail",
+  "title": "光标拖尾",
+  "category": "背景",
+  "trigger": "move",
+  "summary": "指针移动时，背景里出现一条从指针后方延伸、逐渐变细的线，停下后从尾端收缩淡出。",
+  "props": [
+    {
+      "name": "trailLength",
+      "type": "number",
+      "default": "28",
+      "desc": "拖尾保留的采样点数，越大线越长"
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "default": "3",
+      "desc": "拖尾最粗处宽度，单位 px"
+    },
+    {
+      "name": "fadeDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "停止移动后拖尾收缩淡出时长，单位 ms"
+    },
+    {
+      "name": "smoothing",
+      "type": "number",
+      "default": "0.28",
+      "desc": "坐标平滑系数，越大拖尾越顺滑、越短"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Cursor Trail（光标拖尾）",
+    "prompt": "背景层用 Cursor Trail：鼠标移动时保留 28 个采样点，链式平滑 0.28，从指针后方画一条最粗 3px、逐渐变细的线；停止 120ms 后从尾端收缩淡出，420ms ease-out。减弱动态时不跟随，只留极细静态线；拖尾别超过 3px、别遮挡内容。"
+  }
+}
