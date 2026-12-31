@@ -1,0 +1,57 @@
+{
+  "slug": "notification-stack",
+  "name": "NotificationStack",
+  "title": "通知堆叠展开",
+  "category": "反馈",
+  "trigger": "hover",
+  "summary": "通知卡片平时叠成一摞，悬停时逐张向下展开成列表，离开后叠回。",
+  "props": [
+    {
+      "name": "items",
+      "type": "array",
+      "default": "必填",
+      "desc": "通知列表：title 标题、summary 摘要、read 是否已读"
+    },
+    {
+      "name": "maxCount",
+      "type": "number",
+      "default": "4",
+      "desc": "最多显示的通知条数，超出部分折叠为 +N 条"
+    },
+    {
+      "name": "stackOffset",
+      "type": "number",
+      "default": "14",
+      "desc": "堆叠时相邻卡片错开的像素"
+    },
+    {
+      "name": "expandedOffset",
+      "type": "number",
+      "default": "76",
+      "desc": "展开后相邻卡片顶边距离，需大于卡片高度"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "卡片移动和容器高度变化时长（ms）"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "40",
+      "desc": "卡片依次展开或收起的延迟（ms）"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Stacked Cards（堆叠卡片）",
+    "prompt": "通知列表用 Stacked Cards：最多4张卡片叠放，错开14px；悬停时容器同步变高，卡片依次下移到间距76px，每张延迟40ms，移动320ms，cubic-bezier(0.22,1,0.36,1)，离开后反向叠回。减弱动态缩到120ms、取消延迟；间距须大于卡片高64px，不加缩放、模糊、弹跳。"
+  }
+}

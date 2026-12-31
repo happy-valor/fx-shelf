@@ -59,6 +59,7 @@ export { default as MeshGradient } from './effects/mesh-gradient/MeshGradient.vu
 export { default as MorphIcon } from './effects/morph-icon/MorphIcon.vue'
 export { default as NavSlideIndicator } from './effects/nav-slide-indicator/NavSlideIndicator.vue'
 export { default as NeumorphicToggle } from './effects/neumorphic-toggle/NeumorphicToggle.vue'
+export { default as NotificationStack } from './effects/notification-stack/NotificationStack.vue'
 export { default as NumberRoll } from './effects/number-roll/NumberRoll.vue'
 export { default as OptimisticLikeButton } from './effects/optimistic-like/OptimisticLikeButton.vue'
 export { default as OrbitLoader } from './effects/orbit-loader/OrbitLoader.vue'
