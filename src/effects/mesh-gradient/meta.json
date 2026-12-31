@@ -1,0 +1,51 @@
+{
+  "slug": "mesh-gradient",
+  "name": "MeshGradient",
+  "title": "网状渐变背景",
+  "category": "背景",
+  "trigger": "loop",
+  "summary": "卡片背景里几团强调色和中性色缓慢漂移融合，中央文字保持可读。",
+  "props": [
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "18",
+      "desc": "一轮漂移秒数，0 表示静止"
+    },
+    {
+      "name": "blobCount",
+      "type": "number",
+      "default": "4",
+      "desc": "渐变团数量，建议 1 到 6"
+    },
+    {
+      "name": "driftDistance",
+      "type": "number",
+      "default": "16",
+      "desc": "每团中心相对初始位置最大漂移百分比"
+    },
+    {
+      "name": "hueSpread",
+      "type": "number",
+      "default": "24",
+      "desc": "强调色团从强调色转开的色相角度，0 表示只用强调色"
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.45",
+      "desc": "渐变团整体可见度，0 到 1"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Animated Mesh Gradient（动态网状渐变）",
+    "prompt": "卡片背景用 Animated Mesh Gradient：4 团强调色与中性色在 18%~82% 区域漂移，每 18s 正弦循环，水平最大16%、垂直9.6%，缩放0.72~1.04、透明度0.34~0.45。减弱动态或 speed=0 时停在初始位置。团数不超6，漂移不超16%，模糊18px仅柔化边界，中央用55%表面色遮罩保文字可读。"
+  }
+}
