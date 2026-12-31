@@ -1,0 +1,45 @@
+{
+  "slug": "bottom-sheet",
+  "name": "BottomSheet",
+  "title": "底部抽屉",
+  "category": "反馈",
+  "trigger": "click",
+  "summary": "点击按钮后抽屉从底部滑出，按住顶部把手向下拖可关闭。",
+  "props": [
+    {
+      "name": "height",
+      "type": "string | number",
+      "default": "'42vh'",
+      "desc": "抽屉打开后的最大高度，支持 vh、px、%；小屏会自动不超过视口高度减顶部安全区。"
+    },
+    {
+      "name": "closeThreshold",
+      "type": "number",
+      "default": "0.25",
+      "desc": "向下拖拽超过该比例后释放即关闭，范围 0.1 到 0.8。"
+    },
+    {
+      "name": "dragResistance",
+      "type": "number",
+      "default": "0.6",
+      "desc": "拖拽跟手阻尼，1 为完全跟手，越小越沉。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "打开滑入时长，毫秒；关闭和回弹按该值比例缩短。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Bottom Sheet（底部抽屉）",
+    "prompt": "底部抽屉用 Bottom Sheet：点击打开，面板上移 100% 到 0，最大 42vh，320ms cubic-bezier(.2,.8,.2,1)；遮罩 180ms 淡入 .45。按住把手下拖，按 .6 阻尼跟手，超 25% 高度或 .35px/ms 关闭，否则 260ms 回弹；关闭 240ms cubic-bezier(.4,0,.2,1) 滑回底。减弱动态直接开合；拖拽不超面板高度，遮罩不超 .45。"
+  }
+}
