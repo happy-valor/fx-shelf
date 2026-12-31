@@ -26,6 +26,7 @@ export { default as NavSlideIndicator } from './effects/nav-slide-indicator/NavS
 export { default as NeumorphicToggle } from './effects/neumorphic-toggle/NeumorphicToggle.vue'
 export { default as NumberRoll } from './effects/number-roll/NumberRoll.vue'
 export { default as OvershootBadge } from './effects/overshoot-badge/OvershootBadge.vue'
+export { default as RippleButton } from './effects/ripple-button/RippleButton.vue'
 export { default as ScalePressButton } from './effects/scale-press/ScalePressButton.vue'
 export { default as SharedElementCard } from './effects/shared-element/SharedElementCard.vue'
 export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'

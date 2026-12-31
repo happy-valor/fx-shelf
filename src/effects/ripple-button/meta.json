@@ -1,0 +1,45 @@
+{
+  "slug": "ripple-button",
+  "name": "RippleButton",
+  "title": "按钮水波",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击按钮时，从点击位置扩散一圈半透明水波，到达按钮边缘后淡出。",
+  "props": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "水波从点击位置扩散到按钮边缘并淡出的总时长，单位毫秒。"
+    },
+    {
+      "name": "maxOpacity",
+      "type": "number",
+      "default": "0.32",
+      "desc": "水波刚出现时的最大不透明度，范围建议 0.1 到 0.6。"
+    },
+    {
+      "name": "ringWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "水波环的线宽，单位 px；设为 0 时变成实心水波。"
+    },
+    {
+      "name": "colorMode",
+      "type": "'accent' | 'text' | 'line'",
+      "default": "'accent'",
+      "desc": "水波使用主题强调色、文字色还是线条色。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Ripple Effect（涟漪效果）",
+    "prompt": "按钮用 Ripple Effect（涟漪效果）：点击时从点击点生成一圈 2px 半透明环，以 cubic-bezier(0.22,0.61,0.36,1) 扩到覆盖按钮四角的最远半径，同时以 ease-out 从 0.32 淡到 0，420ms 后移除；键盘触发从中心扩散。减弱动态时不扩散，改为覆盖半径实心淡入淡出 120ms；最多同时 3 圈，旧圈被挤掉时 160ms 淡出，颜色只用主题强调/文字/线条色，不叠加阴影或缩放。"
+  }
+}
