@@ -1,0 +1,51 @@
+{
+  "slug": "cursor-gradient",
+  "name": "CursorGradient",
+  "title": "光标跟随渐变",
+  "category": "背景",
+  "trigger": "move",
+  "summary": "背景里一团柔和光斑滞后地跟随指针，停下后缓慢回到中心淡出。",
+  "props": [
+    {
+      "name": "follow",
+      "type": "number",
+      "default": "0.12",
+      "desc": "跟随滞后系数，0.02 到 0.4，越小越拖沓"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "280",
+      "desc": "光斑基础直径 px"
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.32",
+      "desc": "移动时最大不透明度"
+    },
+    {
+      "name": "returnDelay",
+      "type": "number",
+      "default": "700",
+      "desc": "停止移动后开始回中心的等待 ms"
+    },
+    {
+      "name": "returnDuration",
+      "type": "number",
+      "default": "900",
+      "desc": "光斑回中心的动画时长 ms"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Cursor Glow（光标光晕）",
+    "prompt": "页面背景层用 Cursor Glow：280px 径向光斑以 0.12 滞后跟随指针，移动时不透明度 0.08→0.32，快速移动最多拉伸 1.35；停 700ms 后用 900ms 缓出回中心并淡回 0.08。减弱动态时不跟随，只留中心 0.08 光斑；直径别超容器短边，颜色别抢内容。"
+  }
+}
