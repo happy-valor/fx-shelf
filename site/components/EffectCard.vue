@@ -32,7 +32,7 @@ const { label, copy } = useCopy('复制描述词')
   background: var(--fx-surface);
 }
 .stage {
-  height: 240px;
+  height: 320px;
 }
 .label {
   display: grid;

@@ -165,6 +165,8 @@ export async function checkBrowser(browser, base, meta, shotDir) {
     const { ctx, page } = await open(browser, base, slug, { viewport: { width: 375, height: 700 }, colorScheme: 'dark' }, errs, '[手机宽度] ')
     await sleep(700)
     const w = await page.evaluate(() => document.scrollingElement.scrollWidth)
+    const h = await page.evaluate(() => Math.round(document.querySelector('[data-stage]').firstElementChild.getBoundingClientRect().height))
+    if (h > 300) errs.push(`示例在窄屏下高 ${h}px，展示卡片只放得下 300px，要减少内容或压低高度`)
     if (w > 375) errs.push(`375px 宽的手机上横向溢出到 ${w}px`)
     writeFileSync(`${shotDir}/${slug}-phone-dark.png`, await page.screenshot())
     await ctx.close()
