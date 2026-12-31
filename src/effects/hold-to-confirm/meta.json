@@ -1,0 +1,51 @@
+{
+  "slug": "hold-to-confirm",
+  "name": "HoldToConfirmButton",
+  "title": "长按确认",
+  "category": "按钮",
+  "trigger": "press",
+  "summary": "按住按钮时强调色进度从左到右填满，提前松手会退回，填满后短暂显示已确认。",
+  "props": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1200",
+      "desc": "按住到确认所需的毫秒数。"
+    },
+    {
+      "name": "resetDuration",
+      "type": "number",
+      "default": "450",
+      "desc": "提前松手或完成后进度退回的毫秒数。"
+    },
+    {
+      "name": "completeHold",
+      "type": "number",
+      "default": "900",
+      "desc": "确认完成后保持完成态的毫秒数。"
+    },
+    {
+      "name": "fillFrom",
+      "type": "'left' | 'right'",
+      "default": "'left'",
+      "desc": "进度填充方向，适配 RTL 或按钮布局。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "False",
+      "desc": "禁用时不响应长按，进度保持 0。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Hold to Confirm（长按确认）",
+    "prompt": "按钮用 Hold to Confirm（长按确认）：按住时强调色进度从左到右填满，1200ms linear；提前松手 450ms ease-out 退回，退回中再按住只补剩余时间；填满后保持完成态 900ms，再 450ms 退回。减弱动态时过渡时长归零但计时仍完整；不要加缩放、模糊或多段弹跳。"
+  }
+}
