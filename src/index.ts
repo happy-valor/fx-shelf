@@ -33,6 +33,7 @@ export { default as RippleButton } from './effects/ripple-button/RippleButton.vu
 export { default as ScalePressButton } from './effects/scale-press/ScalePressButton.vue'
 export { default as SharedElementCard } from './effects/shared-element/SharedElementCard.vue'
 export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'
+export { default as SnapGallery } from './effects/snap-gallery/SnapGallery.vue'
 export { default as SpecularHighlightButton } from './effects/specular-highlight/SpecularHighlightButton.vue'
 export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'
 export { default as SpringDrawerHandle } from './effects/spring-drawer-handle/SpringDrawerHandle.vue'

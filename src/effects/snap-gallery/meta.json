@@ -1,0 +1,45 @@
+{
+  "slug": "snap-gallery",
+  "name": "SnapGallery",
+  "title": "滚动吸附画廊",
+  "category": "滚动",
+  "trigger": "scroll",
+  "summary": "横向滚动时卡片自动吸附到容器正中，居中的卡片平滑放大，其余卡片保持原尺寸。",
+  "props": [
+    {
+      "name": "cardWidth",
+      "type": "string",
+      "default": "280px",
+      "desc": "单张卡片宽度，支持 px、rem、%"
+    },
+    {
+      "name": "cardGap",
+      "type": "string",
+      "default": "24px",
+      "desc": "卡片之间的横向间距，需足够避免放大后重叠"
+    },
+    {
+      "name": "activeScale",
+      "type": "number",
+      "default": "1.12",
+      "desc": "居中卡片的放大倍数"
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": "360",
+      "desc": "卡片缩放过渡时长，单位毫秒"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Scroll Snap（滚动吸附）",
+    "prompt": "横向卡片画廊用 Scroll Snap（滚动吸附）：卡片宽 280px、间距 24px，横向滚动停止后吸附到容器正中；最近卡片放大到 1.12，其余保持 1，过渡 360ms，缓动 0.2,0.8,0.2,1，并加低透明度阴影。减弱动态时取消缩放和过渡，仅用阴影区分；放大倍数受容器与上下内边距限制，避免重叠或裁切。"
+  }
+}
