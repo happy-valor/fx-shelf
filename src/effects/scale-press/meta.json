@@ -1,0 +1,51 @@
+{
+  "slug": "scale-press",
+  "name": "ScalePressButton",
+  "title": "按压缩放按钮",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击按钮时按下微缩、松开回弹，保存成功后按钮收缩成圆形并显示对勾。",
+  "props": [
+    {
+      "name": "scaleDown",
+      "type": "number",
+      "default": "0.94",
+      "desc": "按下时按钮缩放到原尺寸的倍数，小于 1。"
+    },
+    {
+      "name": "reboundOvershoot",
+      "type": "number",
+      "default": "1.04",
+      "desc": "松开回弹时短暂超过原尺寸的倍数。"
+    },
+    {
+      "name": "successHold",
+      "type": "number",
+      "default": "1200",
+      "desc": "对勾显示后保持多少毫秒再恢复。"
+    },
+    {
+      "name": "autoReset",
+      "type": "boolean",
+      "default": "True",
+      "desc": "保存成功后是否自动恢复为文字按钮。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "False",
+      "desc": "禁用后不响应按下和点击。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Morphing Button（形变按钮）",
+    "prompt": "主操作按钮用Morphing Button：按下缩到0.94，120ms ease-out；松开260ms弹性回弹到1.04；保存后300ms变56px圆，标签淡出，对勾240ms从0.6转-10deg到1，停1200ms后320ms恢复；禁用不响应。减弱动态直接切换；回弹不超1.04，只改宽度和透明度，不加模糊。"
+  }
+}
