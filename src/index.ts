@@ -1,5 +1,6 @@
 // 自动生成：npm run gen
 export { default as AccordionSmooth } from './effects/accordion-smooth/AccordionSmooth.vue'
+export { default as ArrowSwapButton } from './effects/arrow-swap-button/ArrowSwapButton.vue'
 export { default as AuroraBackground } from './effects/aurora-background/AuroraBackground.vue'
 export { default as AutocompleteField } from './effects/autocomplete-field/AutocompleteField.vue'
 export { default as BarChartGrow } from './effects/bar-chart-grow/BarChartGrow.vue'
