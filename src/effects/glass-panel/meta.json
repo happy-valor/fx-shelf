@@ -1,0 +1,51 @@
+{
+  "slug": "glass-panel",
+  "name": "GlassPanel",
+  "title": "玻璃面板",
+  "category": "卡片",
+  "trigger": "hover",
+  "summary": "悬停时半透明磨砂卡片表面有一道反光从左下扫到右上，背后几何图形透出玻璃质感。",
+  "props": [
+    {
+      "name": "blur",
+      "type": "number",
+      "default": "14",
+      "desc": "磨砂模糊半径，单位为 px，设为 0 时关闭模糊。"
+    },
+    {
+      "name": "sheenDuration",
+      "type": "number",
+      "default": "900",
+      "desc": "反光扫过时长，单位为 ms。"
+    },
+    {
+      "name": "sheenWidth",
+      "type": "number",
+      "default": "26",
+      "desc": "反光带宽度占卡片短边的百分比。"
+    },
+    {
+      "name": "patternDepth",
+      "type": "number",
+      "default": "18",
+      "desc": "背后几何图形相对卡片边缘的错位距离，单位为 px。"
+    },
+    {
+      "name": "surfaceTint",
+      "type": "number",
+      "default": "0.16",
+      "desc": "卡片玻璃层透明度强度，范围 0 到 1。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Glassmorphism Sheen（玻璃拟态反光扫过）",
+    "prompt": "卡片面板用 Glassmorphism Sheen：hover 时反光沿 30 度从左下扫到右上，带宽为短边 26%，900ms，cubic-bezier(0.22,0.61,0.36,1)，扫完淡出，中途离开停在原位 180ms 淡出；背后几何内缩 18px，玻璃层 14px 模糊、0.16 不透明度，hover 时模糊 0.8 倍、底色加 0.1。减弱动态或触屏时保持静态玻璃，不触发扫光；反光保持 26% 短边，别加缩放或多层叠加。"
+  }
+}
