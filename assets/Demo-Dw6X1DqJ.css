@@ -1,0 +1,53 @@
+
+.fx-confetti[data-v-8b4328d6] {
+  position: relative;
+  display: inline-block;
+  overflow: visible;
+}
+.fx-confetti__btn[data-v-8b4328d6] {
+  padding: 18px 56px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fx-accent, #e5482d);
+  color: var(--fx-surface, #fff);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.fx-confetti__btn[data-v-8b4328d6]:hover {
+  background: color-mix(in oklab, var(--fx-accent, #e5482d) 88%, var(--fx-ink, #16181d));
+}
+.fx-confetti__btn[data-v-8b4328d6]:active {
+  transform: translateY(1px);
+}
+.fx-confetti__btn[data-v-8b4328d6]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-confetti__btn[data-v-8b4328d6]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.fx-confetti__hint[data-v-8b4328d6] {
+  position: absolute;
+  width: 4px;
+  height: 2px;
+}
+.fx-confetti__hint--accent[data-v-8b4328d6] {
+  top: -4px;
+  right: 10px;
+  background: var(--fx-accent, #e5482d);
+}
+.fx-confetti__hint--line[data-v-8b4328d6] {
+  top: -8px;
+  right: 18px;
+  background: var(--fx-line, #d9dce1);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-confetti__btn[data-v-8b4328d6] {
+    transform: none;
+    transition: none;
+}
+}

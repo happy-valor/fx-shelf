@@ -1,0 +1,52 @@
+
+.fx-ava[data-v-081724be] {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+}
+.fx-ava__btn[data-v-081724be] {
+  box-sizing: border-box;
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 50%;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--s, 1));
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--fx-ink, #16181d) 12%, transparent);
+  transition: transform var(--tdur, 300ms) cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow var(--sdur, 300ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-ava__btn.is-lift[data-v-081724be] {
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--fx-ink, #16181d) 22%, transparent);
+}
+.fx-ava__btn[data-v-081724be]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 抬起、放大、让开全是 transform，一并关掉；阴影加深不是位移，留着当悬停反馈 */
+.fx-ava__btn[data-v-081724be] {
+    transform: none;
+    transition: none;
+}
+}
+
+.demo[data-v-514ff31b] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.tip[data-v-514ff31b] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
