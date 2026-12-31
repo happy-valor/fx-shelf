@@ -53,6 +53,7 @@ export { default as NeumorphicToggle } from './effects/neumorphic-toggle/Neumorp
 export { default as NumberRoll } from './effects/number-roll/NumberRoll.vue'
 export { default as OptimisticLikeButton } from './effects/optimistic-like/OptimisticLikeButton.vue'
 export { default as OrbitLoader } from './effects/orbit-loader/OrbitLoader.vue'
+export { default as OtpInput } from './effects/otp-input/OtpInput.vue'
 export { default as OvershootBadge } from './effects/overshoot-badge/OvershootBadge.vue'
 export { default as PaginationPill } from './effects/pagination-pill/PaginationPill.vue'
 export { default as ParallaxLayers } from './effects/parallax-layers/ParallaxLayers.vue'

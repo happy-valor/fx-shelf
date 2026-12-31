@@ -1,0 +1,51 @@
+{
+  "slug": "otp-input",
+  "name": "OtpInput",
+  "title": "验证码输入",
+  "category": "表单",
+  "trigger": "type",
+  "summary": "输入验证码时数字逐格出现，光标自动跳到下一格，填满后整组一起确认。",
+  "props": [
+    {
+      "name": "length",
+      "type": "number",
+      "default": "6",
+      "desc": "验证码格数"
+    },
+    {
+      "name": "cellSize",
+      "type": "number",
+      "default": "44",
+      "desc": "单个格子的宽高，单位 px"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "10",
+      "desc": "格子之间的间距，单位 px"
+    },
+    {
+      "name": "confirmDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "填满后确认动画的总时长，单位 ms"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用输入：光标不闪烁，输入和删除均无效"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "OTP Input（一次性验证码输入）",
+    "prompt": "验证码输入框用 OTP Input：6个44px格、间距10px；数字120ms ease-out从0.82淡入，光标140ms滑到下一空位，1s闪烁；粘贴每40ms落一格。填满后光标隐藏，整组420ms ease-out上抬4px再落回，数字300ms回弹到1.08。减弱动态时关闭动画，直接显示；不要加大位移。"
+  }
+}
