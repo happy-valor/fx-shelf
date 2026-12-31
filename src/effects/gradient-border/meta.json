@@ -1,0 +1,45 @@
+{
+  "slug": "gradient-border",
+  "name": "GradientBorder",
+  "title": "渐变边框",
+  "category": "卡片",
+  "trigger": "hover",
+  "summary": "悬停时卡片边框从指定角开始沿周长点亮成一段强调色渐变，离开后沿原路收回。",
+  "props": [
+    {
+      "name": "startCorner",
+      "type": "'top-left' | 'top-right' | 'bottom-right' | 'bottom-left'",
+      "default": "'top-left'",
+      "desc": "边框从哪个角开始点亮。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "从角点长满整圈边框的毫秒数。"
+    },
+    {
+      "name": "hueSpread",
+      "type": "number",
+      "default": "120",
+      "desc": "渐变沿边框转过的色相角度，0 表示保持单色强调色。"
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "2",
+      "desc": "点亮边框的宽度，单位为 px。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Border Reveal（边框揭示）",
+    "prompt": "卡片边框用 Border Reveal：hover从 top-left顺时针点亮整圈，420ms cubic-bezier(0.22,1,0.36,1)，色相转120°，线宽2px；离开沿原路收回至原线，294ms cubic-bezier(0.4,0,1,1)。减弱动态时取消过渡，直接切换；线宽不超过14px圆角。"
+  }
+}
