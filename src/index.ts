@@ -45,6 +45,7 @@ export { default as SharedElementCard } from './effects/shared-element/SharedEle
 export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'
 export { default as SnapGallery } from './effects/snap-gallery/SnapGallery.vue'
 export { default as SpecularHighlightButton } from './effects/specular-highlight/SpecularHighlightButton.vue'
+export { default as SplitCompare } from './effects/split-compare/SplitCompare.vue'
 export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'
 export { default as SpringDrawerHandle } from './effects/spring-drawer-handle/SpringDrawerHandle.vue'
 export { default as StaggerList } from './effects/stagger-list/StaggerList.vue'

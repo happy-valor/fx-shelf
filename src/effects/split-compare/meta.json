@@ -1,0 +1,51 @@
+{
+  "slug": "split-compare",
+  "name": "SplitCompare",
+  "title": "分屏对比",
+  "category": "图片",
+  "trigger": "drag",
+  "summary": "拖动中线或按左右方向键，在同一个对比框里实时切换前后两张 CSS 图像。",
+  "props": [
+    {
+      "name": "initialPosition",
+      "type": "number",
+      "default": "50",
+      "desc": "初始分割位置，0-100，表示左侧前图占比"
+    },
+    {
+      "name": "keyboardStep",
+      "type": "number",
+      "default": "4",
+      "desc": "键盘左右方向键每次移动的百分比"
+    },
+    {
+      "name": "minPosition",
+      "type": "number",
+      "default": "5",
+      "desc": "允许拖动到的最小百分比"
+    },
+    {
+      "name": "maxPosition",
+      "type": "number",
+      "default": "95",
+      "desc": "允许拖动到的最大百分比"
+    },
+    {
+      "name": "handleSize",
+      "type": "number",
+      "default": "36",
+      "desc": "手柄直径，单位 px"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Before/After Slider（前后对比滑块）",
+    "prompt": "图片对比框用 Before/After Slider（前后对比滑块）：初始50%，拖动中线时分割线、手柄与后图裁切实时跟随，无过渡；左右键每次移动4%，220ms cubic-bezier(0.2,0.8,0.2,1)；双击复位260ms。位置限5%-95%，手柄36px。减弱动态时关闭过渡；别加缩放、模糊。"
+  }
+}
