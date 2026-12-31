@@ -1,0 +1,55 @@
+
+.fx-pt[data-v-41d3a751] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* 背景层不拦截点击，指针位置由 window 上的 pointermove 提供 */
+  pointer-events: none;
+  --fx-pt-accent: var(--fx-accent, #e5482d);
+  --fx-pt-soft: var(--fx-line, #d9dce1);
+}
+.fx-pt__canvas[data-v-41d3a751] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.demo[data-v-b80097c5] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(560px, 100%);
+  height: 300px;
+  background: var(--fx-surface, #fff);
+  border-radius: 12px;
+}
+.demo__field[data-v-b80097c5] {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+.demo__card[data-v-b80097c5] {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  padding: 26px 34px;
+  background: color-mix(in srgb, var(--fx-surface, #fff) 88%, transparent);
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+  text-align: center;
+}
+.demo__title[data-v-b80097c5] {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--fx-ink, #16181d);
+}
+.demo__hint[data-v-b80097c5] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

@@ -1,0 +1,87 @@
+
+.fx-pl[data-v-44ef3298] {
+  position: relative;
+  width: min(560px, 100%);
+  height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 7%, var(--fx-surface, #fff));
+  scrollbar-width: none;
+}
+.fx-pl[data-v-44ef3298]::-webkit-scrollbar {
+  display: none;
+}
+.fx-pl[data-v-44ef3298]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: -2px;
+}
+.fx-pl__stack[data-v-44ef3298] {
+  position: sticky;
+  top: 0;
+  height: 100%;
+}
+/* 上下各留 120px 余量：层被 translate 到最大位移也不会露出缺口 */
+.fx-pl__layer[data-v-44ef3298] {
+  position: absolute;
+  top: -120px;
+  bottom: -120px;
+  left: 0;
+  right: 0;
+}
+.fx-pl__layer svg[data-v-44ef3298] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* SVG 默认填黑，必须显式跟随 color，否则深浅色主题下都是一团黑 */
+  fill: currentColor;
+}
+/* 远淡近深：用文字色在底色上的覆盖比例排层次，两个主题下顺序一致 */
+.fx-pl__layer--bg[data-v-44ef3298] {
+  z-index: 1;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 14%, var(--fx-surface, #fff));
+}
+.fx-pl__layer--bg .fx-pl__city[data-v-44ef3298] {
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 24%, var(--fx-surface, #fff));
+}
+.fx-pl__layer--mid[data-v-44ef3298] {
+  z-index: 2;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 38%, var(--fx-surface, #fff));
+}
+.fx-pl__layer--fg[data-v-44ef3298] {
+  z-index: 3;
+  color: color-mix(in srgb, var(--fx-accent, #e5482d) 38%, var(--fx-ink, #16181d));
+}
+.fx-pl__content[data-v-44ef3298] {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--fx-ink, #16181d);
+  pointer-events: none;
+}
+.fx-pl__track[data-v-44ef3298] {
+  height: 240px;
+}
+
+/* 半透底垫：前景层滚上来时文字仍读得清 */
+.demo__text[data-v-a267c84b] {
+  padding: 14px 26px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fx-surface, #fff) 84%, transparent);
+}
+.demo__title[data-v-a267c84b] {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+.demo__hint[data-v-a267c84b] {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

@@ -1,0 +1,127 @@
+
+/* 注册半径才能用 keyframes 平滑插值；环宽靠固定 border 保持恒定，不随缩放变粗 */
+@property --fx-ripple-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 2px;
+}
+.fx-ripple[data-v-1512be89] {
+  --fx-ripple-c: var(--fx-accent, #e5482d);
+  position: relative;
+  overflow: hidden;
+  padding: 14px 28px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.fx-ripple--text[data-v-1512be89] {
+  --fx-ripple-c: var(--fx-ink, #16181d);
+}
+.fx-ripple--line[data-v-1512be89] {
+  --fx-ripple-c: var(--fx-line, #d9dce1);
+}
+.fx-ripple[data-v-1512be89]:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--fx-ink, #16181d) 40%, var(--fx-line, #d9dce1));
+}
+.fx-ripple[data-v-1512be89]:active:not(:disabled) {
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 5%, var(--fx-surface, #fff));
+}
+.fx-ripple[data-v-1512be89]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-ripple[data-v-1512be89]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* 文字排在水波之上：定位元素按 DOM 顺序绘制，标签放到波纹后面 */
+.fx-ripple__label[data-v-1512be89] {
+  position: relative;
+}
+.fx-ripple__wave[data-v-1512be89] {
+  position: absolute;
+  left: var(--fx-ripple-x);
+  top: var(--fx-ripple-y);
+  width: calc(var(--fx-ripple-r) * 2);
+  height: calc(var(--fx-ripple-r) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border-style: solid;
+  border-width: var(--fx-ripple-w);
+  border-color: var(--fx-ripple-c);
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  animation:
+    fx-ripple-grow-1512be89 var(--fx-ripple-dur) cubic-bezier(0.22, 0.61, 0.36, 1) both,fx-ripple-fade-1512be89 var(--fx-ripple-dur) ease-out both;
+}
+.fx-ripple--solid .fx-ripple__wave[data-v-1512be89] {
+  border-width: 0;
+  background: var(--fx-ripple-c);
+}
+.fx-ripple__wave--out[data-v-1512be89] {
+  animation:
+    fx-ripple-grow-1512be89 var(--fx-ripple-dur) cubic-bezier(0.22, 0.61, 0.36, 1) both,fx-ripple-out-1512be89 160ms ease-out both;
+}
+@keyframes fx-ripple-grow-1512be89 {
+from {
+    --fx-ripple-r: 2px;
+}
+to {
+    --fx-ripple-r: var(--fx-ripple-end);
+}
+}
+@keyframes fx-ripple-fade-1512be89 {
+from {
+    opacity: var(--fx-ripple-max);
+}
+to {
+    opacity: 0;
+}
+}
+@keyframes fx-ripple-out-1512be89 {
+from {
+    opacity: var(--fx-ripple-outfrom);
+}
+to {
+    opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 不再扩散：整块水波定在覆盖半径上，只做约 120ms 的中心淡入淡出 */
+.fx-ripple__wave[data-v-1512be89] {
+    --fx-ripple-r: var(--fx-ripple-end);
+    border-width: 0;
+    background: var(--fx-ripple-c);
+    animation: fx-ripple-dim-1512be89 var(--fx-ripple-dur) ease-in-out both;
+}
+}
+@keyframes fx-ripple-dim-1512be89 {
+from {
+    opacity: 0;
+}
+50% {
+    opacity: var(--fx-ripple-max);
+}
+to {
+    opacity: 0;
+}
+}
+
+.demo[data-v-f803d201] {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  max-width: 100%;
+  min-height: 240px;
+}
+/* 父级 scoped 样式能落到子组件根节点：把按钮放大到卡片宽度四成以上 */
+.save[data-v-f803d201] {
+  font-size: 24px;
+  padding: 18px 44px;
+}
