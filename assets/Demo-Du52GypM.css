@@ -1,0 +1,60 @@
+
+.fx-ring[data-v-c5687d97] {
+  display: block;
+}
+.fx-ring__track[data-v-c5687d97] {
+  stroke: var(--fx-line, #d9dce1);
+}
+.fx-ring__arc[data-v-c5687d97] {
+  stroke: var(--fx-accent, #e5482d);
+  /* dashoffset = 半条弧，把 dash 起点挪到弧中心两侧，伸缩时两端对称展开 */
+  stroke-dasharray: var(--amin) 100;
+  stroke-dashoffset: calc(var(--amin) / 2);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    fx-ring-spin-c5687d97 var(--dur) linear infinite,fx-ring-arc-c5687d97 var(--dur) infinite;
+}
+@keyframes fx-ring-spin-c5687d97 {
+to {
+    transform: rotate(360deg);
+}
+}
+@keyframes fx-ring-arc-c5687d97 {
+0% {
+    stroke-dasharray: var(--amin) 100;
+    stroke-dashoffset: calc(var(--amin) / 2);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+50% {
+    stroke-dasharray: var(--amax) 100;
+    stroke-dashoffset: calc(var(--amax) / 2);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+100% {
+    stroke-dasharray: var(--amin) 100;
+    stroke-dashoffset: calc(var(--amin) / 2);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 不动画，固定显示一段 arcMax 弧；role=status 的加载语义仍在 */
+.fx-ring__arc[data-v-c5687d97] {
+    animation: none;
+    transform: none;
+    stroke-dasharray: var(--amax) 100;
+    stroke-dashoffset: calc(var(--amax) / 2);
+}
+}
+
+.demo[data-v-8726705f] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.demo__hint[data-v-8726705f] {
+  margin: 0;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+  font-size: 13px;
+}

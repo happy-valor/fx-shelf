@@ -1,0 +1,172 @@
+
+.fx-up[data-v-16a6b864] {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  min-width: 40px;
+  max-width: 100%;
+  padding: 0 18px;
+  overflow: hidden;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.fx-up[data-v-16a6b864]:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--fx-line, #d9dce1) 55%, var(--fx-ink, #16181d));
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 4%, var(--fx-surface, #fff));
+}
+.fx-up[data-v-16a6b864]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-up[data-v-16a6b864]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* 文字是按钮里唯一占位的元素，宽度由它撑出来；收缩时先省略号再淡出 */
+.fx-up__label[data-v-16a6b864] {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+}
+.fx-up__label.is-gone[data-v-16a6b864] {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.22s ease-in, transform 0.22s ease-in;
+}
+.fx-up__track[data-v-16a6b864] {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fx-line, #d9dce1) 65%, transparent);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.fx-up__track.is-shown[data-v-16a6b864] {
+  opacity: 1;
+}
+.fx-up__fill[data-v-16a6b864] {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fx-accent, #e5482d);
+  transition: width var(--fx-up-dur, 1800ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fx-up__track.is-shown .fx-up__fill[data-v-16a6b864] {
+  width: 100%;
+}
+.fx-up__check[data-v-16a6b864] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -11px 0 0 -11px;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.fx-up__check path[data-v-16a6b864] {
+  fill: none;
+  stroke: var(--fx-accent, #e5482d);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-up__check.is-drawn[data-v-16a6b864] {
+  opacity: 1;
+}
+.fx-up__check.is-drawn path[data-v-16a6b864] {
+  stroke-dashoffset: 0;
+}
+.fx-up[data-phase='fold'][data-v-16a6b864] {
+  border-radius: 20px;
+  transition: width 0.26s cubic-bezier(0.2, 0, 0, 1), border-radius 0.26s cubic-bezier(0.2, 0, 0, 1);
+}
+.fx-up[data-phase='progress'][data-v-16a6b864],
+.fx-up[data-phase='complete'][data-v-16a6b864],
+.fx-up[data-phase='done'][data-v-16a6b864],
+.fx-up[data-phase='fade'][data-v-16a6b864] {
+  border-radius: 20px;
+}
+.fx-up[data-phase='complete'][data-v-16a6b864] {
+  transition: width 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+.fx-up[data-phase='reset'][data-v-16a6b864] {
+  transition:
+    width var(--fx-up-reset, 400ms) cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius var(--fx-up-reset, 400ms) cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-up[data-v-16a6b864],
+  .fx-up[data-phase][data-v-16a6b864],
+  .fx-up__label[data-v-16a6b864],
+  .fx-up__track[data-v-16a6b864],
+  .fx-up__check[data-v-16a6b864],
+  .fx-up__check path[data-v-16a6b864] {
+    transition: none;
+}
+}
+
+.demo[data-v-ebae2ff8] {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.card[data-v-ebae2ff8] {
+  box-sizing: border-box;
+  width: min(320px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+}
+.card__row[data-v-ebae2ff8] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.card__icon path[data-v-ebae2ff8] {
+  fill: none;
+  stroke: color-mix(in srgb, var(--fx-ink, #16181d) 65%, var(--fx-surface, #fff));
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.card__name[data-v-ebae2ff8] {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card__btn[data-v-ebae2ff8] {
+  width: 100%;
+  justify-content: center;
+}
+.card__hint[data-v-ebae2ff8] {
+  margin: 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, var(--fx-surface, #fff));
+}

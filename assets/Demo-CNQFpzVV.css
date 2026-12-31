@@ -1,0 +1,88 @@
+
+.fx-htc[data-v-c97936b7] {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 32px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 12%, var(--fx-surface, #fff));
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  touch-action: manipulation;
+  transition-property: background-color, color, box-shadow;
+  transition-duration: var(--t, 240ms);
+  transition-timing-function: ease;
+}
+.fx-htc.is-pressed[data-v-c97936b7] {
+  background: var(--fx-accent, #e5482d);
+  color: var(--fx-surface, #fff);
+  /* 外阴影换内阴影，表示被压住 */
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.25);
+}
+.fx-htc__bar[data-v-c97936b7] {
+  position: absolute;
+  inset: 0;
+  background: var(--fx-accent, #e5482d);
+  transform: scaleX(0);
+  transition-property: transform;
+  transition-duration: 0ms;
+}
+.fx-htc__text[data-v-c97936b7] {
+  position: relative;
+  display: grid;
+}
+/* 两段文字叠在同一格，完成态只做 opacity 互换，按钮宽高不变 */
+.fx-htc__label[data-v-c97936b7],
+.fx-htc__done[data-v-c97936b7] {
+  grid-area: 1 / 1;
+  transition: opacity var(--t, 240ms) ease;
+}
+.fx-htc__done[data-v-c97936b7] {
+  color: var(--fx-surface, #fff);
+  opacity: 0;
+}
+.fx-htc.is-complete .fx-htc__label[data-v-c97936b7] {
+  opacity: 0;
+}
+.fx-htc.is-complete .fx-htc__done[data-v-c97936b7] {
+  opacity: 1;
+}
+.fx-htc[data-v-c97936b7]:focus-visible {
+  outline: 2px solid var(--fx-line, #d9dce1);
+  outline-offset: 2px;
+}
+.fx-htc[data-v-c97936b7]:disabled {
+  border-color: color-mix(in srgb, var(--fx-line, #d9dce1) 70%, var(--fx-surface, #fff));
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 4%, var(--fx-surface, #fff));
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 45%, var(--fx-surface, #fff));
+  cursor: not-allowed;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-htc[data-v-c97936b7],
+  .fx-htc__bar[data-v-c97936b7],
+  .fx-htc__label[data-v-c97936b7],
+  .fx-htc__done[data-v-c97936b7] {
+    transition-duration: 0ms !important;
+}
+}
+
+.demo[data-v-3171c360] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.del[data-v-3171c360] {
+  font-size: 22px;
+  padding: 18px 44px;
+}
+p[data-v-3171c360] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

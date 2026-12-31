@@ -1,0 +1,89 @@
+
+/* 注册后才能被 keyframes / transition 按数值插值，条的高度全靠它驱动 */
+@property --fx-bl-s {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+.fx-bar-loader[data-v-a846767c] {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  transition: opacity 240ms ease;
+}
+.fx-bar-loader.is-stopped[data-v-a846767c] {
+  opacity: 0;
+}
+.fx-bar-loader__bar[data-v-a846767c] {
+  position: relative;
+  flex: 0 1 var(--fx-bl-w, 8px);
+  min-width: 2px;
+  height: var(--fx-bl-h, 24px);
+  border-radius: 2px;
+  /* 浅底槽：整列都是线条色，竖条在它上面起伏 */
+  background: color-mix(in srgb, var(--fx-line, #d9dce1) 45%, transparent);
+  --fx-bl-s: var(--fx-bl-min, 0.25);
+  transition: --fx-bl-s 240ms cubic-bezier(0.45, 0, 0.55, 1);
+  animation-name: fx-bl-rise-a846767c;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-iteration-count: infinite;
+}
+.fx-bar-loader__bar[data-v-a846767c]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fx-accent, #e5482d);
+  transform-origin: bottom;
+  transform: scaleY(var(--fx-bl-s));
+}
+.fx-bar-loader.is-stopped .fx-bar-loader__bar[data-v-a846767c] {
+  animation: none;
+}
+@keyframes fx-bl-rise-a846767c {
+0%,
+  100% {
+    --fx-bl-s: var(--fx-bl-min, 0.25);
+}
+50% {
+    --fx-bl-s: 1;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-bar-loader__bar[data-v-a846767c] {
+    animation: none;
+    transition: none;
+    /* 静态高低错落的条，代替起伏 */
+    --fx-bl-s: var(--fx-bl-rest, 0.6);
+}
+}
+
+.demo[data-v-f27b7738] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.panel[data-v-f27b7738] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(320px, 100%);
+  padding: 14px 18px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.06);
+}
+.icon[data-v-f27b7738] {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
+.text[data-v-f27b7738] {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  white-space: nowrap;
+}
