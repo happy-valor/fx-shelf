@@ -1,0 +1,45 @@
+{
+  "slug": "grid-pulse",
+  "name": "GridPulse",
+  "title": "网格涟漪",
+  "category": "背景",
+  "trigger": "move",
+  "summary": "指针经过背景网格时，被经过的格子短暂亮起强调色，随后慢慢暗回静态网格。",
+  "props": [
+    {
+      "name": "cellSize",
+      "type": "number",
+      "default": "48",
+      "desc": "网格单元格边长，单位 px。"
+    },
+    {
+      "name": "pulseDuration",
+      "type": "number",
+      "default": "900",
+      "desc": "单个格子从亮起到完全暗下的总时长，单位 ms。"
+    },
+    {
+      "name": "peakAlpha",
+      "type": "number",
+      "default": "0.72",
+      "desc": "强调色方块在格子内的最高不透明度。"
+    },
+    {
+      "name": "lineAlpha",
+      "type": "number",
+      "default": "0.18",
+      "desc": "网格线条不透明度。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Grid Ripple（网格涟漪）",
+    "prompt": "网格背景用 Grid Ripple：指针移动经过时，48px 格子内点亮强调色方块，尺寸约格子 62%，900ms 内不透明度 0→0.72→0，缩放 0.72→1.04→1；前 18% ease-out，后段 standard。快速移动按半格补采样，最多 64 步，同格不叠加，上限 32。减弱动态时不生成方块；克制在峰值 0.72、网格线 0.18。"
+  }
+}
