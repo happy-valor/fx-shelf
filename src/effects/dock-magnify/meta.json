@@ -1,0 +1,45 @@
+{
+  "slug": "dock-magnify",
+  "name": "DockMagnify",
+  "title": "停靠栏放大",
+  "category": "导航",
+  "trigger": "move",
+  "summary": "指针在停靠栏上移动时，靠近的图标放大，邻近图标依次变小并被推开，离开后平滑恢复。",
+  "props": [
+    {
+      "name": "maxScale",
+      "type": "number",
+      "default": "1.8",
+      "desc": "指针正下方图标的最大放大倍数"
+    },
+    {
+      "name": "influenceRadius",
+      "type": "number",
+      "default": "120",
+      "desc": "影响半径，决定邻近图标跟着变小的范围"
+    },
+    {
+      "name": "baseSize",
+      "type": "number",
+      "default": "48",
+      "desc": "图标默认边长"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "12",
+      "desc": "图标默认间距"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Dock Magnification（停靠栏放大）",
+    "prompt": "停靠栏用 Dock Magnification：指针移动时，48px 图标正下方最多放大 1.8 倍，120px 内按余弦衰减并被推开，间距 12px；逐帧 60ms 时间常数收敛，离开后 240ms cubic-bezier(0.22,1,0.36,1) 回位。减弱动态时不缩放，仅颜色/轮廓；别超过 1.8 倍、120px，避免溢出抖动。"
+  }
+}
