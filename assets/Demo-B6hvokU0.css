@@ -1,0 +1,96 @@
+
+.fx-tp[data-v-1f80210f] {
+  position: relative;
+  display: inline-block;
+  --c: var(--fx-accent, #e5482d);
+}
+.fx-tp.is-away[data-v-1f80210f] {
+  --c: var(--fx-ink, #16181d);
+}
+.fx-tp.is-offline[data-v-1f80210f] {
+  --c: var(--fx-line, #d9dce1);
+}
+.fx-tp__dot[data-v-1f80210f] {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 1;
+  transition:
+    background-color 0.24s ease-out,
+    opacity 0.24s ease-out;
+}
+.fx-tp.is-away .fx-tp__dot[data-v-1f80210f] {
+  opacity: 0.85;
+}
+.fx-tp.is-offline .fx-tp__dot[data-v-1f80210f] {
+  opacity: 0.35;
+  animation: fx-tp-breathe-1f80210f var(--bpm) ease-in-out infinite;
+}
+.fx-tp__ring[data-v-1f80210f] {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 0.18s linear;
+}
+.fx-tp__ring.is-fading[data-v-1f80210f] {
+  opacity: 0;
+}
+.fx-tp__pulse[data-v-1f80210f] {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--c);
+  border-radius: 50%;
+  opacity: 0;
+  animation-name: fx-tp-out-1f80210f;
+  animation-iteration-count: infinite;
+}
+@keyframes fx-tp-out-1f80210f {
+from {
+    transform: scale(1);
+    opacity: var(--rfrom);
+}
+to {
+    transform: scale(var(--rscale));
+    opacity: 0;
+}
+}
+@keyframes fx-tp-breathe-1f80210f {
+0%,
+  100% {
+    opacity: 0.35;
+}
+50% {
+    opacity: 0.22;
+}
+}
+.fx-tp.is-paused .fx-tp__pulse[data-v-1f80210f],
+.fx-tp.is-paused .fx-tp__dot[data-v-1f80210f] {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 停止扩散和呼吸，只留中心点颜色与透明度差异 */
+.fx-tp__ring[data-v-1f80210f] {
+    display: none;
+}
+.fx-tp__dot[data-v-1f80210f] {
+    animation: none;
+    transition: none;
+}
+}
+
+.demo[data-v-defb341a] {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 100%;
+}
+.dot[data-v-defb341a] {
+  flex: none;
+}
+.label[data-v-defb341a] {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--fx-ink, #16181d);
+  line-height: 1;
+}

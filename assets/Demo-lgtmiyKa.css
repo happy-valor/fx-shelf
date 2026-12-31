@@ -1,0 +1,62 @@
+
+.fx-orbit[data-v-a000a062] {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.fx-orbit__inner[data-v-a000a062] {
+  position: absolute;
+  inset: 0;
+}
+.fx-orbit__orbit[data-v-a000a062] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 50%;
+}
+.fx-orbit__center[data-v-a000a062] {
+  position: absolute;
+  left: calc(50% - 3px);
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fx-ink, #16181d);
+}
+.fx-orbit__set[data-v-a000a062] {
+  position: absolute;
+  inset: 0;
+}
+.fx-orbit__dot[data-v-a000a062],
+.fx-orbit__trail[data-v-a000a062] {
+  position: absolute;
+  left: calc(50% - 4px);
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fx-accent, #e5482d);
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-orbit__dot[data-v-a000a062],
+  .fx-orbit__trail[data-v-a000a062] {
+    transition: none !important;
+}
+}
+
+.demo[data-v-effc608f] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 100%;
+}
+.demo__text[data-v-effc608f] {
+  margin: 0;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 70%, transparent);
+  font-size: 15px;
+}

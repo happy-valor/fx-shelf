@@ -1,0 +1,132 @@
+
+.fx-sd[data-v-2987187d] {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  padding: 14px 22px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 14px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-timing-function: ease-out;
+}
+.fx-sd[data-v-2987187d]:hover { border-color: color-mix(in srgb, var(--fx-ink, #16181d) 30%, var(--fx-line, #d9dce1));
+}
+.fx-sd[data-v-2987187d]:active { transform: scale(0.99);
+}
+.fx-sd[data-v-2987187d]:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 3px;
+}
+.fx-sd__num[data-v-2987187d] { position: relative; display: inline-block; font-size: 40px; font-weight: 700; line-height: 1.1;
+}
+.fx-sd__delta[data-v-2987187d] { position: relative; display: inline-block; font-size: 18px; font-weight: 600;
+}
+/* 隐藏的最长文本负责预留宽度 */
+.fx-sd__sizer[data-v-2987187d] { visibility: hidden;
+}
+.fx-sd__swap[data-v-2987187d] { position: absolute; inset: 0; white-space: nowrap;
+}
+.fx-sd__swap--in[data-v-2987187d] { animation: fx-sd-in-2987187d ease-out both;
+}
+.fx-sd__swap--out[data-v-2987187d] { animation: fx-sd-out-2987187d ease-out both;
+}
+.fx-sd__swap--fadein[data-v-2987187d] { animation: fx-sd-fadein-2987187d ease-out both;
+}
+.fx-sd__swap--fadeout[data-v-2987187d] { animation: fx-sd-fadeout-2987187d ease-out both;
+}
+@keyframes fx-sd-in-2987187d {
+from { opacity: 0; transform: translateY(8px);
+}
+to { opacity: 1; transform: none;
+}
+}
+@keyframes fx-sd-out-2987187d {
+from { opacity: 1; transform: none;
+}
+to { opacity: 0; transform: translateY(-8px);
+}
+}
+@keyframes fx-sd-fadein-2987187d {
+from { opacity: 0;
+}
+to { opacity: 1;
+}
+}
+@keyframes fx-sd-fadeout-2987187d {
+from { opacity: 1;
+}
+to { opacity: 0;
+}
+}
+.fx-sd__arrow[data-v-2987187d] { display: inline-flex; perspective: 600px;
+}
+.fx-sd__arrow--pulse[data-v-2987187d] { animation: fx-sd-pulse-2987187d 120ms ease-out;
+}
+@keyframes fx-sd-pulse-2987187d {
+50% { transform: scale(1.06);
+}
+}
+.fx-sd__rotor[data-v-2987187d] {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 16px;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-sd__arrow--snap .fx-sd__rotor[data-v-2987187d] { transition: none;
+}
+/* 三角形转 180 度正好变成向下的箭头 */
+.fx-sd__tri[data-v-2987187d] {
+  position: absolute;
+  left: 1px;
+  top: 2px;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 12px solid var(--fx-ink, #16181d);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.fx-sd__tri--on[data-v-2987187d] { opacity: 1;
+}
+.fx-sd__bar[data-v-2987187d] {
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--fx-ink, #16181d);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.fx-sd__bar--on[data-v-2987187d] { opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-sd__swap--in[data-v-2987187d] { animation-name: fx-sd-fadein-2987187d;
+}
+.fx-sd__swap--out[data-v-2987187d] { animation-name: fx-sd-fadeout-2987187d;
+}
+.fx-sd__rotor[data-v-2987187d] { transition: none;
+}
+.fx-sd__arrow--pulse[data-v-2987187d] { animation: none;
+}
+}
+
+.demo[data-v-22b98d29] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.demo__title[data-v-22b98d29] {
+  margin: 0;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

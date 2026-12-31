@@ -1,0 +1,67 @@
+
+.fx-cp[data-v-98751fc6] {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fx-surface, #fff);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.fx-cp[data-v-98751fc6]:hover {
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 6%, var(--fx-surface, #fff));
+}
+.fx-cp[data-v-98751fc6]:active {
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 12%, var(--fx-surface, #fff));
+}
+.fx-cp[data-v-98751fc6]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-cp__svg[data-v-98751fc6] {
+  display: block;
+}
+.fx-cp__track[data-v-98751fc6] {
+  stroke: var(--fx-line, #d9dce1);
+}
+.fx-cp__arc[data-v-98751fc6] {
+  stroke: var(--fx-accent, #e5482d);
+  /* 虚线默认从 3 点起画，转 -90 度把起点挪到 12 点，弧沿顺时针增长 */
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.fx-cp__text[data-v-98751fc6] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--fx-ink, #16181d);
+  font-size: var(--fs, 40px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-cp[data-v-98751fc6] {
+    transition: none;
+}
+}
+
+.demo[data-v-623cd3b4] {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.demo__label[data-v-623cd3b4] {
+  margin: 0;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+  font-size: 13px;
+}
+.demo__hint[data-v-623cd3b4] {
+  margin: 0;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+  font-size: 12px;
+}
