@@ -1,0 +1,51 @@
+{
+  "slug": "underline-link",
+  "name": "UnderlineLink",
+  "title": "下划线链接",
+  "category": "文字",
+  "trigger": "hover",
+  "summary": "悬停链接时，强调色下划线从文字左侧画入；离开时，下划线从左侧向右擦除退出。",
+  "props": [
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "2",
+      "desc": "下划线粗细，单位 px。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "280",
+      "desc": "下划线画入时长，单位 ms。"
+    },
+    {
+      "name": "exitDuration",
+      "type": "number",
+      "default": "220",
+      "desc": "下划线向右退出时长，单位 ms。"
+    },
+    {
+      "name": "ease",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 0.61, 0.36, 1)",
+      "desc": "画入缓动曲线；退出固定使用 ease-out。"
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "3",
+      "desc": "下划线与文字基线之间的间距，单位 px。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Animated Underline（动画下划线）",
+    "prompt": "链接用 Animated Underline：悬停时 2px 强调色下划线在基线下 3px 处从文字左侧画入，280ms，cubic-bezier(0.22,0.61,0.36,1)，铺满文字宽；离开时从当前右边界起，220ms ease-out 向右擦除，结束复位到左端隐藏。减弱动态直接显隐；对比不足改用文字色，禁用链接不显示。"
+  }
+}
