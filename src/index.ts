@@ -18,6 +18,7 @@ export { default as MeshGradient } from './effects/mesh-gradient/MeshGradient.vu
 export { default as NavSlideIndicator } from './effects/nav-slide-indicator/NavSlideIndicator.vue'
 export { default as NeumorphicToggle } from './effects/neumorphic-toggle/NeumorphicToggle.vue'
 export { default as NumberRoll } from './effects/number-roll/NumberRoll.vue'
+export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'
 export { default as SpecularHighlightButton } from './effects/specular-highlight/SpecularHighlightButton.vue'
 export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'
 export { default as SpringDrawerHandle } from './effects/spring-drawer-handle/SpringDrawerHandle.vue'

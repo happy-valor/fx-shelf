@@ -1,0 +1,51 @@
+{
+  "slug": "slide-in-toast",
+  "name": "SlideInToast",
+  "title": "滑入通知",
+  "category": "反馈",
+  "trigger": "click",
+  "summary": "点击后通知从屏幕边缘滑入并堆叠，停留后自动滑出，也可手动关闭。",
+  "props": [
+    {
+      "name": "position",
+      "type": "'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'",
+      "default": "'bottom-right'",
+      "desc": "通知堆叠的屏幕角落"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "单条通知滑入、滑出和补位的时长，单位毫秒"
+    },
+    {
+      "name": "autoClose",
+      "type": "number",
+      "default": "4000",
+      "desc": "通知停留多久后自动滑出；0 表示不自动关闭"
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "default": "3",
+      "desc": "最多同时显示的通知条数，超出时最远端先退场"
+    },
+    {
+      "name": "stackGap",
+      "type": "number",
+      "default": "12",
+      "desc": "通知之间的间距，单位像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Stacked Toast（堆叠吐司通知）",
+    "prompt": "通知卡片用 Stacked Toast：点击后卡片从屏幕角落外水平滑入贴边，其余卡片按 12px 间距补位，时长 320ms；滑入用减速曲线，补位用标准缓动曲线；停留 4000ms 或点关闭按钮后滑出，最多同屏 3 条，超出时最远端先退场，退场后移除。减弱动态时改为淡入淡出；别堆超过 3 条，别加缩放、模糊或旋转。"
+  }
+}
