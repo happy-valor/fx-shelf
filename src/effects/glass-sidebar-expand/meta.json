@@ -1,0 +1,51 @@
+{
+  "slug": "glass-sidebar-expand",
+  "name": "GlassSidebarExpand",
+  "title": "玻璃侧边栏",
+  "category": "导航",
+  "trigger": "click",
+  "summary": "点击顶部按钮，左侧图标条展开为毛玻璃导航面板，显示品牌、搜索和菜单；再点更快收回到图标条。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "boolean",
+      "default": "False",
+      "desc": "是否展开导航面板"
+    },
+    {
+      "name": "expandedWidth",
+      "type": "number",
+      "default": "260",
+      "desc": "展开后导航面板宽度（px）"
+    },
+    {
+      "name": "collapsedWidth",
+      "type": "number",
+      "default": "64",
+      "desc": "收起时图标条宽度（px）"
+    },
+    {
+      "name": "glassOpacity",
+      "type": "number",
+      "default": "0.78",
+      "desc": "玻璃面板背景不透明度，0 到 1"
+    },
+    {
+      "name": "rebound",
+      "type": "number",
+      "default": "12",
+      "desc": "展开回弹超出宽度（px），0 表示不回弹"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Glassmorphism Sidebar（玻璃拟态侧边栏）",
+    "prompt": "Glassmorphism Sidebar 用在左侧导航：点击按钮，64px 图标条展开为 260px 毛玻璃面板，背景不透明度 0.78、模糊 18px；宽度先超到 272px 再回弹，374ms+146ms，弹性曲线。内容错开淡入左移 12px，320ms；再点收回 64px。减弱动态只留 120ms 宽度和透明度变化；回弹不超过 12px，模糊别压文字。"
+  }
+}
