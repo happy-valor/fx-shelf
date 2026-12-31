@@ -1,0 +1,51 @@
+{
+  "slug": "flip-clock",
+  "name": "FlipClock",
+  "title": "翻页时钟",
+  "category": "数据",
+  "trigger": "loop",
+  "summary": "数字牌像翻页钟一样上下翻落走时，秒位每跳一格，进位时分位和时位同步翻页。",
+  "props": [
+    {
+      "name": "format",
+      "type": "'hh:mm:ss' | 'hh:mm' | 'mm:ss'",
+      "default": "'hh:mm:ss'",
+      "desc": "显示格式；mm:ss 只显示分和秒，适合倒计时或到达时间。"
+    },
+    {
+      "name": "tickMs",
+      "type": "number",
+      "default": "1000",
+      "desc": "走时间隔，毫秒；秒位按此间隔跳格，分位和时位按进位更新。"
+    },
+    {
+      "name": "flipDuration",
+      "type": "number",
+      "default": "360",
+      "desc": "单次翻页动画总时长，毫秒；影响翻落和翻入速度。"
+    },
+    {
+      "name": "showColon",
+      "type": "boolean",
+      "default": "true",
+      "desc": "是否显示冒号；冒号随走时轻微闪烁。"
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "desc": "是否暂停走时；暂停后停在当前数字，恢复后继续。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Flip Clock（翻页时钟）",
+    "prompt": "数字时钟用Flip Clock循环走时：秒位每1000ms跳格，进位时分/时位同步翻页；变化位上片162ms曲线0.4,0,0.2,1从0°折到90°，下片延迟36ms再162ms曲线0.2,0.7,0.3,1从-90°折回0°，冒号300ms闪到0.25。减弱动态时停走显示；翻片只做90°折转，不加缩放模糊阴影。"
+  }
+}
