@@ -1,0 +1,51 @@
+{
+  "slug": "stagger-list",
+  "name": "StaggerList",
+  "title": "交错列表",
+  "category": "列表",
+  "trigger": "click",
+  "summary": "点击刷新后，列表项按顺序从下方错开淡入，旧项先快速退场。",
+  "props": [
+    {
+      "name": "items",
+      "type": "string[]",
+      "default": "必填",
+      "desc": "列表项文字，刷新时打乱顺序重新入场"
+    },
+    {
+      "name": "staggerMs",
+      "type": "number",
+      "default": "70",
+      "desc": "相邻列表项入场间隔毫秒数"
+    },
+    {
+      "name": "durationMs",
+      "type": "number",
+      "default": "360",
+      "desc": "单个列表项入场动画时长"
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": "18",
+      "desc": "列表项入场前相对最终位置的垂直偏移像素"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 1, 0.3, 1)",
+      "desc": "列表项入场缓动曲线"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Staggered List（交错列表）",
+    "prompt": "列表用 Staggered List：点刷新后旧项先统一 160ms 上移 8px 淡出，新项按顺序从下方 18px 上移淡入 360ms，缓动 cubic-bezier(0.22,1,0.3,1)，间隔 70ms，条数多时压缩到 1.2s 内落位并保持原位。减弱动态时退场/入场 120ms、位移 0；间隔别超 70ms，退场别拖长。"
+  }
+}
