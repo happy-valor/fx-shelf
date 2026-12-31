@@ -1,0 +1,51 @@
+{
+  "slug": "typewriter-text",
+  "name": "TypewriterText",
+  "title": "打字机文字",
+  "category": "文字",
+  "trigger": "loop",
+  "summary": "一行文字逐字打出、停顿、逐字删除，再换下一句循环。",
+  "props": [
+    {
+      "name": "phrases",
+      "type": "string[]",
+      "default": "[\"正在编译组件库\", \"正在优化动效\", \"正在准备发布\"]",
+      "desc": "循环播放的句子数组"
+    },
+    {
+      "name": "typingSpeed",
+      "type": "number",
+      "default": "70",
+      "desc": "逐字打出的间隔，单位毫秒"
+    },
+    {
+      "name": "deletingSpeed",
+      "type": "number",
+      "default": "35",
+      "desc": "逐字删除的间隔，单位毫秒"
+    },
+    {
+      "name": "pauseAfterTyped",
+      "type": "number",
+      "default": "1200",
+      "desc": "打完一句后的停顿时间，单位毫秒"
+    },
+    {
+      "name": "pauseAfterDeleted",
+      "type": "number",
+      "default": "400",
+      "desc": "删空一句后的停顿时间，单位毫秒"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Typewriter Effect（打字机效果）",
+    "prompt": "单行状态文案用 Typewriter Effect：循环句子，逐字70ms打出，字入120ms缓出上移0.12em；停1200ms，光标1s闪；逐字35ms删除，字出100ms缓入上移0.12em；停400ms换句。最长句占位防跳宽。减弱动态只整句淡入第一句600ms，不循环不闪；位移不超0.12em，不加缩放模糊。"
+  }
+}
