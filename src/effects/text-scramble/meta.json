@@ -1,0 +1,51 @@
+{
+  "slug": "text-scramble",
+  "name": "TextScramble",
+  "title": "乱序重组文字",
+  "category": "文字",
+  "trigger": "hover",
+  "summary": "悬停时文字逐字符乱跳，然后从左到右定回目标文字。",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "READY",
+      "desc": "最终要显示的目标文字"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "650",
+      "desc": "单个字符从开始乱序到定住的时长，单位 ms"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "50",
+      "desc": "从左到右相邻字符定住的时间差，单位 ms"
+    },
+    {
+      "name": "charset",
+      "type": "string",
+      "default": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?",
+      "desc": "乱序时随机替换使用的字符池"
+    },
+    {
+      "name": "jitter",
+      "type": "number",
+      "default": "4",
+      "desc": "乱序时字符在占位内的最大偏移像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Scramble Text（乱序文字）",
+    "prompt": "短标题或按钮文字用 Scramble Text：悬停时每个非空格字符每 50ms 从字符池随机换字，并在原占位内最多偏移 4px；650ms 起从左到右每隔 50ms 定回目标字，定住用 180ms cubic-bezier(0.34,1.56,0.64,1) 归位并高亮 360ms 后恢复；移开时未定住的直接回目标字，200ms ease-out。减弱动态时直接显示目标文字；乱跳幅度别超过 4px，不要改变字宽或推动后续字符。"
+  }
+}
