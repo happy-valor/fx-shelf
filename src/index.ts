@@ -2,6 +2,7 @@
 export { default as AccordionSmooth } from './effects/accordion-smooth/AccordionSmooth.vue'
 export { default as AuroraBackground } from './effects/aurora-background/AuroraBackground.vue'
 export { default as AutocompleteField } from './effects/autocomplete-field/AutocompleteField.vue'
+export { default as BarChartGrow } from './effects/bar-chart-grow/BarChartGrow.vue'
 export { default as BarLoader } from './effects/bar-loader/BarLoader.vue'
 export { default as BentoGrid } from './effects/bento-grid/BentoGrid.vue'
 export { default as BorderBeam } from './effects/border-beam/BorderBeam.vue'
