@@ -1,0 +1,51 @@
+{
+  "slug": "scrollytelling-steps",
+  "name": "ScrollytellingSteps",
+  "title": "滚动叙事步骤",
+  "category": "滚动",
+  "trigger": "scroll",
+  "summary": "左侧步骤文字滚动时，右侧吸顶状态图会移动当前标记并切换节点状态。",
+  "props": [
+    {
+      "name": "steps",
+      "type": "{ title: string; body: string }[]",
+      "default": "[]",
+      "desc": "左侧步骤内容；至少 2 项才能看到状态切换。"
+    },
+    {
+      "name": "stickyTop",
+      "type": "number",
+      "default": "96",
+      "desc": "右侧状态图吸顶距离，单位 px。"
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "标记移动、连线生长、节点切换的时长，单位 ms。"
+    },
+    {
+      "name": "activeScale",
+      "type": "number",
+      "default": "1.18",
+      "desc": "当前节点相对普通节点的放大倍数。"
+    },
+    {
+      "name": "stepMinHeight",
+      "type": "string",
+      "default": "'70vh'",
+      "desc": "每个步骤块最小高度，用于控制滚动节奏。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Scroll Progress Stepper（滚动进度步骤条）",
+    "prompt": "滚动叙事步骤用 Scroll Progress Stepper：每步最小高70vh，步骤中心到视口中线时，右侧96px吸顶标记移到当前节点，连线scaleY0→1，节点放大1.18，420ms cubic-bezier(0.22,1,0.36,1)。减弱动态时取消过渡与放大；间距限24–48px，别加旋转、模糊或弹跳。"
+  }
+}
