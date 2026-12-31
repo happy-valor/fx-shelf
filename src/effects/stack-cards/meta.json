@@ -1,0 +1,45 @@
+{
+  "slug": "stack-cards",
+  "name": "StackCards",
+  "title": "卡片堆",
+  "category": "卡片",
+  "trigger": "click",
+  "summary": "点击最上面卡片，它滑到最底，后面卡片依次顶上来。",
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": "4",
+      "desc": "卡片数量，至少 2 张才能形成明显换卡效果。"
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "16",
+      "desc": "相邻卡片之间的堆叠错位距离，单位为像素。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "单次换卡动画时长，单位为毫秒。"
+    },
+    {
+      "name": "arc",
+      "type": "number",
+      "default": "28",
+      "desc": "最上面卡片移到最底时向外绕行的距离，单位为像素。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Card Stack（卡片堆叠）",
+    "prompt": "卡片堆用 Card Stack：点击最上面卡片，它向右外绕 28px、上抬约 11px 后落到最底，其余卡片依次向左上移动 16px、放大 4% 顶上来，时长 420ms，cubic-bezier(0.2,0.8,0.2,1)，后续卡片按层级错开 40ms，结束后最底卡透明度 0.72。减弱动态直接换序；错位和绕行别超过 16px、28px，不加旋转模糊。"
+  }
+}

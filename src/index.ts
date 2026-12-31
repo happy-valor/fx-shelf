@@ -95,6 +95,7 @@ export { default as SpecularHighlightButton } from './effects/specular-highlight
 export { default as SplitCompare } from './effects/split-compare/SplitCompare.vue'
 export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'
 export { default as SpringDrawerHandle } from './effects/spring-drawer-handle/SpringDrawerHandle.vue'
+export { default as StackCards } from './effects/stack-cards/StackCards.vue'
 export { default as StaggerList } from './effects/stagger-list/StaggerList.vue'
 export { default as StarRating } from './effects/star-rating/StarRating.vue'
 export { default as StatDelta } from './effects/stat-delta/StatDelta.vue'
