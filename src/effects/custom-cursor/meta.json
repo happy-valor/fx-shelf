@@ -1,0 +1,51 @@
+{
+  "slug": "custom-cursor",
+  "name": "CustomCursor",
+  "title": "自定义光标",
+  "category": "图片",
+  "trigger": "move",
+  "summary": "进入图片区域后原生光标变成带文字圆，移到可点元素上时圆变大变方并切换文字。",
+  "props": [
+    {
+      "name": "defaultText",
+      "type": "string",
+      "default": "查看",
+      "desc": "默认光标圆内显示的文字"
+    },
+    {
+      "name": "actionText",
+      "type": "string",
+      "default": "放大",
+      "desc": "碰到可点元素时显示的文字"
+    },
+    {
+      "name": "follow",
+      "type": "number",
+      "default": "0.18",
+      "desc": "光标跟随指针的插值强度，0.05 更延迟，0.4 更跟手"
+    },
+    {
+      "name": "morphDuration",
+      "type": "number",
+      "default": "220",
+      "desc": "光标碰到可点元素时的变形时长，单位毫秒"
+    },
+    {
+      "name": "hitPadding",
+      "type": "number",
+      "default": "6",
+      "desc": "可点元素判定范围外扩像素，让光标提前变形"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Custom Cursor（自定义光标）",
+    "prompt": "图片区用 Custom Cursor：进入后原生光标变 44px 圆写“查看”，0.18 跟随；外扩 6px 命中可点元素，220ms 弹性变 72px 圆角方切“放大”，离开 180ms、移出 160ms ease-out 回落淡出。减弱动态时取消跟随和过渡；文字单行，最大 72px。"
+  }
+}

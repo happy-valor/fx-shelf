@@ -6,6 +6,7 @@ export { default as BrutalButton } from './effects/brutal-button/BrutalButton.vu
 export { default as CheckboxTick } from './effects/checkbox-tick/CheckboxTick.vue'
 export { default as ChromaticAberration } from './effects/chromatic-aberration/ChromaticAberration.vue'
 export { default as CursorTrail } from './effects/cursor-trail/CursorTrail.vue'
+export { default as CustomCursor } from './effects/custom-cursor/CustomCursor.vue'
 export { default as DuotoneImage } from './effects/duotone-image/DuotoneImage.vue'
 export { default as FilmGrain } from './effects/film-grain/FilmGrain.vue'
 export { default as FlipSortList } from './effects/flip-sort/FlipSortList.vue'
