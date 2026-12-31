@@ -1,0 +1,51 @@
+{
+  "slug": "search-expand",
+  "name": "SearchExpand",
+  "title": "展开搜索",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击圆形放大镜按钮，它从中心向两侧展开成搜索输入框，放大镜滑到左侧，失焦无内容时反向收回。",
+  "props": [
+    {
+      "name": "expandedWidth",
+      "type": "number",
+      "default": "280",
+      "desc": "展开后搜索框总宽度，单位 px"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "360",
+      "desc": "展开动画时长，单位 ms；收起自动缩短为 0.85 倍"
+    },
+    {
+      "name": "closeOnBlur",
+      "type": "boolean",
+      "default": "true",
+      "desc": "失焦且无内容时是否自动收起"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "'搜索'",
+      "desc": "输入框占位文字"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用：不展开、不可输入"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Expanding Search Bar（展开搜索栏）",
+    "prompt": "搜索栏用 Expanding Search Bar：点44px圆形放大镜，容器从中心向两侧展开到280px，圆角50%变12px；输入框延迟80ms淡入并左移12px，展开后聚焦。展开360ms缓出，失焦无内容306ms标准缓动收回。减弱动态时1ms完成并立即聚焦；不要缩放、模糊或图标额外动画。"
+  }
+}
