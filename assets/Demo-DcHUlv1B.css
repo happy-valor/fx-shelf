@@ -1,0 +1,19 @@
+
+.demo[data-v-492006d4] {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.num[data-v-492006d4] {
+  font-size: 56px;
+  font-weight: 700;
+}
+button[data-v-492006d4] {
+  padding: 8px 16px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  cursor: pointer;
+}
