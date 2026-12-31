@@ -49,6 +49,7 @@ export { default as SplitCompare } from './effects/split-compare/SplitCompare.vu
 export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'
 export { default as SpringDrawerHandle } from './effects/spring-drawer-handle/SpringDrawerHandle.vue'
 export { default as StaggerList } from './effects/stagger-list/StaggerList.vue'
+export { default as StickyNavShrink } from './effects/sticky-nav-shrink/StickyNavShrink.vue'
 export { default as StickyStack } from './effects/sticky-stack/StickyStack.vue'
 export { default as StretchArrow } from './effects/stretch-arrow/StretchArrow.vue'
 export { default as TextMaskReveal } from './effects/text-mask-reveal/TextMaskReveal.vue'

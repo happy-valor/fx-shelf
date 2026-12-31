@@ -1,0 +1,45 @@
+{
+  "slug": "sticky-nav-shrink",
+  "name": "StickyNavShrink",
+  "title": "吸顶导航收窄",
+  "category": "导航",
+  "trigger": "scroll",
+  "summary": "向下滚动时顶部导航条整体收窄变紧凑，向上滚动后恢复舒展。",
+  "props": [
+    {
+      "name": "expandedHeight",
+      "type": "number",
+      "default": "64",
+      "desc": "初始导航条高度，单位 px。"
+    },
+    {
+      "name": "compactHeight",
+      "type": "number",
+      "default": "44",
+      "desc": "下滚后紧凑导航条高度，单位 px。"
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": "32",
+      "desc": "向下滚动多少像素后开始收窄。"
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": "280",
+      "desc": "收窄和恢复的过渡时长，单位 ms。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Condensing Header（吸顶导航收窄）",
+    "prompt": "页面顶部导航条用 Condensing Header（吸顶导航收窄）：向下滚动超过 32px 后，导航高度从 64px 收到 44px，内边距、字号和间距同步收紧，用时 280ms，缓出曲线（0.22,1,0.36,1）；向上回到 20px 以下恢复。减弱动态时直接切换状态，不做过渡；阈值附近加 12px 滞后，避免反复抖动。"
+  }
+}
