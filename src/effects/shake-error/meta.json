@@ -1,0 +1,45 @@
+{
+  "slug": "shake-error",
+  "name": "ShakeError",
+  "title": "错误抖动",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击提交校验失败时，输入框短促水平抖动，下方出现错误原因。",
+  "props": [
+    {
+      "name": "shakeDistance",
+      "type": "number",
+      "default": "8",
+      "desc": "最大水平抖动距离，单位 px"
+    },
+    {
+      "name": "shakeDuration",
+      "type": "number",
+      "default": "360",
+      "desc": "抖动总时长，单位 ms"
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "default": "邮箱格式不正确",
+      "desc": "校验失败时显示的原因文字"
+    },
+    {
+      "name": "clearOnInput",
+      "type": "boolean",
+      "default": "true",
+      "desc": "输入时是否自动清除错误状态"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Error Shake（错误抖动）",
+    "prompt": "输入框用 Error Shake：点击提交校验失败时 360ms 内按 ease-out 水平抖动，最大 8px，依次 -8、+6、-4、+2 后归零；下方错误文字 180ms 从下移 6px 淡入，输入即清除。减弱动态时不抖，直接显示；幅度不超过框宽 10%，不加旋转缩放模糊。"
+  }
+}
