@@ -8,6 +8,7 @@ export { default as DuotoneImage } from './effects/duotone-image/DuotoneImage.vu
 export { default as FilmGrain } from './effects/film-grain/FilmGrain.vue'
 export { default as GlassPanel } from './effects/glass-panel/GlassPanel.vue'
 export { default as HalftoneDots } from './effects/halftone-dots/HalftoneDots.vue'
+export { default as LayeredShadowCard } from './effects/layered-shadow/LayeredShadowCard.vue'
 export { default as MagneticButton } from './effects/magnetic-button/MagneticButton.vue'
 export { default as MeshGradient } from './effects/mesh-gradient/MeshGradient.vue'
 export { default as NavSlideIndicator } from './effects/nav-slide-indicator/NavSlideIndicator.vue'

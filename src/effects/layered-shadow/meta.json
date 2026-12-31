@@ -1,0 +1,45 @@
+{
+  "slug": "layered-shadow",
+  "name": "LayeredShadowCard",
+  "title": "多层阴影卡",
+  "category": "卡片",
+  "trigger": "hover",
+  "summary": "悬停卡片时，原本叠在一起的阴影层逐层向下拉开，卡片像被拿起，离开后收回。",
+  "props": [
+    {
+      "name": "layers",
+      "type": "number",
+      "default": "4",
+      "desc": "阴影层数，越多层次越明显，但性能开销越大"
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": "10",
+      "desc": "每层阴影拉开的距离，单位 px"
+    },
+    {
+      "name": "lift",
+      "type": "number",
+      "default": "8",
+      "desc": "卡片悬停时抬起的高度，单位 px"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "280",
+      "desc": "悬停进入时的动画时长，单位 ms"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Layered Shadow Hover（分层阴影悬停）",
+    "prompt": "卡片用 Layered Shadow Hover：hover卡片上移8px，4层阴影每层下移10px，逐层延迟40ms，280ms cubic-bezier(.22,1,.36,1)；离开224ms收回。减弱动态取消位移和过渡，保留4px模糊、0.18透明度。最多5层，总拉开不超卡高1/3。"
+  }
+}
