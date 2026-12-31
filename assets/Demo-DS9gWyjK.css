@@ -1,0 +1,62 @@
+
+.fx-tick[data-v-570dcc07] {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fx-tick__box[data-v-570dcc07] {
+  display: inline-flex;
+  transform: scale(1);
+  transition-property: transform;
+}
+.fx-tick__rect[data-v-570dcc07] {
+  fill: none;
+  stroke: var(--fx-line, #d9dce1);
+  stroke-width: 2.5;
+  transition-property: stroke;
+  transition-duration: var(--fx-tick-dur, 320ms);
+}
+.fx-tick.is-checked .fx-tick__rect[data-v-570dcc07] {
+  stroke: var(--fx-accent, #e5482d);
+}
+.fx-tick__check[data-v-570dcc07] {
+  fill: none;
+  stroke: var(--fx-accent, #e5482d);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  transition-property: stroke-dashoffset;
+  transition-duration: var(--fx-tick-dur, 320ms);
+  transition-timing-function: var(--fx-tick-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.fx-tick[data-v-570dcc07]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.fx-tick[data-v-570dcc07]:disabled {
+  cursor: not-allowed;
+}
+.fx-tick:disabled .fx-tick__rect[data-v-570dcc07] {
+  stroke: color-mix(in oklab, var(--fx-line, #d9dce1) 50%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-tick__box[data-v-570dcc07],
+  .fx-tick__rect[data-v-570dcc07],
+  .fx-tick__check[data-v-570dcc07] {
+    transition: none;
+}
+}
+
+.demo[data-v-d293544e] {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 100%;
+}
+.demo__label[data-v-d293544e] {
+  font-size: 16px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 65%, transparent);
+}

@@ -1,0 +1,102 @@
+
+.fx-lsc[data-v-d5aa1b59] {
+  display: inline-block;
+}
+.fx-lsc__box[data-v-d5aa1b59] {
+  position: relative;
+}
+.fx-lsc__card[data-v-d5aa1b59] {
+  position: relative;
+  z-index: 1;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 12%, var(--fx-surface, #fff));
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  transition: transform var(--dur-off, 224ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-lsc__layer[data-v-d5aa1b59] {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  /* 阴影色取文字色与底色混合，深浅主题下都成立 */
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 75%, var(--fx-surface, #fff));
+  opacity: 0.18;
+  filter: blur(4px);
+  transition-property: transform, opacity, filter;
+  transition-duration: var(--dur-off, 224ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d-off, 0ms);
+}
+/* 中途移开指针时，各层从当前位移继续过渡，靠的是 CSS transition 本身 */
+.fx-lsc:hover .fx-lsc__card[data-v-d5aa1b59],
+.fx-lsc:active .fx-lsc__card[data-v-d5aa1b59],
+.fx-lsc:focus-within .fx-lsc__card[data-v-d5aa1b59] {
+  transform: translateY(calc(var(--lift, 8px) * -1));
+  transition-duration: var(--dur, 280ms);
+}
+.fx-lsc:hover .fx-lsc__layer[data-v-d5aa1b59],
+.fx-lsc:active .fx-lsc__layer[data-v-d5aa1b59],
+.fx-lsc:focus-within .fx-lsc__layer[data-v-d5aa1b59] {
+  transform: translateY(var(--ty, 0px));
+  filter: blur(var(--blur-on, 4px));
+  opacity: var(--alpha-on, 0.18);
+  transition-duration: var(--dur, 280ms);
+  transition-delay: var(--d-on, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-lsc__card[data-v-d5aa1b59],
+  .fx-lsc__layer[data-v-d5aa1b59] {
+    transition: none;
+}
+.fx-lsc:hover .fx-lsc__card[data-v-d5aa1b59],
+  .fx-lsc:active .fx-lsc__card[data-v-d5aa1b59],
+  .fx-lsc:focus-within .fx-lsc__card[data-v-d5aa1b59] {
+    transform: none;
+}
+.fx-lsc:hover .fx-lsc__layer[data-v-d5aa1b59],
+  .fx-lsc:active .fx-lsc__layer[data-v-d5aa1b59],
+  .fx-lsc:focus-within .fx-lsc__layer[data-v-d5aa1b59] {
+    transform: none;
+    filter: blur(4px);
+    opacity: 0.18;
+}
+}
+
+.demo[data-v-80ee1798] {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 44px 16px;
+  box-sizing: border-box;
+}
+.demo__card[data-v-80ee1798] {
+  width: min(220px, 100%);
+}
+.demo__card[data-v-80ee1798]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 4px;
+}
+.demo__card[data-v-80ee1798] .fx-lsc__card {
+  padding: 20px;
+  text-align: center;
+}
+.demo__icon[data-v-80ee1798] {
+  display: block;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, var(--fx-surface, #fff));
+}
+/* 纸面用底色调深一点点，和卡片本体区分 */
+.demo__icon .page[data-v-80ee1798] {
+  fill: color-mix(in srgb, var(--fx-surface, #fff) 92%, var(--fx-ink, #16181d));
+}
+.demo__title[data-v-80ee1798] {
+  display: block;
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.demo__meta[data-v-80ee1798] {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, var(--fx-surface, #fff));
+}

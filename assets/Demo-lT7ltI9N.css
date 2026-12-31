@@ -1,0 +1,99 @@
+
+.fx-aurora[data-v-e198aaef] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* 父容器塌缩时仍按 120px 渲染光带 */
+  min-height: 120px;
+  overflow: hidden;
+  background: var(--fx-surface, #fff);
+  --fx-aurora-c: color-mix(in srgb, var(--fx-accent, #e5482d) var(--fx-aurora-alpha, 44%), transparent);
+}
+.fx-aurora__wave[data-v-e198aaef] {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 160%;
+  height: 100%;
+  /* 起伏用 transform 位移；wave 高度即容器高度，% 就是容器高度的比例 */
+  animation-name: fx-aurora-float-e198aaef;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-iteration-count: infinite;
+}
+.fx-aurora__band[data-v-e198aaef] {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  translate: 0 -50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--fx-aurora-c) var(--fx-aurora-fade, 26%),
+    var(--fx-aurora-c) calc(100% - var(--fx-aurora-fade, 26%)),
+    transparent
+  );
+}
+@keyframes fx-aurora-float-e198aaef {
+0%,
+  100% {
+    transform: translate(-8%, calc(-1 * var(--fx-aurora-amp, 0.22) * 100%));
+}
+50% {
+    transform: translate(8%, calc(var(--fx-aurora-amp, 0.22) * 100%));
+}
+}
+/* play-state 暂停保留当前相位，恢复后继续，不跳回起点 */
+.fx-aurora--halted .fx-aurora__wave[data-v-e198aaef] {
+  animation-play-state: paused;
+}
+/* 减弱动态：直接去掉动画，光带静止在容器正中，内容不变 */
+@media (prefers-reduced-motion: reduce) {
+.fx-aurora__wave[data-v-e198aaef] {
+    animation: none;
+}
+}
+
+.demo[data-v-8c82b8e6] {
+  position: relative;
+  width: min(560px, 100%);
+  height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.demo__bg[data-v-8c82b8e6] {
+  position: absolute;
+  inset: 0;
+}
+.demo__card[data-v-8c82b8e6] {
+  position: relative;
+  height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+}
+.demo__title[data-v-8c82b8e6] {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--fx-ink, #16181d);
+}
+.demo__btn[data-v-8c82b8e6] {
+  padding: 14px 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fx-accent, #e5482d);
+  color: var(--fx-surface, #fff);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.demo__btn[data-v-8c82b8e6]:hover {
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 85%, var(--fx-ink, #16181d));
+}
+.demo__btn[data-v-8c82b8e6]:focus-visible {
+  outline: 2px solid var(--fx-ink, #16181d);
+  outline-offset: 3px;
+}

@@ -1,0 +1,53 @@
+
+.fx-ht[data-v-ea3f5dca] {
+  position: absolute;
+  inset: 0;
+  /* 只是背景点阵，不吃事件也不影响内容排布 */
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx-ht__canvas[data-v-ea3f5dca] {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fx-ht__probe[data-v-ea3f5dca] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  color: var(--fx-ink, #16181d);
+}
+
+.demo[data-v-3be0838d] {
+  position: relative;
+  width: min(560px, 100%);
+  height: 280px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.card[data-v-3be0838d] {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 34px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 14px;
+  /* 半透明底让背后的网点透出来，移动时差别一眼可见 */
+  background: color-mix(in srgb, var(--fx-surface, #fff) 72%, transparent);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
+}
+.card__title[data-v-3be0838d] {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--fx-ink, #16181d);
+}
+.card__hint[data-v-3be0838d] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

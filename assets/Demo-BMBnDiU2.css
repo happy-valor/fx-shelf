@@ -1,0 +1,86 @@
+
+.fx-brutal[data-v-91f3d483] {
+  display: inline-block;
+  max-width: 100%;
+  /* 给抬起和阴影留出布局空间，阴影不会被容器裁剪（本组件不设 overflow:hidden） */
+  padding: var(--lift) calc(var(--lift) + var(--off)) calc(var(--lift) + var(--off)) var(--lift);
+}
+.fx-brutal__inner[data-v-91f3d483] {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.fx-brutal__btn[data-v-91f3d483] {
+  position: relative;
+  z-index: 1;
+  min-width: 5em;
+  max-width: 100%;
+  padding: 0.8em 1.6em;
+  border: var(--bw) solid var(--fx-ink, #16181d);
+  border-radius: 0;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translate(0, 0);
+  transition: transform var(--dur) var(--ease);
+}
+.fx-brutal__shadow[data-v-91f3d483] {
+  position: absolute;
+  inset: 0;
+  background: var(--fx-ink, #16181d);
+  transform: translate(var(--off), var(--off));
+}
+.fx-brutal__btn[data-v-91f3d483]:hover:not(:disabled),
+.fx-brutal__btn[data-v-91f3d483]:focus-visible:not(:disabled) {
+  transform: translate(calc(-1 * var(--lift)), calc(-1 * var(--lift)));
+}
+.fx-brutal__btn[data-v-91f3d483]:active:not(:disabled),
+.is-pressed .fx-brutal__btn[data-v-91f3d483]:not(:disabled) {
+  transform: translate(var(--off), var(--off));
+}
+.fx-brutal__btn[data-v-91f3d483]:focus-visible {
+  outline: 2px dashed var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-brutal__btn[data-v-91f3d483]:disabled {
+  cursor: not-allowed;
+  border-color: color-mix(in srgb, var(--fx-ink, #16181d) 35%, transparent);
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 45%, transparent);
+}
+.fx-brutal__btn:disabled + .fx-brutal__shadow[data-v-91f3d483] {
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 25%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 位移全部取消，状态差别改由阴影自己让位/收回来表达 */
+.fx-brutal__btn[data-v-91f3d483] {
+    transition: none;
+}
+.fx-brutal__btn[data-v-91f3d483]:hover:not(:disabled),
+  .fx-brutal__btn[data-v-91f3d483]:focus-visible:not(:disabled),
+  .fx-brutal__btn[data-v-91f3d483]:active:not(:disabled),
+  .is-pressed .fx-brutal__btn[data-v-91f3d483]:not(:disabled) {
+    transform: none;
+}
+.fx-brutal__shadow[data-v-91f3d483] {
+    transition: transform var(--dur) var(--ease);
+}
+.fx-brutal__btn:hover:not(:disabled) + .fx-brutal__shadow[data-v-91f3d483],
+  .fx-brutal__btn:focus-visible:not(:disabled) + .fx-brutal__shadow[data-v-91f3d483] {
+    transform: translate(calc(var(--off) + var(--lift)), calc(var(--off) + var(--lift)));
+}
+.fx-brutal__btn:active:not(:disabled) + .fx-brutal__shadow[data-v-91f3d483],
+  .is-pressed .fx-brutal__shadow[data-v-91f3d483] {
+    transform: translate(0, 0);
+}
+}
+
+.demo[data-v-f9b9ed8e] {
+  display: grid;
+  justify-items: center;
+}
+/* 放大按钮本体，380×320 的展示卡里主角占到四成以上 */
+.big[data-v-f9b9ed8e] {
+  font-size: 26px;
+}

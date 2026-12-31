@@ -1,0 +1,127 @@
+
+/* 注册成 <number> 才能被 transition 平滑插值，中途离开从当前值往回退 */
+@property --fx-dt-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.fx-dt[data-v-c846d45d] {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: --fx-dt-p var(--fx-dt-dur, 420ms) cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fx-dt-c1: oklch(from var(--fx-accent, #e5482d) 0.62 0.15 h);
+  --fx-dt-c2: oklch(from var(--fx-accent, #e5482d) 0.52 0.13 calc(h + var(--fx-dt-spread, 120) * 0.5));
+  --fx-dt-c3: oklch(from var(--fx-accent, #e5482d) 0.82 0.11 calc(h + var(--fx-dt-spread, 120)));
+}
+.fx-dt--left[data-v-c846d45d] { --fx-dt-dir: to right;
+}
+.fx-dt--right[data-v-c846d45d] { --fx-dt-dir: to left;
+}
+.fx-dt--top[data-v-c846d45d] { --fx-dt-dir: to bottom;
+}
+.fx-dt--bottom[data-v-c846d45d] { --fx-dt-dir: to top;
+}
+@media (hover: hover) and (pointer: fine) {
+.fx-dt[data-v-c846d45d]:hover { --fx-dt-p: 1;
+}
+}
+.fx-dt[data-v-c846d45d]:focus-visible {
+  --fx-dt-p: 1;
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-dt__layer[data-v-c846d45d] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 双色层在上：遮罩扫到哪，哪里的双色就退场，露出下面的彩色层 */
+.fx-dt__layer--duo[data-v-c846d45d] { mask-image: linear-gradient(var(--fx-dt-dir, to right), transparent calc((100% + var(--fx-dt-band, 0px)) * var(--fx-dt-p) - var(--fx-dt-band, 0px)), #000 calc((100% + var(--fx-dt-band, 0px)) * var(--fx-dt-p)));
+}
+.fx-dt__layer--duo .bg[data-v-c846d45d] { fill: var(--fx-surface, #fff);
+}
+.fx-dt__layer--duo .glow[data-v-c846d45d] { fill: var(--fx-accent, #e5482d); opacity: 0.14;
+}
+.fx-dt__layer--duo .strap[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-ink, #16181d) 72%, var(--fx-surface, #fff));
+}
+.fx-dt__layer--duo .hump[data-v-c846d45d],
+.fx-dt__layer--duo .body[data-v-c846d45d],
+.fx-dt__layer--duo .lens1[data-v-c846d45d] { fill: var(--fx-ink, #16181d);
+}
+.fx-dt__layer--duo .lens2[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-ink, #16181d) 80%, var(--fx-surface, #fff));
+}
+.fx-dt__layer--duo .glass[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-ink, #16181d) 82%, var(--fx-accent, #e5482d));
+}
+.fx-dt__layer--duo .window[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-surface, #fff) 55%, var(--fx-ink, #16181d));
+}
+.fx-dt__layer--duo .flash[data-v-c846d45d],
+.fx-dt__layer--duo .dot[data-v-c846d45d],
+.fx-dt__layer--duo .glint[data-v-c846d45d] { fill: var(--fx-accent, #e5482d);
+}
+/* 描边始终走线条色：强调色和文字色对比不足时轮廓也散不掉 */
+.fx-dt__layer--duo .hump[data-v-c846d45d],
+.fx-dt__layer--duo .body[data-v-c846d45d],
+.fx-dt__layer--duo .lens1[data-v-c846d45d],
+.fx-dt__layer--duo .lens2[data-v-c846d45d],
+.fx-dt__layer--duo .window[data-v-c846d45d],
+.fx-dt__layer--duo .flash[data-v-c846d45d] { stroke: var(--fx-line, #d9dce1); stroke-width: 2;
+}
+.fx-dt__layer--color .bg[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-surface, #fff) 90%, var(--fx-dt-c3));
+}
+.fx-dt__layer--color .glow[data-v-c846d45d] { fill: var(--fx-dt-c3);
+}
+.fx-dt__layer--color .strap[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-dt-c1) 55%, var(--fx-surface, #fff));
+}
+.fx-dt__layer--color .hump[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-dt-c1) 80%, var(--fx-surface, #fff));
+}
+.fx-dt__layer--color .body[data-v-c846d45d] { fill: var(--fx-dt-c1);
+}
+.fx-dt__layer--color .window[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-dt-c2) 55%, var(--fx-surface, #fff));
+}
+.fx-dt__layer--color .flash[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-dt-c3) 65%, var(--fx-surface, #fff));
+}
+.fx-dt__layer--color .dot[data-v-c846d45d],
+.fx-dt__layer--color .lens1[data-v-c846d45d] { fill: var(--fx-dt-c2);
+}
+.fx-dt__layer--color .lens2[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-dt-c2) 70%, var(--fx-ink, #16181d));
+}
+.fx-dt__layer--color .glass[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-dt-c2) 45%, var(--fx-ink, #16181d));
+}
+.fx-dt__layer--color .glint[data-v-c846d45d] { fill: color-mix(in oklab, var(--fx-dt-c3) 75%, var(--fx-surface, #fff));
+}
+.fx-dt__layer--color .hump[data-v-c846d45d],
+.fx-dt__layer--color .body[data-v-c846d45d],
+.fx-dt__layer--color .lens1[data-v-c846d45d],
+.fx-dt__layer--color .lens2[data-v-c846d45d],
+.fx-dt__layer--color .window[data-v-c846d45d],
+.fx-dt__layer--color .flash[data-v-c846d45d] { stroke: color-mix(in oklab, var(--fx-ink, #16181d) 25%, var(--fx-surface, #fff)); stroke-width: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 不扫动，悬停时直接整张切彩色，功能还在 */
+.fx-dt[data-v-c846d45d] { transition: none;
+}
+}
+
+.demo[data-v-6c878096] {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(320px, 100%);
+  padding: 14px;
+  border: 1px solid color-mix(in oklab, var(--fx-line, #d9dce1) 70%, transparent);
+  border-radius: 14px;
+  background: var(--fx-surface, #fff);
+}
+.shot[data-v-6c878096] {
+  width: 100%;
+}
+.name[data-v-6c878096] {
+  font-size: 14px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 65%, var(--fx-surface, #fff));
+}

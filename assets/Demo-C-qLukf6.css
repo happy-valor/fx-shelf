@@ -1,0 +1,59 @@
+
+.fx-mesh[data-v-7ddc4db1] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fx-surface, #fff);
+}
+.fx-mesh__layer[data-v-7ddc4db1] {
+  position: absolute;
+  inset: 0;
+  /* 轻微模糊让边界像流体而不是硬圆 */
+  filter: blur(18px);
+}
+.fx-mesh__blob[data-v-7ddc4db1] {
+  position: absolute;
+  width: 84%;
+  height: 84%;
+  /* closest-side 保证极扁容器里仍是正圆渐变，不出现硬裁切 */
+  background: radial-gradient(circle closest-side, var(--fx-mesh-color) 0%, transparent 72%);
+  transform: translate(-50%, -50%)
+    translate(var(--fx-mesh-tx, 0px), var(--fx-mesh-ty, 0px))
+    scale(var(--fx-mesh-s, 1));
+  will-change: transform, opacity;
+}
+.fx-mesh__veil[data-v-7ddc4db1] {
+  position: absolute;
+  inset: 0;
+  /* 中央文字可读性兜底：底色到透明的径向遮罩，只用主题色 */
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    color-mix(in srgb, var(--fx-surface, #fff) 55%, transparent) 0%,
+    transparent 100%
+  );
+}
+.fx-mesh__content[data-v-7ddc4db1] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
+  color: var(--fx-ink, #16181d);
+  text-align: center;
+}
+
+.demo[data-v-c8ee437c] {
+  width: min(560px, 100%);
+}
+.card[data-v-c8ee437c] {
+  height: 300px;
+  border-radius: 16px;
+}
+.stat[data-v-c8ee437c] {
+  margin: 0;
+  /* 固定字号：vw 在 380px 展示卡里会放大导致折行贴边，24px 保证一行居中留边距 */
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
