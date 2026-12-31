@@ -1,0 +1,25 @@
+
+.fx-bento[data-v-89344e7a] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  max-width: 100%;
+}
+
+.demo[data-v-7404693e] {
+  width: min(560px, 100%);
+}
+.fx-bento-demo__card[data-v-7404693e] {
+  height: 48px;
+  padding: 0 8px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font-size: 13px;
+  cursor: pointer;
+}
+.fx-bento-demo__card[data-v-7404693e]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}

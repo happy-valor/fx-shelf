@@ -1,0 +1,80 @@
+
+.fx-sa[data-v-154f1fbc] {
+  display: inline-flex;
+  color: var(--fx-ink, #16181d);
+}
+.fx-sa__svg[data-v-154f1fbc] {
+  display: block;
+  /* stretch 较大时头部会越出 24 的视野，裁掉会削尖箭镞 */
+  overflow: visible;
+}
+/* fill-box 把原点锚在图形自身包围盒上，尺寸改了也不会错位 */
+.fx-sa__stem[data-v-154f1fbc] {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform var(--sa-back) cubic-bezier(0.3, 0, 0.2, 1);
+}
+.fx-sa__head[data-v-154f1fbc] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--sa-back) cubic-bezier(0.3, 0, 0.2, 1);
+}
+/* 默认规则带的是「离开」的时长和缓动；激活规则覆盖成「进入」的 */
+.fx-sa.is-active .fx-sa__stem[data-v-154f1fbc] {
+  transform: scaleX(var(--sa-sx));
+  transition: transform var(--sa-dur) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-sa.is-active .fx-sa__head[data-v-154f1fbc] {
+  transform: translateX(var(--sa-tx)) scaleY(var(--sa-sy));
+  transition: transform var(--sa-dur) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[dir='rtl'] .fx-sa__svg[data-v-154f1fbc] {
+  transform: scaleX(-1);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-sa .fx-sa__stem[data-v-154f1fbc],
+  .fx-sa .fx-sa__head[data-v-154f1fbc],
+  .fx-sa.is-active .fx-sa__stem[data-v-154f1fbc],
+  .fx-sa.is-active .fx-sa__head[data-v-154f1fbc] {
+    transition: none;
+    transform: none;
+}
+}
+
+.fx-sa-demo[data-v-76cd6a5b] {
+  width: min(420px, 100%);
+}
+.fx-sa-demo__row[data-v-76cd6a5b] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--fx-line, #d9dce1);
+  color: var(--fx-ink, #16181d);
+  text-decoration: none;
+}
+.fx-sa-demo__row[data-v-76cd6a5b]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.fx-sa-demo__icon[data-v-76cd6a5b] {
+  flex: none;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 65%, transparent);
+}
+.fx-sa-demo__text[data-v-76cd6a5b] {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.fx-sa-demo__title[data-v-76cd6a5b] {
+  font-size: 15px;
+  font-weight: 600;
+}
+.fx-sa-demo__desc[data-v-76cd6a5b] {
+  font-size: 12px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 55%, transparent);
+}
+.fx-sa-demo__arrow[data-v-76cd6a5b] {
+  margin-left: auto;
+}

@@ -1,0 +1,37 @@
+
+.fx-magnetic[data-v-3e37f286] {
+  display: inline-block;
+  padding: 18px;
+}
+.fx-magnetic__btn[data-v-3e37f286] {
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fx-ink, #16181d);
+  color: var(--fx-surface, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translate(var(--x, 0), var(--y, 0));
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.fx-magnetic__label[data-v-3e37f286] {
+  display: inline-block;
+  transform: translate(var(--lx, 0), var(--ly, 0));
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.fx-magnetic__btn[data-v-3e37f286]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-magnetic__btn[data-v-3e37f286]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-magnetic__btn[data-v-3e37f286],
+  .fx-magnetic__label[data-v-3e37f286] {
+    transform: none;
+    transition: none;
+}
+}

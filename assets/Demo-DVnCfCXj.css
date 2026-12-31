@@ -1,0 +1,50 @@
+
+@property --fx-beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.fx-beam[data-v-20c78ddc] {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  box-shadow: inset 0 0 0 1px var(--fx-line, #d9dce1);
+}
+/* 只露出边框那一圈：内容区用 mask 挖掉 */
+.fx-beam[data-v-20c78ddc]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: var(--thickness);
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--fx-beam-angle),
+    transparent 0 68%,
+    var(--fx-accent, #e5482d) 92%,
+    transparent 100%
+  );
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: fx-beam-spin-20c78ddc var(--duration) linear infinite;
+}
+@keyframes fx-beam-spin-20c78ddc {
+to {
+    --fx-beam-angle: 360deg;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-beam[data-v-20c78ddc]::before {
+    animation: none;
+}
+}
+
+.body[data-v-a4be9642] {
+  display: grid;
+  gap: 6px;
+  padding: 24px 28px;
+}
+span[data-v-a4be9642] {
+  font-size: 14px;
+  opacity: 0.65;
+}
