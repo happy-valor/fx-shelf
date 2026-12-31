@@ -128,4 +128,5 @@ export { default as UnderlineLink } from './effects/underline-link/UnderlineLink
 export { default as UndoSnackbar } from './effects/undo-snackbar/UndoSnackbar.vue'
 export { default as UploadProgress } from './effects/upload-progress/UploadProgress.vue'
 export { default as VariableWeightText } from './effects/variable-weight/VariableWeightText.vue'
+export { default as VoiceWave } from './effects/voice-wave/VoiceWave.vue'
 export { default as WaveLines } from './effects/wave-lines/WaveLines.vue'

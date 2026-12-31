@@ -1,0 +1,45 @@
+{
+  "slug": "voice-wave",
+  "name": "VoiceWave",
+  "title": "语音波形",
+  "category": "数据",
+  "trigger": "loop",
+  "summary": "挂载后一条录音波形沿中线左右滚动，柱条上下对称跳动，暂停时冻结当前波形。",
+  "props": [
+    {
+      "name": "bars",
+      "type": "number",
+      "default": "48",
+      "desc": "可视波形柱数量，决定波形宽度和密度。"
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "desc": "波形滚动速度倍率，0 会冻结。"
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.75",
+      "desc": "振幅强度，0 到 1，控制柱条最大高度和起伏幅度。"
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "desc": "是否暂停；暂停时冻结当前波形，恢复时继续。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Audio Waveform（音频波形）",
+    "prompt": "语音波形用 Audio Waveform（音频波形）：挂载后 48 根柱沿中线循环向左滚动，每 90ms 推进 8px；柱高按 0.75 强度映射到 120px，最低 2px，相邻差约 14%，高度 240ms ease-out；暂停或速度为 0 时冻结当前波形。减弱动态时停止滚动、取消过渡；幅度克制，避免乱跳。"
+  }
+}
