@@ -66,6 +66,7 @@ export { default as SharedElementCard } from './effects/shared-element/SharedEle
 export { default as SideDrawer } from './effects/side-drawer/SideDrawer.vue'
 export { default as SkeletonShimmer } from './effects/skeleton-shimmer/SkeletonShimmer.vue'
 export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'
+export { default as SlidingTabs } from './effects/sliding-tabs/SlidingTabs.vue'
 export { default as SnapGallery } from './effects/snap-gallery/SnapGallery.vue'
 export { default as SparklineDraw } from './effects/sparkline-draw/SparklineDraw.vue'
 export { default as SpecularHighlightButton } from './effects/specular-highlight/SpecularHighlightButton.vue'
