@@ -20,6 +20,7 @@ export { default as NavSlideIndicator } from './effects/nav-slide-indicator/NavS
 export { default as NeumorphicToggle } from './effects/neumorphic-toggle/NeumorphicToggle.vue'
 export { default as NumberRoll } from './effects/number-roll/NumberRoll.vue'
 export { default as ScalePressButton } from './effects/scale-press/ScalePressButton.vue'
+export { default as SharedElementCard } from './effects/shared-element/SharedElementCard.vue'
 export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'
 export { default as SpecularHighlightButton } from './effects/specular-highlight/SpecularHighlightButton.vue'
 export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'

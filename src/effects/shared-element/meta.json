@@ -1,0 +1,57 @@
+{
+  "slug": "shared-element",
+  "name": "SharedElementCard",
+  "title": "共享元素过渡",
+  "category": "卡片",
+  "trigger": "click",
+  "summary": "点击列表卡片，卡片从原位置平滑长成详情面板，关闭时缩回原卡片。",
+  "props": [
+    {
+      "name": "items",
+      "type": "Array<{ title: string; summary: string; body: string }>",
+      "default": "必填",
+      "desc": "卡片数据：标题、列表里的一行摘要、详情正文"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "展开和收回的几何过渡时长，单位毫秒"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "desc": "几何过渡曲线"
+    },
+    {
+      "name": "detailWidth",
+      "type": "number",
+      "default": "420",
+      "desc": "详情面板目标宽度，单位像素"
+    },
+    {
+      "name": "detailHeight",
+      "type": "number",
+      "default": "320",
+      "desc": "详情面板目标高度，单位像素"
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "12",
+      "desc": "卡片和详情面板的圆角半径，单位像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Shared Element Transition（共享元素过渡）",
+    "prompt": "列表卡片用 Shared Element Transition：点击后详情面板从卡片位置过渡到420×320、圆角12px，420ms，cubic-bezier(0.22,1,0.36,1)；正文延迟28%淡入上移8px。关闭先淡出内容168ms，再缩回原卡片；减弱动态直接切换。只动几何和透明度，不缩放、不模糊。"
+  }
+}
