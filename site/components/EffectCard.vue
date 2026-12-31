@@ -27,7 +27,7 @@ function onLeave() {
 <template>
   <li>
     <div ref="tilt" class="item" @pointermove="onMove" @pointerleave="onLeave">
-      <LiveStage :slug="effect.slug" class="stage" :data-stage="effect.slug" />
+      <LiveStage :slug="effect.slug" eager class="stage" :data-stage="effect.slug" />
       <a :href="`#/e/${effect.slug}`" class="label">
         <strong>{{ effect.title }}</strong>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>

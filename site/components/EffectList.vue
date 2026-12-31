@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import NumberRoll from '../../src/effects/number-roll/NumberRoll.vue'
-import { effects } from '../registry'
+import { frames, freeze, thaw } from '../freeze'
+import { effects, loadDemo, type Effect } from '../registry'
 import { shelf, shelfHash } from '../shelf'
 import { reducedMotion } from '../useScrub'
 import EffectCard from './EffectCard.vue'
@@ -44,6 +45,60 @@ function clear() {
 watch(() => shelf.query, () => (shelf.page = 1))
 watch(shelfHash, (h) => history.replaceState(history.state, '', h))
 
+// 翻页：新的一页先在背面备好，再和旧的一页像同一块牌子的两面那样接着翻，中间不停
+const sheetKey = computed(() => `${shelf.category}-${page.value}`)
+const old = shallowRef<{ key: string; items: Effect[] } | null>(null)
+const oldEl = ref<HTMLElement>()
+const newEl = ref<HTMLElement>()
+let turn = 0
+let running: Animation[] = []
+const load = (list: Effect[]) => Promise.all(list.map((e) => loadDemo(e.slug)!()))
+
+function settle() {
+  running.forEach((a) => a.cancel())
+  running = []
+  old.value = null
+  thaw()
+}
+let last = { key: sheetKey.value, items: shown.value }
+watch([sheetKey, shown], async ([key, items]) => {
+  const from = last
+  last = { key, items }
+  if (key === from.key) return
+  settle()
+  const mine = ++turn
+  if (reducedMotion() || !turned.value || !from.items.length || !items.length) return
+  old.value = from
+  await nextTick()
+  if (mine !== turn) return
+  const side = back.value ? -1 : 1
+  const face = (deg: number) => `perspective(1400px) rotateY(${deg}deg)`
+  const cards = (el?: HTMLElement) => [...(el?.children ?? [])] as HTMLElement[]
+  // 先把新的一页转到背面藏好
+  running = cards(newEl.value).map((el) => el.animate([{ transform: face(180 * side) }, { transform: face(180 * side) }], { duration: 1, fill: 'both' }))
+  await Promise.race([load(items), new Promise((r) => setTimeout(r, 400))])
+  await frames(3) // 让新示例画出第一眼的样子，再一起定格
+  if (mine !== turn) return
+  freeze()
+  await frames(1)
+  if (mine !== turn) return
+  // 正反两面用同一条曲线转半圈，转过侧面时速度是连着的，不会顿一下
+  const spin = (el: HTMLElement, i: number, a: number, b: number) =>
+    el.animate([{ transform: face(a) }, { transform: face(b) }], { duration: 760, delay: ((i % 3) + Math.floor(i / 3) * 0.6) * 60, easing: 'cubic-bezier(0.45, 0.05, 0.2, 1)', fill: 'both' })
+  const front = cards(oldEl.value).map((el, i) => spin(el, i, 0, -180 * side))
+  const next = cards(newEl.value).map((el, i) => spin(el, i, 180 * side, 0))
+  running.push(...front, ...next)
+  await Promise.all(next.map((a) => a.finished)).catch(() => {})
+  if (mine === turn) settle()
+}, { flush: 'pre' })
+
+// 闲下来先把前后两页的示例取好
+let idle = 0
+watch(page, (p) => {
+  clearTimeout(idle)
+  idle = window.setTimeout(() => void load(found.value.slice(Math.max(0, p - 2) * SIZE, (p + 1) * SIZE)).catch(() => {}), 600)
+}, { immediate: true })
+
 function onKey(e: KeyboardEvent) {
   const el = e.target as HTMLElement
   if (e.metaKey || e.ctrlKey || e.altKey || el.closest('input, textarea, .stage')) return
@@ -69,6 +124,9 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   io?.disconnect()
+  clearTimeout(idle)
+  turn++
+  settle()
   window.removeEventListener('keydown', onKey)
 })
 </script>
@@ -89,15 +147,16 @@ onBeforeUnmount(() => {
     </div>
 
     <div ref="grid" class="view">
-      <Transition name="flip" mode="out-in" :duration="{ enter: 1000, leave: 400 }">
-        <ul v-if="shown.length" :key="`${shelf.category}-${page}`" class="grid" :class="{ waiting: !turned }">
-          <EffectCard v-for="(e, i) in shown" :key="e.slug" :effect="e" :style="{ '--n': (i % 3) + Math.floor(i / 3) * 0.6 }" />
-        </ul>
-        <div v-else class="none">
-          <p>没有匹配的效果</p>
-          <button type="button" @click="clear">看全部</button>
-        </div>
-      </Transition>
+      <ul v-if="shown.length" ref="newEl" :key="sheetKey" class="grid" :class="{ waiting: !turned, flipping: old }">
+        <EffectCard v-for="(e, i) in shown" :key="e.slug" :effect="e" :style="{ '--n': (i % 3) + Math.floor(i / 3) * 0.6 }" />
+      </ul>
+      <div v-else class="none">
+        <p>没有匹配的效果</p>
+        <button type="button" @click="clear">看全部</button>
+      </div>
+      <ul v-if="old" ref="oldEl" :key="`old-${old.key}`" class="grid flipping" aria-hidden="true" inert>
+        <EffectCard v-for="e in old.items" :key="e.slug" :effect="e" />
+      </ul>
     </div>
 
     <nav v-if="pages > 1" class="pager" aria-label="翻页">
@@ -196,27 +255,27 @@ small {
   padding: 0;
   list-style: none;
 }
-/* 翻牌：旧的一页先慢后快翻到侧面，新的一页先快后慢翻正，按列错开 */
-.grid > li {
-  --turn: 92deg;
-  transform: perspective(1400px);
+/* 新旧两页叠在同一处；翻的时候里面的示例先别动，省得每帧重画 */
+.view {
+  display: grid;
 }
-.back .grid > li {
-  --turn: -92deg;
-}
-.flip-leave-active > li {
-  transition: transform 0.24s var(--ease-in) calc(var(--n) * 55ms);
-}
-.flip-enter-active > li {
-  transition: transform 0.72s var(--ease-out) calc(var(--n) * 70ms);
-}
-.flip-leave-to > li {
-  transform: perspective(1400px) rotateY(calc(var(--turn) * -1));
-}
-.flip-enter-from > li {
-  transform: perspective(1400px) rotateY(var(--turn));
+.view > * {
+  grid-area: 1 / 1;
+  align-self: start;
+  min-width: 0;
 }
 .grid > li {
+  backface-visibility: hidden;
+}
+.flipping > li {
+  will-change: transform;
+}
+.flipping > li :deep(*),
+.flipping > li :deep(*)::before,
+.flipping > li :deep(*)::after {
+  animation-play-state: paused !important;
+}
+.grid:not(.flipping) > li {
   transition: transform 1s var(--ease-out) calc(var(--n) * 110ms);
 }
 .grid.waiting > li {
