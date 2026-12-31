@@ -1,0 +1,134 @@
+
+.fx-sheet[data-v-d6ac4432] {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  /* 根铺满容器但不能挡住外面的内容，只让遮罩和面板可点 */
+  pointer-events: none;
+}
+.fx-sheet__scrim[data-v-d6ac4432] {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--fx-sheet-dur-close, 240ms) linear;
+}
+.fx-sheet.is-open .fx-sheet__scrim[data-v-d6ac4432] {
+  opacity: 0.45;
+  pointer-events: auto;
+  transition-duration: var(--fx-sheet-dur-scrim, 180ms);
+}
+.fx-sheet.is-closing .fx-sheet__scrim[data-v-d6ac4432] {
+  opacity: 0;
+}
+.fx-sheet.is-drag .fx-sheet__scrim[data-v-d6ac4432] {
+  transition: none;
+}
+.fx-sheet__panel[data-v-d6ac4432] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(var(--fx-sheet-h, 42vh), calc(100% - 40px));
+  display: flex;
+  flex-direction: column;
+  background: var(--fx-surface, #fff);
+  border-top: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -16px 40px rgb(0 0 0 / 0.16);
+  transform: translateY(100%);
+  pointer-events: auto;
+}
+.fx-sheet.is-open .fx-sheet__panel[data-v-d6ac4432] {
+  transform: translateY(0);
+  transition: transform var(--fx-sheet-dur-open, 320ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-sheet.is-open.is-back .fx-sheet__panel[data-v-d6ac4432] {
+  transition: transform var(--fx-sheet-dur-back, 260ms) cubic-bezier(0.2, 1.15, 0.3, 1);
+}
+.fx-sheet.is-closing .fx-sheet__panel[data-v-d6ac4432] {
+  transform: translateY(100%);
+  transition: transform var(--fx-sheet-dur-close, 240ms) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fx-sheet.is-drag .fx-sheet__panel[data-v-d6ac4432] {
+  transition: none;
+}
+.fx-sheet.is-drag[data-v-d6ac4432] {
+  /* 拖拽期间禁选文本，配合把手 touch-action 防滚动穿透 */
+  user-select: none;
+}
+.fx-sheet__handle[data-v-d6ac4432] {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+.fx-sheet__grip[data-v-d6ac4432] {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--fx-line, #d9dce1);
+}
+.fx-sheet__handle[data-v-d6ac4432]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: -2px;
+}
+.fx-sheet__body[data-v-d6ac4432] {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 20px 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-sheet__panel[data-v-d6ac4432],
+  .fx-sheet__scrim[data-v-d6ac4432] {
+    transition: none;
+}
+}
+
+.demo[data-v-e0cdc403] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  /* 展示卡片只有 300px 高，抽屉在这个容器内部滑出，不铺到整页 */
+  height: min(300px, 100%);
+}
+button[data-v-e0cdc403] {
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fx-ink, #16181d);
+  color: var(--fx-surface, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button[data-v-e0cdc403]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.sheet[data-v-e0cdc403] {
+  position: absolute;
+  inset: 0;
+  /* 容器铺满整块，不能让它在抽屉关闭时挡住按钮 */
+  pointer-events: none;
+}
+.title[data-v-e0cdc403] {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}
+.status[data-v-e0cdc403] {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fx-ink, #16181d);
+}

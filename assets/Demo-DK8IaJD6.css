@@ -1,0 +1,69 @@
+
+.fx-dr[data-v-e4088d2b] {
+  position: relative;
+  width: 100%; /* 行全是绝对定位，不撑宽度，根节点得自己占住 */
+  max-width: 100%;
+}
+.fx-dr__row[data-v-e4088d2b] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  text-align: left;
+  cursor: grab;
+  touch-action: none; /* 按住行时优先拖动，不与页面滚动抢 */
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  transition: transform var(--fx-dr-dur, 180ms) cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease;
+}
+.fx-dr__row[data-v-e4088d2b]:active {
+  cursor: grabbing;
+}
+.fx-dr__row[data-v-e4088d2b]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+/* 浮起行由指针直接驱动，不能带 transform 过渡，否则跟不上手 */
+.fx-dr__row--lift[data-v-e4088d2b] {
+  transition: box-shadow 0.15s ease;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.18);
+}
+.fx-dr__handle[data-v-e4088d2b] {
+  flex: none;
+  width: 8px;
+  height: 16px;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--fx-ink, #16181d) 55%, transparent) 1.4px, transparent 1.5px);
+  background-size: 4px 4px;
+  background-repeat: repeat-y;
+}
+.fx-dr__text[data-v-e4088d2b] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-dr__row[data-v-e4088d2b] {
+    transition: none;
+}
+}
+
+.demo[data-v-e5a360f6] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(320px, 100%);
+}
+.hint[data-v-e5a360f6] {
+  margin: 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}

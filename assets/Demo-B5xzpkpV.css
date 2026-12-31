@@ -1,0 +1,121 @@
+
+.fx-acc[data-v-87d9f285] {
+  max-width: 100%;
+  color: var(--fx-ink, #16181d);
+}
+.fx-acc__head[data-v-87d9f285] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--fx-line, #d9dce1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.fx-acc__head[data-v-87d9f285]:hover {
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 6%, var(--fx-surface, #fff));
+}
+.fx-acc__head[data-v-87d9f285]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: -2px;
+}
+/* 底部细线：展开时从中心向两端展开并变成强调色，收起时向中心收回 */
+.fx-acc__head[data-v-87d9f285]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--fx-accent, #e5482d);
+  transform: scaleX(0);
+  transition:
+    transform 240ms var(--fx-acc-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 240ms var(--fx-acc-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.fx-acc__item.is-open .fx-acc__head[data-v-87d9f285]::after {
+  transform: scaleX(1);
+  transition-duration: 280ms;
+}
+.fx-acc__icon[data-v-87d9f285] {
+  position: relative;
+  flex: none;
+}
+.fx-acc__bar[data-v-87d9f285] {
+  position: absolute;
+  background: var(--fx-ink, #16181d);
+}
+.fx-acc__bar--h[data-v-87d9f285] {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+}
+/* 竖线旋 90° 同时 scaleY 到 0，最终与横线重合形成减号 */
+.fx-acc__bar--v[data-v-87d9f285] {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  transform-origin: center;
+  transition: transform 260ms var(--fx-acc-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.fx-acc__item.is-open .fx-acc__bar--v[data-v-87d9f285] {
+  transform: rotate(90deg) scaleY(0);
+}
+.fx-acc__panel[data-v-87d9f285] {
+  height: 0;
+  overflow: hidden;
+}
+/* 收起用基础态的 180ms 无延迟；展开用 is-open 上的 220ms 延迟 60ms */
+.fx-acc__body[data-v-87d9f285] {
+  padding: 12px 10px 16px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    transform 180ms var(--fx-acc-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 180ms var(--fx-acc-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.fx-acc__item.is-open .fx-acc__body[data-v-87d9f285] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform 220ms var(--fx-acc-ease, cubic-bezier(0.22, 1, 0.36, 1)) 60ms,
+    opacity 220ms var(--fx-acc-ease, cubic-bezier(0.22, 1, 0.36, 1)) 60ms;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-acc__body[data-v-87d9f285],
+  .fx-acc__head[data-v-87d9f285]::after,
+  .fx-acc__bar--v[data-v-87d9f285],
+  .fx-acc__head[data-v-87d9f285] {
+    transition: none;
+}
+}
+
+.demo[data-v-ffd6f42b] {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.acc[data-v-ffd6f42b] {
+  width: min(440px, 100%);
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  font-size: 15px;
+}
+.acc[data-v-ffd6f42b] .fx-acc__head {
+  border-radius: 10px 10px 0 0;
+}
