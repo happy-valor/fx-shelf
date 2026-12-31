@@ -1,0 +1,45 @@
+{
+  "slug": "liquid-glass",
+  "name": "LiquidGlassSegmented",
+  "title": "液态玻璃分段",
+  "category": "导航",
+  "trigger": "click",
+  "summary": "点击分段项时，玻璃选中块先向目标方向拉长，再收拢到新项。",
+  "props": [
+    {
+      "name": "items",
+      "type": "string[]",
+      "default": "[\"概览\", \"报表\", \"设置\"]",
+      "desc": "分段项文本，按从左到右顺序排列。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "一次切换的总时长，单位毫秒。"
+    },
+    {
+      "name": "stretch",
+      "type": "number",
+      "default": "1.18",
+      "desc": "拉伸幅度；1 表示刚好覆盖旧项与新项之间的跨度，大于 1 更像液滴。"
+    },
+    {
+      "name": "glassOpacity",
+      "type": "number",
+      "default": "0.16",
+      "desc": "选中块玻璃填充强度，取值 0 到 1。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Segmented Control Indicator（分段控件指示器）",
+    "prompt": "分段控件的选中玻璃块用 Segmented Control Indicator：点击切换时，选中块先向目标方向拉伸到旧项到新项跨度的 1.18 倍，55% 处再收拢到新项，总 420ms，前段 cubic-bezier(0.22,0.9,0.3,1)，后段 cubic-bezier(0.4,0,0.2,1)，玻璃填充 16%。减弱动态时直接贴到当前项；拉伸不超过容器内边距，连点不跳变。"
+  }
+}
