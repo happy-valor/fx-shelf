@@ -1,0 +1,51 @@
+{
+  "slug": "ring-loader",
+  "name": "RingLoader",
+  "title": "圆环加载",
+  "category": "加载",
+  "trigger": "loop",
+  "summary": "一个强调色圆环弧段绕底环旋转，同时弧长一伸一缩地变化。",
+  "props": [
+    {
+      "name": "size",
+      "type": "number",
+      "default": "48",
+      "desc": "圆环直径，单位 px"
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "default": "4",
+      "desc": "圆环线宽，单位 px"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1600",
+      "desc": "一次完整旋转与弧长伸缩周期，单位 ms"
+    },
+    {
+      "name": "arcMin",
+      "type": "number",
+      "default": "0.12",
+      "desc": "最短弧长占整圈的比例，0 到 1"
+    },
+    {
+      "name": "arcMax",
+      "type": "number",
+      "default": "0.72",
+      "desc": "最长弧长占整圈的比例，0 到 1"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Circular Spinner（环形加载）",
+    "prompt": "加载状态用 Circular Spinner：48px 圆环、4px 线宽，强调色弧段绕底环 1600ms linear 无限旋转，弧长在 12% 与 72% 间伸缩，每半程 cubic-bezier(0.4,0,0.2,1)，循环不停。减弱动态时停转，固定显示 72% 弧；弧长别接近整圈，不加缩放或模糊。"
+  }
+}
