@@ -45,6 +45,7 @@ export { default as OvershootBadge } from './effects/overshoot-badge/OvershootBa
 export { default as ParallaxLayers } from './effects/parallax-layers/ParallaxLayers.vue'
 export { default as ParticleTrail } from './effects/particle-trail/ParticleTrail.vue'
 export { default as RippleButton } from './effects/ripple-button/RippleButton.vue'
+export { default as RubberBandSlider } from './effects/rubber-band-slider/RubberBandSlider.vue'
 export { default as ScalePressButton } from './effects/scale-press/ScalePressButton.vue'
 export { default as ScrollDrawLine } from './effects/scroll-draw-line/ScrollDrawLine.vue'
 export { default as ScrollProgress } from './effects/scroll-progress/ScrollProgress.vue'

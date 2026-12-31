@@ -1,0 +1,51 @@
+{
+  "slug": "rubber-band-slider",
+  "name": "RubberBandSlider",
+  "title": "橡皮筋滑块",
+  "category": "表单",
+  "trigger": "drag",
+  "summary": "按住滑块手柄拖过最小或最大端点时，轨道端点外会被拉出一段橡皮筋，松手后手柄弹回端点。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "number",
+      "default": "60",
+      "desc": "当前值，支持 v-model；拖出边界时数值只被限制在 min/max 内。"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "desc": "滑块最小值，也是左端点。"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "desc": "滑块最大值，也是右端点。"
+    },
+    {
+      "name": "rubberFactor",
+      "type": "number",
+      "default": "0.45",
+      "desc": "拖出端点后的阻尼，0.2 更硬，0.8 更软。"
+    },
+    {
+      "name": "maxOvershoot",
+      "type": "number",
+      "default": "72",
+      "desc": "端点外最大拉伸像素距离，防止拖出过远。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Rubber Band（橡皮筋）",
+    "prompt": "滑块手柄用 Rubber Band（橡皮筋）：拖过 min/max 端点时，手柄和拉伸段越出轨道，超出距离按 0.45 阻尼压缩，最多 72px；松手后手柄与拉伸段用 380ms cubic-bezier(0.16,1,0.3,1) 回到端点，数值仍限在 min/max。减弱动态改为 120ms linear；拉伸别超过 72px，不要加缩放、模糊或二次弹跳。"
+  }
+}
