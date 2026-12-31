@@ -1,0 +1,39 @@
+{
+  "slug": "film-grain",
+  "name": "FilmGrain",
+  "title": "胶片颗粒",
+  "category": "背景",
+  "trigger": "loop",
+  "summary": "内容上持续叠一层细密颗粒，颗粒每帧随机明暗跳动。",
+  "props": [
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.12",
+      "desc": "颗粒可见度，0 到 0.4；越大越明显，默认只让背景轻微发花。"
+    },
+    {
+      "name": "grainSize",
+      "type": "number",
+      "default": "2",
+      "desc": "单个颗粒方格的 CSS 像素尺寸；越大颗粒越粗，越小越像细噪点。"
+    },
+    {
+      "name": "frameInterval",
+      "type": "number",
+      "default": "120",
+      "desc": "新颗粒帧间隔毫秒；越小跳动越急，越大越像慢速胶片颗粒。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Film Grain（胶片颗粒）",
+    "prompt": "页面背景或卡片表面叠加 Film Grain：循环每 120ms 生成一帧随机颗粒，旧帧淡出、新帧淡入 40ms；颗粒方格 2 CSS px，透明度按 intensity 0.12 随机，颜色取当前主题文字、背景、线条色，关闭平滑保持硬边。减弱动态时只画一帧静态颗粒；可见度最高 0.4，默认别盖过文字，颗粒别小于 1px 或大到马赛克。"
+  }
+}
