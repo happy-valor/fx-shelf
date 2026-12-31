@@ -20,6 +20,7 @@ export { default as NeumorphicToggle } from './effects/neumorphic-toggle/Neumorp
 export { default as NumberRoll } from './effects/number-roll/NumberRoll.vue'
 export { default as SpecularHighlightButton } from './effects/specular-highlight/SpecularHighlightButton.vue'
 export { default as SpotlightCard } from './effects/spotlight-card/SpotlightCard.vue'
+export { default as SpringDrawerHandle } from './effects/spring-drawer-handle/SpringDrawerHandle.vue'
 export { default as StaggerList } from './effects/stagger-list/StaggerList.vue'
 export { default as StretchArrow } from './effects/stretch-arrow/StretchArrow.vue'
 export { default as TiltCard } from './effects/tilt-card/TiltCard.vue'

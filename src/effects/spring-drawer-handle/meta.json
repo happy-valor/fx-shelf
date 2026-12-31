@@ -1,0 +1,45 @@
+{
+  "slug": "spring-drawer-handle",
+  "name": "SpringDrawerHandle",
+  "title": "弹簧拖拽把手",
+  "category": "反馈",
+  "trigger": "drag",
+  "summary": "按住卡片上的把手把卡片拖离原位，松手后卡片按弹簧曲线回弹到原位。",
+  "props": [
+    {
+      "name": "axis",
+      "type": "'x' | 'y'",
+      "default": "y",
+      "desc": "拖拽方向，x 为横向拖离，y 为纵向拖离"
+    },
+    {
+      "name": "maxDrag",
+      "type": "number",
+      "default": "96",
+      "desc": "卡片可被拖离原位的最大距离，单位 px"
+    },
+    {
+      "name": "stiffness",
+      "type": "number",
+      "default": "180",
+      "desc": "回弹弹簧刚度，越大回弹越快"
+    },
+    {
+      "name": "damping",
+      "type": "number",
+      "default": "18",
+      "desc": "回弹阻尼，越小越会轻微过冲和摆动"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Spring Drag（弹簧拖拽）",
+    "prompt": "卡片拖拽把手用 Spring Drag：按住把手把卡片沿 y 轴拖离原位，96px 内跟手，超出后按阻力压缩，最多 120px；松手后无固定时长，按 stiffness 180、damping 18 的弹簧曲线回弹，位移小于 0.3px 且速度小于 5px/s 时归零。系统开启减弱动态时直接吸附回原位；别把阻尼调太低，避免明显来回摆动。"
+  }
+}
