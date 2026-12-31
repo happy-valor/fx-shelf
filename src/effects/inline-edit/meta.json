@@ -1,0 +1,51 @@
+{
+  "slug": "inline-edit",
+  "name": "InlineEdit",
+  "title": "行内编辑",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击文字原地展开输入框，保存后文字回位并闪一下底色。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "string",
+      "default": "",
+      "desc": "当前可编辑文本；保存后通过 update:modelValue 回传新文本。"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "点击编辑",
+      "desc": "文本为空时显示的占位文字。"
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": "220",
+      "desc": "文字与输入框互换的动画时长，单位毫秒。"
+    },
+    {
+      "name": "flashDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "保存成功后底色闪动的淡出时长，单位毫秒。"
+    },
+    {
+      "name": "minWidth",
+      "type": "number",
+      "default": "160",
+      "desc": "输入框展开后的最小宽度，单位像素。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Inline Edit（行内编辑）",
+    "prompt": "行内文本用 Inline Edit：点击文字后输入框原地展开到原宽+24px、最小160px，220ms 缓出；文字180ms淡出上移4px。保存后输入框180ms淡出收缩回文本宽，文字198ms ease-out下移4px回位，底色420ms淡出。减弱动态直接切换；闪底只在变化时出现，别加旋转或大范围高亮。"
+  }
+}

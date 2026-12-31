@@ -26,6 +26,7 @@ export { default as HoverLiftCard } from './effects/hover-lift/HoverLiftCard.vue
 export { default as HoverRevealRow } from './effects/hover-reveal-row/HoverRevealRow.vue'
 export { default as ImageMagnifier } from './effects/image-magnifier/ImageMagnifier.vue'
 export { default as InfiniteFeed } from './effects/infinite-feed/InfiniteFeed.vue'
+export { default as InlineEdit } from './effects/inline-edit/InlineEdit.vue'
 export { default as KineticWord } from './effects/kinetic-word/KineticWord.vue'
 export { default as LayeredShadowCard } from './effects/layered-shadow/LayeredShadowCard.vue'
 export { default as LightboxZoom } from './effects/lightbox-zoom/LightboxZoom.vue'
