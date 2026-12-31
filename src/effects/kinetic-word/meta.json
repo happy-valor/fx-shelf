@@ -1,0 +1,45 @@
+{
+  "slug": "kinetic-word",
+  "name": "KineticWord",
+  "title": "动态词翻换",
+  "category": "文字",
+  "trigger": "loop",
+  "summary": "标题里的一个词每隔一段时间像翻牌一样换掉，旧词上翻淡出、新词下翻淡入。",
+  "props": [
+    {
+      "name": "words",
+      "type": "string[]",
+      "default": "['订单', '用户', '收入', '活跃']",
+      "desc": "轮流翻换的词列表"
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "2200",
+      "desc": "每次切换间隔毫秒数"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "520",
+      "desc": "单次翻换动画时长毫秒数"
+    },
+    {
+      "name": "flipDirection",
+      "type": "'up' | 'down'",
+      "default": "'up'",
+      "desc": "旧词翻出方向"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Text Flip（文字翻换）",
+    "prompt": "标题里的关键词用 Text Flip（文字翻换）：加载后 1000ms 开始循环，每 2200ms 换词；旧词 520ms 内 rotateX -90deg、上移 0.45em 淡出，新词从 90deg、0.45em 翻入，曲线 cubic-bezier(0.16,1,0.3,1)，旧词随后移除。减弱动态时停止循环，只保留当前词；词块宽度固定为最宽词，位移和旋转不要加大，避免标题抖动。"
+  }
+}
