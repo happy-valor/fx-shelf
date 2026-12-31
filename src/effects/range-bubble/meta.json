@@ -1,0 +1,63 @@
+{
+  "slug": "range-bubble",
+  "name": "RangeBubbleSlider",
+  "title": "气泡滑块",
+  "category": "表单",
+  "trigger": "drag",
+  "summary": "拖动滑块时，上方气泡显示数值，并按拖动速度倾斜，停下后回正淡出。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "number",
+      "default": "0",
+      "desc": "当前数值，0～100，可 v-model"
+    },
+    {
+      "name": "bubbleOffset",
+      "type": "number",
+      "default": "18",
+      "desc": "气泡中心到手柄中心的垂直距离，单位 px。"
+    },
+    {
+      "name": "tiltMax",
+      "type": "number",
+      "default": "14",
+      "desc": "气泡最大倾斜角度，单位度。"
+    },
+    {
+      "name": "settleDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "松开后气泡回正、淡出的过渡时长，单位 ms。"
+    },
+    {
+      "name": "hideDelay",
+      "type": "number",
+      "default": "900",
+      "desc": "松开后气泡保持显示的延迟，单位 ms。"
+    },
+    {
+      "name": "alwaysShowBubble",
+      "type": "boolean",
+      "default": "False",
+      "desc": "是否常驻显示气泡；关闭时只在拖动和松开后的短暂停留中显示。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用：手柄不可拖动，气泡不出现，轨道和手柄降低对比度。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Slider Tooltip（滑块气泡）",
+    "prompt": "滑块手柄上用 Slider Tooltip：拖动时气泡以弹簧跟随手柄，中心距手柄 18px，按速度最多倾斜 14°；出现 180ms ease-out，松开后弹簧回正，停留 900ms 再淡出，淡出 420ms。减弱动态时取消倾斜和弹簧，气泡直接贴在手柄上方；倾斜别超过 14°，不要加缩放或模糊。"
+  }
+}

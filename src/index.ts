@@ -63,6 +63,7 @@ export { default as PopoverOrigin } from './effects/popover-origin/PopoverOrigin
 export { default as ProgressSteps } from './effects/progress-steps/ProgressSteps.vue'
 export { default as RadialHamburgerMenu } from './effects/hamburger-overlay/RadialHamburgerMenu.vue'
 export { default as RadioSlideCard } from './effects/radio-slide/RadioSlideCard.vue'
+export { default as RangeBubbleSlider } from './effects/range-bubble/RangeBubbleSlider.vue'
 export { default as RingLoader } from './effects/ring-loader/RingLoader.vue'
 export { default as RippleButton } from './effects/ripple-button/RippleButton.vue'
 export { default as RubberBandSlider } from './effects/rubber-band-slider/RubberBandSlider.vue'
