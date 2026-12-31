@@ -1,0 +1,51 @@
+{
+  "slug": "variable-weight",
+  "name": "VariableWeightText",
+  "title": "字重波浪",
+  "category": "文字",
+  "trigger": "move",
+  "summary": "鼠标在文字上移动时，靠近指针的字变粗变大，形成一道随指针起伏的字重波浪，离开后平滑恢复。",
+  "props": [
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "140",
+      "desc": "指针影响半径，单位 px。"
+    },
+    {
+      "name": "baseWeight",
+      "type": "number",
+      "default": "400",
+      "desc": "未受指针影响时的字重。"
+    },
+    {
+      "name": "maxWeight",
+      "type": "number",
+      "default": "800",
+      "desc": "离指针最近处的字重。"
+    },
+    {
+      "name": "maxScale",
+      "type": "number",
+      "default": "1.12",
+      "desc": "离指针最近处的额外放大比例。"
+    },
+    {
+      "name": "smoothing",
+      "type": "number",
+      "default": "0.18",
+      "desc": "每帧向目标值靠近的比例，越大越跟手。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Variable Font Weight Hover（可变字重悬停）",
+    "prompt": "标题或短段落用 Variable Font Weight Hover：鼠标移动时，140px 内字按 smoothstep 从 400 升到 800 并放大 1.12，空格不缩放；每帧以 0.18 逼近，停 150ms 或离开后回 400。减弱动态时不拆字、不监听，保持 400；只用于短文本，行高 1.5，避免长段抖动。"
+  }
+}

@@ -52,3 +52,4 @@ export { default as TextMaskReveal } from './effects/text-mask-reveal/TextMaskRe
 export { default as TextScramble } from './effects/text-scramble/TextScramble.vue'
 export { default as TiltCard } from './effects/tilt-card/TiltCard.vue'
 export { default as TypewriterText } from './effects/typewriter-text/TypewriterText.vue'
+export { default as VariableWeightText } from './effects/variable-weight/VariableWeightText.vue'
