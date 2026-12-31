@@ -37,5 +37,9 @@
     "license": ""
   },
   "author": "qwen",
-  "added": "2026-12-31"
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Checkmark Draw（对勾绘制）",
+    "prompt": "复选框用 Checkmark Draw：点击时方框缩到0.94，90ms后回1，cubic-bezier(.2,.8,.2,1)；对勾描边从100到0，左下起笔右上收笔，选中120ms ease-out，取消100ms ease-in，总180ms。禁用不播动画，透明度0.45；减弱动态只留颜色，缩放不超过0.94，不加旋转阴影。"
+  }
 }

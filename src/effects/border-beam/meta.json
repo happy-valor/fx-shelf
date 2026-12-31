@@ -6,11 +6,34 @@
   "trigger": "loop",
   "summary": "一束光沿着卡片边框匀速绕圈，适合标出正在处理的内容。",
   "props": [
-    { "name": "duration", "type": "number", "default": "5", "desc": "光束绕一圈的秒数" },
-    { "name": "thickness", "type": "number", "default": "2", "desc": "边框粗细，单位 px" },
-    { "name": "radius", "type": "number", "default": "16", "desc": "圆角，单位 px" }
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "5",
+      "desc": "光束绕一圈的秒数"
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "2",
+      "desc": "边框粗细，单位 px"
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "16",
+      "desc": "圆角，单位 px"
+    }
   ],
-  "source": { "title": "手写样板", "url": "", "license": "" },
+  "source": {
+    "title": "手写样板",
+    "url": "",
+    "license": ""
+  },
   "author": "claude",
-  "added": "2026-12-31"
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Border Beam（边框光束）",
+    "prompt": "卡片边框用 Border Beam：默认循环，2px 边框上的一段 conic 光带沿边框匀速转一圈，5s 完成 360deg，linear，无限循环不结束；圆角 16px。减弱动态时停止动画，只保留静态边框；光带不要过宽或过亮，避免抢内容。"
+  }
 }

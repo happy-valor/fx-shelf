@@ -43,5 +43,9 @@
     "license": "MIT"
   },
   "author": "qwen",
-  "added": "2026-12-31"
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Sliding Underline（滑动下划线）",
+    "prompt": "导航栏用 Sliding Underline：点击导航项时，2px 指示条从上一项滑到当前项下方，宽度跟当前项，距当前项底部 4px，260ms，cubic-bezier(.2,.8,.2,1)，结束贴住当前项；连点从当前位置继续走。减弱动态直接跳位；不要缩放、模糊或弹跳。"
+  }
 }

@@ -6,11 +6,34 @@
   "trigger": "move",
   "summary": "指针靠近时按钮被吸过去，离开后弹回原位。",
   "props": [
-    { "name": "strength", "type": "number", "default": "0.3", "desc": "按钮跟随指针的幅度，0 不动，1 完全贴着指针" },
-    { "name": "labelStrength", "type": "number", "default": "0.15", "desc": "文字比按钮多走的幅度，拉出前后层次" },
-    { "name": "disabled", "type": "boolean", "default": "false", "desc": "禁用按钮，同时关掉磁吸" }
+    {
+      "name": "strength",
+      "type": "number",
+      "default": "0.3",
+      "desc": "按钮跟随指针的幅度，0 不动，1 完全贴着指针"
+    },
+    {
+      "name": "labelStrength",
+      "type": "number",
+      "default": "0.15",
+      "desc": "文字比按钮多走的幅度，拉出前后层次"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用按钮，同时关掉磁吸"
+    }
   ],
-  "source": { "title": "手写样板", "url": "", "license": "" },
+  "source": {
+    "title": "手写样板",
+    "url": "",
+    "license": ""
+  },
   "author": "claude",
-  "added": "2026-12-31"
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Magnetic Button（磁吸按钮）",
+    "prompt": "主按钮用 Magnetic Button：指针在按钮外 18px 感应区移动时，按钮按 0.3 幅度跟随，文字比按钮多走 0.15 形成层次；离开后 0.45s cubic-bezier(0.2,1.4,0.4,1) 弹回原位。禁用或触屏不触发。减弱动态时取消位移和过渡；幅度别超过 0.3，避免按钮明显离开可点击区域。"
+  }
 }

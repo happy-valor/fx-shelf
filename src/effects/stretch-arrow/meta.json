@@ -37,5 +37,9 @@
     "license": ""
   },
   "author": "qwen",
-  "added": "2026-12-31"
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Arrow Stretch（箭头拉伸）",
+    "prompt": "列表行尾箭头用 Arrow Stretch（箭头拉伸）：悬停整行时箭头杆横向拉伸 4px，头部纵向压缩 12%，进入 220ms ease-out，离开 253ms ease-in-out 恢复；触屏短暂激活，键盘聚焦才触发。减弱动态时取消形变和过渡；拉伸 2～8px，压缩不超过 0.35，避免头部越界或削尖。"
+  }
 }
