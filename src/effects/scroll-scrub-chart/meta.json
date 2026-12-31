@@ -1,0 +1,57 @@
+{
+  "slug": "scroll-scrub-chart",
+  "name": "ScrollScrubChart",
+  "title": "滚动擦洗折线",
+  "category": "滚动",
+  "trigger": "scroll",
+  "summary": "页面滚动时，折线图像擦洗进度条一样从左到右被推着画完，游标和当前数值沿折线实时移动。",
+  "props": [
+    {
+      "name": "data",
+      "type": "number[]",
+      "default": "[]",
+      "desc": "折线数据，至少 2 个点，少于 2 个时只显示空状态。"
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "折线粗细，单位 px。"
+    },
+    {
+      "name": "dotRadius",
+      "type": "number",
+      "default": "3",
+      "desc": "当前游标圆点半径，单位 px。"
+    },
+    {
+      "name": "trackOpacity",
+      "type": "number",
+      "default": "0.18",
+      "desc": "未擦洗折线轨道的透明度，用于让图表不滚动时也能被识别。"
+    },
+    {
+      "name": "smoothing",
+      "type": "number",
+      "default": "0.12",
+      "desc": "擦洗进度平滑系数，0 到 1，越大越跟手，越小越顺滑。"
+    },
+    {
+      "name": "showCursor",
+      "type": "boolean",
+      "default": "true",
+      "desc": "是否显示游标和当前数值。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Scroll Scrubbing（滚动擦洗）",
+    "prompt": "折线图表用 Scroll Scrubbing：页面滚动时，从组件顶部入视口到底部出视口，2px 折线从左到右擦洗绘制，未画轨道透明度 0.18；3px 游标和 5.5px 外环沿路径移动，数值标签跟随。进度每帧按 0.12 追赶，小于 0.002 落位停住，数值变化 80ms easeOutCubic。减弱动态时直接按滚动位置落位；不要加缩放、模糊或弹跳。"
+  }
+}
