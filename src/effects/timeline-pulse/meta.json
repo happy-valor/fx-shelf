@@ -1,0 +1,45 @@
+{
+  "slug": "timeline-pulse",
+  "name": "TimelinePulse",
+  "title": "状态呼吸点",
+  "category": "数据",
+  "trigger": "loop",
+  "summary": "一个状态点持续向外扩散细圈，不同状态用不同周期、圈数和扩散距离表示在线、离开、忙碌、离线。",
+  "props": [
+    {
+      "name": "state",
+      "type": "'online' | 'away' | 'busy' | 'offline'",
+      "default": "'online'",
+      "desc": "当前状态，决定中心点颜色、外圈数量、扩散距离和呼吸节奏。"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "10",
+      "desc": "中心状态点直径，单位 px。"
+    },
+    {
+      "name": "pulseDistance",
+      "type": "number",
+      "default": "12",
+      "desc": "外圈从中心点边缘向外扩散的半径距离，单位 px。"
+    },
+    {
+      "name": "durationScale",
+      "type": "number",
+      "default": "1",
+      "desc": "整体节奏倍率，小于 1 更快，大于 1 更慢。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Status Pulse（状态脉冲）",
+    "prompt": "头像状态点用 Status Pulse：在线1600ms单圈外扩12px、0.45淡出；离开2800ms外扩15px、0.32淡出；忙碌900ms双圈、第二圈300ms、外扩9px、0.38淡出；离线无圈，中心点6000ms透明度0.35到0.22呼吸。整体0.2到3倍速，换状态旧圈120ms淡出后重开。减弱动态只留颜色和透明度；外扩不超过15px。"
+  }
+}
