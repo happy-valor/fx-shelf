@@ -1,0 +1,45 @@
+{
+  "slug": "optimistic-like",
+  "name": "OptimisticLikeButton",
+  "title": "乐观点赞按钮",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击后按钮立即变为已赞并让赞数向上滚动加一，请求失败时状态和数字退回并出现撤销线。",
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": "128",
+      "desc": "初始赞数；乐观更新时加一或减一，失败时退回点击前数值"
+    },
+    {
+      "name": "liked",
+      "type": "boolean",
+      "default": "false",
+      "desc": "初始是否已赞"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "900",
+      "desc": "模拟请求结果的毫秒数，控制乐观状态停留多久"
+    },
+    {
+      "name": "failure",
+      "type": "boolean",
+      "default": "false",
+      "desc": "是否让本次请求失败，用于演示退回"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Optimistic UI（乐观更新）",
+    "prompt": "点赞按钮用 Optimistic UI：点击立即变已赞，赞数向上滚动加一，旧数上移淡出、新数从下进入 0.26s，300ms 清旧数，用 0.2,0.8,0.2,1 曲线。900ms 后成功保持，失败则状态和数字退回，撤销线从右往左 0.25s 展开、0.2s 淡出。减弱动态时直接切换；位移只占一行数字高度，失败才显示撤销线。"
+  }
+}
