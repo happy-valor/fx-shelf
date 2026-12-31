@@ -1,0 +1,57 @@
+{
+  "slug": "swipe-actions",
+  "name": "SwipeActions",
+  "title": "左滑操作",
+  "category": "列表",
+  "trigger": "drag",
+  "summary": "按住列表行向左拖，右侧操作按钮逐渐露出，超过阈值松手自动展开，未超过则回弹关闭。",
+  "props": [
+    {
+      "name": "actionsWidth",
+      "type": "number",
+      "default": "160",
+      "desc": "右侧操作区总宽度，单位 px"
+    },
+    {
+      "name": "openThreshold",
+      "type": "number",
+      "default": "0.45",
+      "desc": "拖拽距离达到操作区宽度的这个比例后，松手自动展开"
+    },
+    {
+      "name": "resistance",
+      "type": "number",
+      "default": "0.25",
+      "desc": "超过展开距离后继续拖动的橡皮筋阻尼，0 到 1"
+    },
+    {
+      "name": "snapDuration",
+      "type": "number",
+      "default": "240",
+      "desc": "松手后吸附展开或回弹关闭的动画时长，单位 ms"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用行或加载中的行：不响应拖拽"
+    },
+    {
+      "name": "closeAfterAction",
+      "type": "boolean",
+      "default": "true",
+      "desc": "点过操作按钮后，行自动回弹关闭"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Swipe Action（滑动操作）",
+    "prompt": "列表行用 Swipe Action：按住向左拖超过 8px 才跟手左移，右侧按钮按 160px 露出；拖到 45% 或快速左甩后松手，240ms 内用 cubic-bezier(0.22,1,0.36,1) 吸附展开；未达阈值或点操作后回弹关闭。减弱动态时取消过渡和橡皮筋，直接切换；橡皮筋阻尼 0.25，最多 1.3 倍操作区，别大幅回弹。"
+  }
+}
