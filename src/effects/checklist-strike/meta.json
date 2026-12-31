@@ -1,0 +1,57 @@
+{
+  "slug": "checklist-strike",
+  "name": "ChecklistStrike",
+  "title": "待办划线",
+  "category": "列表",
+  "trigger": "click",
+  "summary": "点击待办行后，一条删除线从文字左侧画到右侧，文字变淡；再次点击从右向左擦除恢复。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "boolean",
+      "default": "false",
+      "desc": "当前待办是否完成"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "买牛奶",
+      "desc": "待办文字"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "360",
+      "desc": "删除线画出或擦除的毫秒数"
+    },
+    {
+      "name": "strikeWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "删除线粗细，单位 px"
+    },
+    {
+      "name": "fadeOpacity",
+      "type": "number",
+      "default": "0.45",
+      "desc": "完成态文字透明度"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用时不响应点击，方框和文字保持原状态"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Strikethrough（删除线动画）",
+    "prompt": "待办行用 Strikethrough：点击后 2px 删除线从文字左端画到右端，文字透明度降到 0.45，方框圆点从 0 放大到 1，均 360ms，cubic-bezier(0.2,0.8,0.2,1)；再次点击从右向左擦除。减弱动态时直接切换状态；不要加抖动、文字缩放或更粗的线。"
+  }
+}

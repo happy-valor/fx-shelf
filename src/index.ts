@@ -13,6 +13,7 @@ export { default as BreadcrumbCollapse } from './effects/breadcrumb-collapse/Bre
 export { default as BrutalButton } from './effects/brutal-button/BrutalButton.vue'
 export { default as CharCounterRing } from './effects/char-counter/CharCounterRing.vue'
 export { default as CheckboxTick } from './effects/checkbox-tick/CheckboxTick.vue'
+export { default as ChecklistStrike } from './effects/checklist-strike/ChecklistStrike.vue'
 export { default as ChromaticAberration } from './effects/chromatic-aberration/ChromaticAberration.vue'
 export { default as CircularProgress } from './effects/circular-progress/CircularProgress.vue'
 export { default as CommandPalette } from './effects/command-palette/CommandPalette.vue'
