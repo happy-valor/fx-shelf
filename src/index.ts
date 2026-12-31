@@ -22,6 +22,7 @@ export { default as DuotoneImage } from './effects/duotone-image/DuotoneImage.vu
 export { default as FabMenu } from './effects/fab-menu/FabMenu.vue'
 export { default as FilmGrain } from './effects/film-grain/FilmGrain.vue'
 export { default as FlipSortList } from './effects/flip-sort/FlipSortList.vue'
+export { default as GaugeNeedle } from './effects/gauge-needle/GaugeNeedle.vue'
 export { default as GlassPanel } from './effects/glass-panel/GlassPanel.vue'
 export { default as GlitchText } from './effects/glitch-text/GlitchText.vue'
 export { default as GooeyMetaballs } from './effects/gooey-metaballs/GooeyMetaballs.vue'

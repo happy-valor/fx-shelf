@@ -1,0 +1,51 @@
+{
+  "slug": "gauge-needle",
+  "name": "GaugeNeedle",
+  "title": "惯性指针仪表",
+  "category": "数据",
+  "trigger": "click",
+  "summary": "点击切换读数时，仪表指针带轻微过冲和回摆停到新数值。",
+  "props": [
+    {
+      "name": "values",
+      "type": "number[]",
+      "default": "[24, 68, 91]",
+      "desc": "点击时依次循环切换的读数"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "desc": "仪表最小值"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "desc": "仪表最大值"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "700",
+      "desc": "指针从旧值到新值的动画时长，单位毫秒"
+    },
+    {
+      "name": "overshoot",
+      "type": "number",
+      "default": "0.12",
+      "desc": "过冲比例，0 到 0.35，越大回摆越明显"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Overshoot（过冲）",
+    "prompt": "仪表指针用 Overshoot（过冲）：点击切换 24、68、91 时，700ms 内从旧刻度转到新刻度，用 y2=1.12 的过冲贝塞尔曲线越过目标约 12% 再回摆停稳；数字 120ms 淡出换值，约 385ms 后淡入。减弱动态直接跳值；过冲不超过 0.35，时长别拉长。"
+  }
+}
