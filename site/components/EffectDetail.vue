@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { loadDemoSource, loadSource, triggerText, type Effect } from '../registry'
+import { effects, loadDemoSource, loadSource, triggerText, type Effect } from '../registry'
+import { vReveal } from '../reveal'
+import { shelfHash } from '../shelf'
 import CodeBlock from './CodeBlock.vue'
 import LiveStage from './LiveStage.vue'
 
 const props = defineProps<{ effect: Effect }>()
+const at = effects.indexOf(props.effect)
+const prev = effects[at - 1]
+const next = effects[at + 1]
 const source = ref('')
 const demo = ref('')
 const install = computed(
@@ -19,29 +24,28 @@ onMounted(async () => {
 </script>
 
 <template>
-  <a href="#/" class="back">返回列表</a>
+  <a :href="shelfHash" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>货架</a>
   <div class="head">
-    <h1>{{ effect.title }}</h1>
+    <h1 :aria-label="effect.title"><span v-for="(c, i) in effect.title" :key="i" class="mask" aria-hidden="true"><span :style="{ '--i': i }">{{ c }}</span></span></h1>
     <p>{{ effect.summary }}</p>
   </div>
 
   <div class="show">
     <LiveStage :slug="effect.slug" class="stage" />
-    <span class="how">{{ triggerText[effect.trigger] }}看效果</span>
+    <span class="how">{{ triggerText[effect.trigger] }}</span>
   </div>
 
-  <section v-if="effect.vibe">
+  <section v-if="effect.vibe" v-reveal>
     <h2>描述词</h2>
-    <p class="note">贴给任何 AI 编程助手，不用这个库也能做出差不多的效果。</p>
     <CodeBlock :code="effect.vibe.prompt" :label="effect.vibe.term" wrap />
   </section>
 
-  <div class="cols">
+  <div v-reveal class="cols">
     <CodeBlock :code="install" label="装包使用" />
     <CodeBlock :code="demo" label="示例写法" />
   </div>
 
-  <section v-if="effect.props.length">
+  <section v-if="effect.props.length" v-reveal>
     <h2>参数</h2>
     <div class="scroll">
       <table>
@@ -60,9 +64,8 @@ onMounted(async () => {
     </div>
   </section>
 
-  <section>
+  <section v-reveal>
     <h2>源码</h2>
-    <p class="note">不想装包就复制这一个文件，它只依赖 Vue。</p>
     <CodeBlock :code="source" :label="`${effect.name}.vue`" />
   </section>
 
@@ -73,36 +76,97 @@ onMounted(async () => {
       <a :href="effect.source.url" target="_blank" rel="noopener noreferrer">{{ effect.source.title }}</a>，代码为重新实现。
     </template>
   </p>
+
+  <nav class="turn">
+    <a v-if="prev" :href="`#/e/${prev.slug}`" class="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>{{ prev.title }}</a>
+    <a v-if="next" :href="`#/e/${next.slug}`" class="next">{{ next.title }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
+  </nav>
 </template>
 
 <style scoped>
-.back {
-  color: var(--muted);
+.back,
+.turn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+}
+svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease-spring);
+}
+.back:hover svg,
+.prev:hover svg {
+  transform: translateX(-6px);
+}
+.next:hover svg {
+  transform: translateX(6px);
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 96px;
+  font-size: clamp(20px, 3vw, 34px);
+  font-weight: 700;
+}
+.next {
+  margin-left: auto;
+}
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.mask > span {
+  display: inline-block;
+  animation: rise 0.8s var(--ease-out) calc(0.12s + var(--i) * 0.045s) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mask > span {
+    animation: none;
+  }
 }
 .head {
-  margin: 12px 0 20px;
+  margin: 24px 0 40px;
 }
 h1 {
   margin: 0;
-  font-size: 32px;
-  line-height: 1.3;
+  font-size: clamp(40px, 7vw, 92px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
 }
 .head p {
-  margin: 4px 0 0;
+  margin: 16px 0 0;
   color: var(--muted);
+  font-size: 17px;
 }
 h2 {
-  margin: 36px 0 10px;
-  font-size: 18px;
+  margin: 80px 0 20px;
+  font-size: 24px;
 }
 .show {
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 24px;
+  view-transition-name: fx-stage;
   background: var(--fx-surface);
 }
 .stage {
-  height: min(460px, 60vh);
+  height: min(560px, 64vh);
 }
 .how {
   position: absolute;
@@ -116,12 +180,12 @@ h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
   align-items: start;
-  gap: 16px;
-  margin-top: 16px;
+  gap: 24px;
+  margin-top: 24px;
 }
 .scroll {
   overflow-x: auto;
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--fx-surface);
 }
 table {
@@ -131,7 +195,7 @@ table {
 }
 th,
 td {
-  padding: 10px 14px;
+  padding: 14px 20px;
   border-bottom: 1px solid var(--fx-line);
   text-align: left;
 }
