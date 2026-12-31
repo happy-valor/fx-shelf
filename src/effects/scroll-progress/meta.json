@@ -1,0 +1,45 @@
+{
+  "slug": "scroll-progress",
+  "name": "ScrollProgress",
+  "title": "滚动进度章节",
+  "category": "滚动",
+  "trigger": "scroll",
+  "summary": "文章顶部出现一条随滚动增长的进度线，右端标签实时显示当前章节名。",
+  "props": [
+    {
+      "name": "height",
+      "type": "number",
+      "default": "2",
+      "desc": "进度轨道高度，单位 px。"
+    },
+    {
+      "name": "labelDuration",
+      "type": "number",
+      "default": "260",
+      "desc": "章节名切换动画时长，单位 ms。"
+    },
+    {
+      "name": "chapterOffset",
+      "type": "number",
+      "default": "120",
+      "desc": "判定当前章节时，从视口顶部向下计算的偏移量，单位 px。"
+    },
+    {
+      "name": "smoothing",
+      "type": "number",
+      "default": "0.18",
+      "desc": "进度条跟随滚动的平滑系数，0 表示直接跟随，越大越滞后。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Scroll Progress Bar（滚动进度条）",
+    "prompt": "文章顶部用 Scroll Progress Bar：随滚动填充2px轨道，进度点以0.18平滑234ms收敛，cubic-bezier(.22,.61,.36,1)；视口顶下120px判章节，标签随点，换章旧名左移10px淡出、新名右移10px淡入，260ms留新名。减弱动态时直接跟随换文字；平滑≤0.18，标签位移≤10px。"
+  }
+}

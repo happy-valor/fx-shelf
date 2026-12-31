@@ -32,6 +32,7 @@ export { default as ParticleTrail } from './effects/particle-trail/ParticleTrail
 export { default as RippleButton } from './effects/ripple-button/RippleButton.vue'
 export { default as ScalePressButton } from './effects/scale-press/ScalePressButton.vue'
 export { default as ScrollDrawLine } from './effects/scroll-draw-line/ScrollDrawLine.vue'
+export { default as ScrollProgress } from './effects/scroll-progress/ScrollProgress.vue'
 export { default as SharedElementCard } from './effects/shared-element/SharedElementCard.vue'
 export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'
 export { default as SnapGallery } from './effects/snap-gallery/SnapGallery.vue'
