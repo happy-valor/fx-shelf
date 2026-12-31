@@ -1,0 +1,51 @@
+{
+  "slug": "scroll-draw-line",
+  "name": "ScrollDrawLine",
+  "title": "滚动时间线",
+  "category": "滚动",
+  "trigger": "scroll",
+  "summary": "向下滚动时，时间线从起点逐段画出，到达的节点点亮并保持。",
+  "props": [
+    {
+      "name": "items",
+      "type": "{ title: string; time?: string; description?: string }[]",
+      "default": "[]",
+      "desc": "时间线节点数组，每项包含标题、时间和可选说明"
+    },
+    {
+      "name": "nodeThreshold",
+      "type": "number",
+      "default": "0.62",
+      "desc": "节点中心越过视口高度该比例时点亮，范围 0.2 到 0.9"
+    },
+    {
+      "name": "drawMode",
+      "type": "'forward' | 'bidirectional'",
+      "default": "'bidirectional'",
+      "desc": "向上滚动时是否回退；forward 只前进不回退"
+    },
+    {
+      "name": "lineWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "主线粗细，单位 px"
+    },
+    {
+      "name": "nodeDuration",
+      "type": "number",
+      "default": "260",
+      "desc": "节点点亮过渡时长，单位 ms"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Scroll Timeline（滚动时间线）",
+    "prompt": "垂直时间线用 Scroll Timeline：滚动时主线按视口 62% 处进度逐段绘制，首屏已越过的节点直接点亮；节点中心越过该线后 260ms ease-out 内由 0.5 放大到 1，文字从 0.45 透明上移 8px 点亮，外环淡出；默认向上滚动回退，设只前进则保持。减弱动态时去掉位移和外环，只保留颜色/透明度；线宽 2px，外环不超过节点间距一半，避免密集时互相压住。"
+  }
+}
