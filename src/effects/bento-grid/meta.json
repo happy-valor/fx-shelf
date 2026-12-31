@@ -1,0 +1,51 @@
+{
+  "slug": "bento-grid",
+  "name": "BentoGrid",
+  "title": "便当格布局",
+  "category": "卡片",
+  "trigger": "hover",
+  "summary": "悬停某张卡片时，这张卡片横向变宽，同一行其余卡片按比例让开；离开后恢复原始大小不一的网格。",
+  "props": [
+    {
+      "name": "columns",
+      "type": "number",
+      "default": "4",
+      "desc": "每行最大宽度份数；卡片用 --span 占几份，超过后换行"
+    },
+    {
+      "name": "gap",
+      "type": "string",
+      "default": "12px",
+      "desc": "同行卡片之间的间距"
+    },
+    {
+      "name": "expand",
+      "type": "number",
+      "default": "1.6",
+      "desc": "悬停卡片相对基础宽度的放大倍数"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "宽度变化时长，单位毫秒"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "desc": "宽度过渡曲线"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Hover Expand（悬停扩展）",
+    "prompt": "便当格卡片用 Hover Expand：hover 时当前卡横向变宽到基础宽度的 1.6 倍，同行其余按原比例让开，320ms，cubic-bezier(0.22,1,0.36,1)，离开恢复原状。同行只有一张不放大；其余至少保留 84px，留不出就退回静态。减弱动态直接静态；只改宽度，不加缩放、位移或模糊。"
+  }
+}

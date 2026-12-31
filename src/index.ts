@@ -1,4 +1,5 @@
 // 自动生成：npm run gen
+export { default as BentoGrid } from './effects/bento-grid/BentoGrid.vue'
 export { default as BorderBeam } from './effects/border-beam/BorderBeam.vue'
 export { default as BrutalButton } from './effects/brutal-button/BrutalButton.vue'
 export { default as CheckboxTick } from './effects/checkbox-tick/CheckboxTick.vue'
