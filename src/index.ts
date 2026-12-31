@@ -88,6 +88,7 @@ export { default as TextScramble } from './effects/text-scramble/TextScramble.vu
 export { default as TextStrokeFill } from './effects/text-stroke-fill/TextStrokeFill.vue'
 export { default as TiltCard } from './effects/tilt-card/TiltCard.vue'
 export { default as TimelinePulse } from './effects/timeline-pulse/TimelinePulse.vue'
+export { default as TooltipFollow } from './effects/tooltip-follow/TooltipFollow.vue'
 export { default as TypewriterText } from './effects/typewriter-text/TypewriterText.vue'
 export { default as UndoSnackbar } from './effects/undo-snackbar/UndoSnackbar.vue'
 export { default as UploadProgress } from './effects/upload-progress/UploadProgress.vue'

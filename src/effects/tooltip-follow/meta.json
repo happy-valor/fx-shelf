@@ -1,0 +1,45 @@
+{
+  "slug": "tooltip-follow",
+  "name": "TooltipFollow",
+  "title": "跟随提示框",
+  "category": "反馈",
+  "trigger": "hover",
+  "summary": "鼠标在一排图标间移动时，同一个提示框平滑滑到当前图标上方并切换内容。",
+  "props": [
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "10",
+      "desc": "提示框与图标之间的垂直距离，单位为 px。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "220",
+      "desc": "提示框移动、宽度和内容切换的基础时长，单位为 ms。"
+    },
+    {
+      "name": "placement",
+      "type": "'top' | 'bottom'",
+      "default": "'top'",
+      "desc": "提示框出现在图标上方还是下方。"
+    },
+    {
+      "name": "edgePadding",
+      "type": "number",
+      "default": "12",
+      "desc": "提示框靠近视口边缘时保留的最小安全距离，单位为 px。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Animated Tooltip（动态提示框）",
+    "prompt": "图标行用Animated Tooltip：hover时同一提示框220ms滑到当前图标上方，距10px，宽度随文字变；旧文字前40%淡出，新文字后60%淡入，缩放0.96→1，用cubic-bezier(0.2,0.8,0.2,1)。边缘留12px，箭头指回图标。减弱动态时时长归零；别加弹跳、模糊。"
+  }
+}
