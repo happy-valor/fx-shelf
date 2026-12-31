@@ -1,0 +1,45 @@
+{
+  "slug": "glitch-text",
+  "name": "GlitchText",
+  "title": "故障文字",
+  "category": "文字",
+  "trigger": "hover",
+  "summary": "悬停时文字被切成水平条短暂错位抖动，很快恢复。",
+  "props": [
+    {
+      "name": "sliceCount",
+      "type": "number",
+      "default": "5",
+      "desc": "水平切片数量，越多错位越碎，越少越明显。"
+    },
+    {
+      "name": "maxShift",
+      "type": "number",
+      "default": "8",
+      "desc": "切片最大横向偏移像素数。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "240",
+      "desc": "单次故障动画时长，单位毫秒。"
+    },
+    {
+      "name": "repeatInterval",
+      "type": "number",
+      "default": "900",
+      "desc": "持续悬停时重复故障的间隔，单位毫秒；设为 0 则只触发一次。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Glitch Text（故障文字）",
+    "prompt": "标题或按钮文字用 Glitch Text：悬停触发，把文字切成 5 条水平切片，每条按 0～37ms 错开，在 240ms linear 内横向最多偏移 8px（短文字压到宽度 10%），少量切片上下错开约 3px 并短暂闪现强调色，结束回到原位；持续悬停每 900ms 重播一次，离开即停。减弱动态时不播放；切片别超过 6 条、偏移别超过 8px，避免文字读不出。"
+  }
+}
