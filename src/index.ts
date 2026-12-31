@@ -88,6 +88,7 @@ export { default as StickyNavShrink } from './effects/sticky-nav-shrink/StickyNa
 export { default as StickyStack } from './effects/sticky-stack/StickyStack.vue'
 export { default as StretchArrow } from './effects/stretch-arrow/StretchArrow.vue'
 export { default as SwipeActions } from './effects/swipe-actions/SwipeActions.vue'
+export { default as SwitchStretch } from './effects/switch-stretch/SwitchStretch.vue'
 export { default as TextMaskReveal } from './effects/text-mask-reveal/TextMaskReveal.vue'
 export { default as TextScramble } from './effects/text-scramble/TextScramble.vue'
 export { default as TextStrokeFill } from './effects/text-stroke-fill/TextStrokeFill.vue'

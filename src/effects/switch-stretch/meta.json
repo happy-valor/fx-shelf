@@ -1,0 +1,51 @@
+{
+  "slug": "switch-stretch",
+  "name": "SwitchStretch",
+  "title": "拉伸开关",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击开关时，滑块先横向拉长再收圆，并滑到另一侧。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "boolean",
+      "default": "false",
+      "desc": "开关当前状态，受控使用"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "360",
+      "desc": "滑块从一侧移动到另一侧的总时长，单位毫秒"
+    },
+    {
+      "name": "stretchAmount",
+      "type": "number",
+      "default": "1.8",
+      "desc": "滑块最大宽度相对静止宽度的倍数，1 表示不拉伸"
+    },
+    {
+      "name": "stretchPeak",
+      "type": "number",
+      "default": "0.35",
+      "desc": "最大拉伸出现在行程中的比例，0 到 1"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用开关：不响应点击，状态变化也不播放动画"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Stretchy Switch（拉伸开关）",
+    "prompt": "开关用 Stretchy Switch：点击时滑块横向拉长到静止宽度的1.8倍，在行程35%处达到最大，再收圆到原宽并滑到另一侧；总时长360ms，位移用cubic-bezier(0.22,1,0.36,1)，宽度用ease-out。减弱动态时直接切换状态；拉伸倍数别超过1.8，避免滑块顶出轨道。"
+  }
+}
