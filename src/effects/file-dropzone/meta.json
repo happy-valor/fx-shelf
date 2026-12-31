@@ -1,0 +1,45 @@
+{
+  "slug": "file-dropzone",
+  "name": "FileDropzone",
+  "title": "拖放上传区",
+  "category": "表单",
+  "trigger": "hover",
+  "summary": "指针靠近上传区时，虚线边框沿周长流动，上传图标向上抬起，离开后平滑恢复。",
+  "props": [
+    {
+      "name": "borderDashSpeed",
+      "type": "number",
+      "default": "12",
+      "desc": "虚线边框沿周长流动的速度，单位 px/s。"
+    },
+    {
+      "name": "iconLift",
+      "type": "number",
+      "default": "10",
+      "desc": "悬停时上传图标向上抬起的距离，单位 px。"
+    },
+    {
+      "name": "dashPattern",
+      "type": "string",
+      "default": "\"8 8\"",
+      "desc": "虚线边框的线段与间隔，格式为 CSS dasharray 字符串。"
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "12",
+      "desc": "上传区圆角半径，单位 px。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Marching Ants（蚂蚁线）",
+    "prompt": "拖放上传区用Marching Ants：悬停或聚焦时，8 8虚线沿12px圆角边框以12px/s流动，420ms线性加减速，停时不跳回；图标上移10px，220ms cubic-bezier(0.2,0.8,0.2,1)，离开260ms ease-out回落。减弱动态时停流动，图标瞬时位移；不加缩放、模糊。"
+  }
+}
