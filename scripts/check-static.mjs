@@ -49,6 +49,17 @@ function checkSfc(file, text, allowed, errs) {
   }
 }
 
+/** 组件里写死的颜色。允许：变量的后备值、遮罩、黑色半透明阴影、从变量转出来的颜色、画布里算出来的灰阶 */
+function hardColor(text) {
+  const rest = text
+    .replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|^\s*\/\/.*$/gm, '')
+    .replace(/var\(--fx-[a-z]+,\s*#[0-9a-f]+\)/gi, '')
+    .replace(/^.*\bmask\b.*$/gm, '')
+    .replace(/(url\(|href=")#[\w-]+/g, '')
+    .replace(/rgba?\(\s*0[\s,]+0[\s,]+0\s*[/,][^)]*\)/g, '')
+  return rest.match(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lch|lab|hwb)\(\s*[\d.]+/i)?.[0]
+}
+
 function checkMeta(m, slug, errs) {
   const text = (k) => typeof m[k] === 'string' && m[k].trim()
   for (const k of ['name', 'title', 'summary', 'author', 'added']) if (!text(k)) errs.push(`meta.${k} 没填`)
@@ -85,6 +96,8 @@ export function checkStatic(root, slug) {
   checkSfc('Demo.vue', demo, ['vue', `./${main}`], errs)
   if (!/prefers-reduced-motion/.test(text)) errs.push(`${main} 要处理 prefers-reduced-motion`)
   if (!/var\(--fx-(ink|surface|line|accent)\b/.test(text)) errs.push(`${main} 颜色要用 --fx-ink / --fx-surface / --fx-line / --fx-accent 变量`)
+  const hard = hardColor(text)
+  if (hard) errs.push(`${main} 写死了颜色 ${hard}，改用 --fx-* 变量，或用 oklch(from var(--fx-accent) …) 转出来`)
   if (!/data-fx-target/.test(demo)) errs.push('Demo.vue 要给被操作的元素加 data-fx-target')
   if (props && Array.isArray(meta.props)) {
     const a = [...props].sort().join('、')
