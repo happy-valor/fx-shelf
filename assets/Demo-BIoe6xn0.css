@@ -1,0 +1,96 @@
+
+.fx-overshoot[data-v-0a0db1fe] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--fx-accent, #e5482d);
+  color: var(--fx-surface, #fff);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--fx-ink, #16181d) 35%, transparent);
+}
+.fx-overshoot__slot[data-v-0a0db1fe] {
+  position: relative;
+  display: inline-flex;
+}
+.fx-overshoot__num[data-v-0a0db1fe] {
+  display: inline-block;
+}
+.fx-ob-up-enter-active[data-v-0a0db1fe],
+.fx-ob-up-leave-active[data-v-0a0db1fe],
+.fx-ob-down-enter-active[data-v-0a0db1fe],
+.fx-ob-down-leave-active[data-v-0a0db1fe] {
+  transition-property: transform, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.fx-ob-up-enter-from[data-v-0a0db1fe] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.fx-ob-up-leave-to[data-v-0a0db1fe] {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.fx-ob-down-enter-from[data-v-0a0db1fe] {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.fx-ob-down-leave-to[data-v-0a0db1fe] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+/* 旧数字挪成绝对定位，跟新数字叠在同一个槽位里换班，徽标宽度只跟着新数字走 */
+.fx-ob-up-leave-active[data-v-0a0db1fe],
+.fx-ob-down-leave-active[data-v-0a0db1fe] {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-ob-up-enter-active[data-v-0a0db1fe],
+  .fx-ob-up-leave-active[data-v-0a0db1fe],
+  .fx-ob-down-enter-active[data-v-0a0db1fe],
+  .fx-ob-down-leave-active[data-v-0a0db1fe] {
+    transition: none;
+}
+}
+
+.demo[data-v-69e048f3] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.cart[data-v-69e048f3] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 34px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 14px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.cart[data-v-69e048f3]:hover {
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 5%, var(--fx-surface, #fff));
+}
+.cart[data-v-69e048f3]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.cart__badge[data-v-69e048f3] {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  font-size: 16px;
+}

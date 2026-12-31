@@ -1,0 +1,124 @@
+
+.fx-sp[data-v-a4cfffe7] {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  min-width: 96px;
+  max-width: 100%;
+  padding: 0 36px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 999px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--fx-ink, #16181d) 14%, transparent);
+  transition:
+    width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+}
+.fx-sp--back[data-v-a4cfffe7] {
+  transition-duration: 0.32s;
+}
+.fx-sp--pressed[data-v-a4cfffe7] {
+  transform: scale(var(--sp-down, 0.94));
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--fx-ink, #16181d) 6%, transparent),
+    inset 0 2px 6px color-mix(in srgb, var(--fx-ink, #16181d) 12%, transparent);
+}
+.fx-sp--rebound[data-v-a4cfffe7] {
+  animation: fx-sp-rebound-a4cfffe7 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes fx-sp-rebound-a4cfffe7 {
+0% {
+    transform: scale(var(--sp-down, 0.94));
+}
+55% {
+    transform: scale(var(--sp-over, 1.04));
+}
+100% {
+    transform: scale(1);
+}
+}
+.fx-sp__label[data-v-a4cfffe7] {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+.fx-sp--saving .fx-sp__label[data-v-a4cfffe7] {
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 0.18s ease-in,
+    transform 0.18s ease-in;
+}
+.fx-sp__check[data-v-a4cfffe7] {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  color: var(--fx-accent, #e5482d);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease-in,
+    transform 0.15s ease-in;
+}
+.fx-sp--done .fx-sp__check[data-v-a4cfffe7] {
+  opacity: 1;
+  animation: fx-sp-check-in-a4cfffe7 0.24s ease-out both;
+}
+@keyframes fx-sp-check-in-a4cfffe7 {
+from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-10deg);
+}
+to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+}
+}
+.fx-sp[data-v-a4cfffe7]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-sp[data-v-a4cfffe7]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-sp[data-v-a4cfffe7],
+  .fx-sp__label[data-v-a4cfffe7],
+  .fx-sp__check[data-v-a4cfffe7] {
+    transition: none;
+    animation: none;
+}
+.fx-sp--pressed[data-v-a4cfffe7] {
+    transform: none;
+}
+}
+
+.demo[data-v-1a8c0586] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+}
+.demo__note[data-v-1a8c0586] {
+  margin: 0;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

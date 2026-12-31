@@ -1,0 +1,66 @@
+
+.fx-flip[data-v-a637d74f] {
+  max-width: 100%;
+  color: var(--fx-ink, #16181d);
+}
+.fx-flip__head[data-v-a637d74f] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fx-flip__head[data-v-a637d74f]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.fx-flip__arrow[data-v-a637d74f] {
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}
+.fx-flip__list[data-v-a637d74f] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fx-flip__row[data-v-a637d74f] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  /* 滑动时行要盖住下面的行，底色必须不透明 */
+  background: var(--fx-surface, #fff);
+  font-size: 14px;
+}
+.fx-flip__name[data-v-a637d74f] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fx-flip__date[data-v-a637d74f] {
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-flip__row[data-v-a637d74f] {
+    transition: none !important;
+}
+}
+
+.demo[data-v-5a599ac1] {
+  width: min(320px, 100%);
+}

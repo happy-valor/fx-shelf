@@ -1,0 +1,106 @@
+
+.fx-hrr[data-v-e6e1d31b] {
+  display: block;
+  max-width: 100%;
+}
+.fx-hrr__row[data-v-e6e1d31b] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* 裁切滑到行右边缘外的按钮 */
+  overflow: hidden;
+  padding: 14px 16px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--fx-ink, #16181d) 10%, transparent);
+  cursor: pointer;
+  outline: none;
+}
+.fx-hrr__row[data-v-e6e1d31b]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+.fx-hrr__content[data-v-e6e1d31b] {
+  flex: 1;
+  min-width: 0;
+  transition-property: transform;
+  transition-duration: var(--hrr-dur, 220ms);
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.fx-hrr__actions[data-v-e6e1d31b] {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.fx-hrr__actions button[data-v-e6e1d31b-s] {
+  padding: 6px 12px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(var(--hrr-dist, 96px));
+  transition-property: opacity, transform;
+  transition-duration: var(--hrr-dur, 220ms);
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* 悬停按钮只换色不动位置，位置是效果本体的领地 */
+.fx-hrr__actions button[data-v-e6e1d31b-s]:hover {
+  border-color: var(--fx-accent, #e5482d);
+  color: var(--fx-accent, #e5482d);
+}
+.fx-hrr__actions button[data-v-e6e1d31b-s]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+  border-color: var(--fx-accent, #e5482d);
+  color: var(--fx-accent, #e5482d);
+}
+.fx-hrr__actions button[data-v-e6e1d31b-s]:disabled {
+  cursor: not-allowed;
+}
+.is-open .fx-hrr__content[data-v-e6e1d31b] {
+  transform: translateX(calc(var(--hrr-shift, 12px) * -1));
+}
+.is-open .fx-hrr__actions button[data-v-e6e1d31b-s] {
+  opacity: 1;
+  transform: translateX(0);
+}
+.is-open .fx-hrr__actions button[data-v-e6e1d31b-s]:disabled {
+  /* 禁用按钮照样滑出，只是淡一档 */
+  opacity: 0.45;
+}
+.is-flat .fx-hrr__actions button[data-v-e6e1d31b-s] {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-hrr__content[data-v-e6e1d31b],
+  .is-open .fx-hrr__content[data-v-e6e1d31b] {
+    transform: none;
+    transition: none;
+}
+  /* 取消位移和 stagger，只留透明度切换 */
+.fx-hrr__actions button[data-v-e6e1d31b-s] {
+    transform: none;
+    transition: opacity 120ms linear !important;
+}
+}
+
+.demo[data-v-d6e7e327] {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 100%;
+}
+.task[data-v-d6e7e327] {
+  /* 贴合内容宽度：380×320 卡片里右侧空白只剩预留操作槽本身 */
+  width: min(272px, 100%);
+}
+.task__name[data-v-d6e7e327] {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fx-ink, #16181d);
+}

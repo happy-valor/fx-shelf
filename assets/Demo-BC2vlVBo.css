@@ -1,0 +1,109 @@
+
+.fx-sdh[data-v-0d549300] {
+  position: relative;
+  width: 220px;
+  height: 96px;
+  max-width: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.is-drag[data-v-0d549300] { cursor: grabbing;
+}
+.fx-sdh__ghost[data-v-0d549300],
+.fx-sdh__card[data-v-0d549300] { position: absolute; inset: 0; border-radius: 12px;
+}
+.fx-sdh__ghost[data-v-0d549300] { border: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 18%, transparent);
+}
+.fx-sdh__card[data-v-0d549300] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--fx-surface, #fff);
+  border: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 8%, transparent);
+  /* 阴影深浅随位移变化，颜色只从文字色调出 */
+  box-shadow: 0 calc(4px + var(--lift, 0) * 8px) calc(14px + var(--lift, 0) * 10px)
+    color-mix(in srgb, var(--fx-ink, #16181d) calc(8% + var(--lift, 0) * 10%), transparent);
+}
+.fx-sdh--y .fx-sdh__card[data-v-0d549300] { transform: translateY(var(--off, 0px));
+}
+.fx-sdh--x .fx-sdh__card[data-v-0d549300] { transform: translateX(var(--off, 0px));
+}
+/* 连接线从原位边缘画到卡片边缘，长度等于位移，宽度随距离 1px→2px */
+.fx-sdh__line[data-v-0d549300] { position: absolute; background: var(--fx-line, #d9dce1); opacity: calc(var(--lift, 0) * 0.55);
+}
+.fx-sdh--y .fx-sdh__line[data-v-0d549300] {
+  top: 100%;
+  left: 110px;
+  width: calc(1px + var(--lift, 0) * 1px);
+  height: var(--dist, 0px);
+  transform: translateX(-50%);
+}
+.fx-sdh--x .fx-sdh__line[data-v-0d549300] {
+  top: 48px;
+  left: 100%;
+  width: var(--dist, 0px);
+  height: calc(1px + var(--lift, 0) * 1px);
+  transform: translateY(-50%);
+}
+.fx-sdh__handle[data-v-0d549300] {
+  margin: 0;
+  padding: 0;
+  width: 72px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.fx-sdh__handle[data-v-0d549300]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+.fx-sdh__pill[data-v-0d549300] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 10%, var(--fx-surface, #fff));
+}
+.fx-sdh__pill i[data-v-0d549300] {
+  width: 10px;
+  height: 1px;
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 45%, transparent);
+  transition: width 0.2s ease;
+}
+.is-drag .fx-sdh__pill i[data-v-0d549300]:nth-child(1),
+.is-drag .fx-sdh__pill i[data-v-0d549300]:nth-child(3) { width: 5px;
+}
+.fx-sdh__body[data-v-0d549300] {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 12px 8px;
+  color: var(--fx-ink, #16181d);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-sdh__pill i[data-v-0d549300] { transition: none;
+}
+}
+
+.demo[data-v-7506052e] {
+  margin: 0 auto;
+  max-width: 100%;
+}
+.demo[data-v-7506052e] .fx-sdh__body small {
+  font-size: 12px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}
