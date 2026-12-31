@@ -8,7 +8,7 @@ import GradientBorder from './GradientBorder.vue'
       <strong class="order__no">订单 #2048</strong>
       <span class="order__status">待发货</span>
     </div>
-    <p class="order__item">小米 智能家庭屏 10 × 1</p>
+    <p class="order__item">桌面台灯 × 1</p>
   </GradientBorder>
 </template>
 
