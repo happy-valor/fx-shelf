@@ -116,6 +116,7 @@ export { default as TextStrokeFill } from './effects/text-stroke-fill/TextStroke
 export { default as TiltCard } from './effects/tilt-card/TiltCard.vue'
 export { default as TimelinePulse } from './effects/timeline-pulse/TimelinePulse.vue'
 export { default as TooltipFollow } from './effects/tooltip-follow/TooltipFollow.vue'
+export { default as TreeExpandList } from './effects/tree-expand/TreeExpandList.vue'
 export { default as TypewriterText } from './effects/typewriter-text/TypewriterText.vue'
 export { default as UnderlineLink } from './effects/underline-link/UnderlineLink.vue'
 export { default as UndoSnackbar } from './effects/undo-snackbar/UndoSnackbar.vue'
