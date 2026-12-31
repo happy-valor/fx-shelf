@@ -1,0 +1,51 @@
+{
+  "slug": "copy-button",
+  "name": "CopyButton",
+  "title": "复制按钮",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击复制按钮后，复制图标旋转交接成对勾，文字从“复制”换成“已复制”，停留后自动恢复。",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "要复制到剪贴板的文本"
+    },
+    {
+      "name": "successDuration",
+      "type": "number",
+      "default": "1600",
+      "desc": "成功状态停留毫秒数"
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": "240",
+      "desc": "图标和文字切换毫秒数"
+    },
+    {
+      "name": "textDistance",
+      "type": "number",
+      "default": "8",
+      "desc": "文字替换上下位移像素"
+    },
+    {
+      "name": "iconSize",
+      "type": "number",
+      "default": "16",
+      "desc": "图标盒边长像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Button State Transition（按钮状态切换）",
+    "prompt": "复制按钮用Button State Transition：点击后图标240ms内从旋转90°缩放0.7过渡到正常并与对勾交叉淡入，文字复制换已复制，上移8px淡出、新文字从下方8px淡入，同曲线cubic-bezier(.2,.8,.2,1)，成功停留1600ms后恢复。减弱动态只淡入淡出；保持宽度稳定，别加弹跳。"
+  }
+}
