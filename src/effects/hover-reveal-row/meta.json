@@ -1,0 +1,45 @@
+{
+  "slug": "hover-reveal-row",
+  "name": "HoverRevealRow",
+  "title": "悬停显操作",
+  "category": "列表",
+  "trigger": "hover",
+  "summary": "悬停列表行时，右侧操作按钮从行边缘依次滑出，离开后收回。",
+  "props": [
+    {
+      "name": "revealDistance",
+      "type": "number",
+      "default": "96",
+      "desc": "按钮从右侧滑入的起始距离，单位 px。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "220",
+      "desc": "单个按钮滑入或滑出的时长，单位 ms。"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "40",
+      "desc": "多个按钮依次滑出的间隔，单位 ms。"
+    },
+    {
+      "name": "contentShift",
+      "type": "number",
+      "default": "12",
+      "desc": "悬停时行内容向左让位的距离，单位 px。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Hover Reveal（悬停揭示）",
+    "prompt": "列表行用 Hover Reveal：悬停或聚焦行时，右侧按钮从行右边缘外 96px 滑入，220ms，cubic-bezier(.22,.61,.36,1)，从右到左错开 40ms；内容左移 12px，离开收回。空间不足时原地淡入。减弱动态取消位移和错开，只留 120ms 线性淡入淡出；距离别超 96px，让位别超 12px，避免滑出可视区。"
+  }
+}
