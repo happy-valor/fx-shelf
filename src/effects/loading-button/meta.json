@@ -1,0 +1,45 @@
+{
+  "slug": "loading-button",
+  "name": "LoadingButton",
+  "title": "加载按钮",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击按钮后宽度收成圆圈旋转加载，完成后展开显示结果文字。",
+  "props": [
+    {
+      "name": "idleText",
+      "type": "string",
+      "default": "提交",
+      "desc": "未加载时按钮显示的文字"
+    },
+    {
+      "name": "loadingDuration",
+      "type": "number",
+      "default": "1600",
+      "desc": "从开始旋转到展开结果之间的毫秒数"
+    },
+    {
+      "name": "resultText",
+      "type": "string",
+      "default": "已完成",
+      "desc": "加载完成后按钮展开显示的结果文字"
+    },
+    {
+      "name": "resultDuration",
+      "type": "number",
+      "default": "1200",
+      "desc": "结果文字停留毫秒数，0 表示不自动恢复"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Loading Button（加载按钮）",
+    "prompt": "按钮用 Loading Button：点击后 320ms cubic-bezier(0.2,0,0,1) 收到 44px 圆角；22px 弧 900ms linear 旋转，1600ms 后弧淡出，380ms 展开到结果文字宽，停留 1200ms，再 300ms 回原宽。减弱动态直接切换；加载时长不足 700ms 跳过旋转，别加额外缩放。"
+  }
+}
