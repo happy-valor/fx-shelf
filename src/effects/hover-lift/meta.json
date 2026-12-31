@@ -1,0 +1,45 @@
+{
+  "slug": "hover-lift",
+  "name": "HoverLiftCard",
+  "title": "悬停抬升卡",
+  "category": "卡片",
+  "trigger": "hover",
+  "summary": "悬停卡片时卡片向上抬起，底部说明条从下缘补入并展开。",
+  "props": [
+    {
+      "name": "lift",
+      "type": "number",
+      "default": "16",
+      "desc": "卡片主体抬起距离，单位为 px。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "280",
+      "desc": "卡片抬升和说明补入的动画时长，单位为 ms。"
+    },
+    {
+      "name": "revealHeight",
+      "type": "number",
+      "default": "56",
+      "desc": "底部说明条展开高度，单位为 px。"
+    },
+    {
+      "name": "shadowDepth",
+      "type": "number",
+      "default": "1",
+      "desc": "阴影强度，0 表示关闭阴影，1 表示标准阴影。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Hover Lift（悬停抬升）",
+    "prompt": "卡片用 Hover Lift：悬停或键盘聚焦时，卡片上移 16px，阴影加深；底部说明条从下缘补入，高度不超过 56px 或卡片 45%，文字上移 8px 淡入，延迟 70ms。进入 280ms，离开 252ms，cubic-bezier(0.22,1,0.36,1)，移开后复位。减弱动态时取消位移和阴影变化，仅 120ms 线性淡入；抬升别超过 16px，阴影别过重。"
+  }
+}
