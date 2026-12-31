@@ -1,0 +1,58 @@
+
+.fx-gm[data-v-5e52f02d] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--fx-surface, #fff) 0%, color-mix(in srgb, var(--fx-line, #d9dce1) 30%, var(--fx-surface, #fff)) 100%);
+}
+.fx-gm__defs[data-v-5e52f02d] {
+  position: absolute;
+}
+.fx-gm__goo[data-v-5e52f02d] {
+  position: absolute;
+  inset: 0;
+  filter: url(#fx-gm-goo);
+  /* 整体压到八成不透明，圆球保持半透明填充的观感 */
+  opacity: 0.8;
+}
+.fx-gm__ball[data-v-5e52f02d] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  /* 高光在文字色与底色的方向上提亮，描边用线条色保证强调色对比低时也看得清 */
+  background: radial-gradient(circle at 32% 30%, color-mix(in srgb, var(--fx-accent, #e5482d) 55%, var(--fx-surface, #fff)) 0%, var(--fx-accent, #e5482d) 60%, color-mix(in srgb, var(--fx-accent, #e5482d) 82%, var(--fx-ink, #16181d)) 100%);
+  border: 1px solid color-mix(in srgb, var(--fx-line, #d9dce1) 60%, transparent);
+  will-change: transform;
+}
+.fx-gm__veil[data-v-5e52f02d] {
+  position: absolute;
+  inset: 0;
+  /* 前景文字可读性兜底：中心一层底色径向遮罩 */
+  background: radial-gradient(110% 80% at 50% 50%, color-mix(in srgb, var(--fx-surface, #fff) 55%, transparent) 0%, transparent 70%);
+}
+.fx-gm__content[data-v-5e52f02d] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
+  color: var(--fx-ink, #16181d);
+  text-align: center;
+}
+
+.demo[data-v-5a374df6] {
+  width: min(560px, 100%);
+}
+.stage[data-v-5a374df6] {
+  height: 300px;
+  border-radius: 16px;
+}
+.line[data-v-5a374df6] {
+  margin: 0;
+  /* 固定字号：vw 在 340px 展示卡里会放大导致折行贴边，40px 保证一行居中留边距 */
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
