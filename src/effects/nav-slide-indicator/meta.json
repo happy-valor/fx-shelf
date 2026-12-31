@@ -1,0 +1,47 @@
+{
+  "slug": "nav-slide-indicator",
+  "name": "NavSlideIndicator",
+  "title": "导航滑动指示",
+  "category": "导航",
+  "trigger": "click",
+  "summary": "点击导航项时，一条指示条从上一个选中项平滑滑到当前项下方。",
+  "props": [
+    {
+      "name": "active",
+      "type": "string | number",
+      "default": "''",
+      "desc": "当前选中项标识；为空时不显示指示条。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "260",
+      "desc": "指示条从旧位置滑到新位置的动画时长，单位毫秒。"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "desc": "指示条移动和宽度变化的 CSS 缓动曲线。"
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "2",
+      "desc": "指示条粗细，单位像素。"
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "4",
+      "desc": "指示条与导航项内容底部之间的间距，单位像素。"
+    }
+  ],
+  "source": {
+    "title": "GitHub：justintaddei/material-ripple",
+    "url": "https://github.com/justintaddei/material-ripple",
+    "license": "MIT"
+  },
+  "author": "qwen",
+  "added": "2026-12-31"
+}
