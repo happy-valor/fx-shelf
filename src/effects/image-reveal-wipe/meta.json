@@ -1,0 +1,45 @@
+{
+  "slug": "image-reveal-wipe",
+  "name": "ImageRevealWipe",
+  "title": "斜切揭示图",
+  "category": "图片",
+  "trigger": "hover",
+  "summary": "悬停时一条斜向遮罩边界从图片一侧扫到另一侧，擦开第一张图并露出第二张图。",
+  "props": [
+    {
+      "name": "angle",
+      "type": "number",
+      "default": "35",
+      "desc": "斜切方向，CSS 渐变角；0 向上、90 向右，决定遮罩边界从哪侧扫到哪侧。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "650",
+      "desc": "擦开和恢复的时长，毫秒。"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "desc": "擦开和恢复的缓动曲线。"
+    },
+    {
+      "name": "lineWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "擦开边界细线宽度，像素；0 表示不显示边界线。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Diagonal Wipe（对角擦除）",
+    "prompt": "图片卡片用 Diagonal Wipe：hover 时第一张图按 35° 斜向遮罩从 -10% 扫到 110%，650ms cubic-bezier(0.65,0,0.35,1) 擦开露出第二张，边界两侧 4% 柔化，可加 2px 细线；离开反向恢复，触屏/键盘点击切换。减弱动态时直接切换并隐藏细线；线宽不超过短边 12%，别加缩放模糊。"
+  }
+}
