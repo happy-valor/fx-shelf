@@ -29,6 +29,7 @@ export { default as GooeyMetaballs } from './effects/gooey-metaballs/GooeyMetaba
 export { default as GradientBorder } from './effects/gradient-border/GradientBorder.vue'
 export { default as GradientTextSweep } from './effects/gradient-text-sweep/GradientTextSweep.vue'
 export { default as HalftoneDots } from './effects/halftone-dots/HalftoneDots.vue'
+export { default as HeatmapCells } from './effects/heatmap-cells/HeatmapCells.vue'
 export { default as HoldToConfirmButton } from './effects/hold-to-confirm/HoldToConfirmButton.vue'
 export { default as HoverLiftCard } from './effects/hover-lift/HoverLiftCard.vue'
 export { default as HoverRevealRow } from './effects/hover-reveal-row/HoverRevealRow.vue'

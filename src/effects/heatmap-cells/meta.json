@@ -1,0 +1,51 @@
+{
+  "slug": "heatmap-cells",
+  "name": "HeatmapCells",
+  "title": "热力格",
+  "category": "数据",
+  "trigger": "hover",
+  "summary": "鼠标悬停周历方格时，该格放大并浮出当日数值，离开后平滑恢复。",
+  "props": [
+    {
+      "name": "values",
+      "type": "number[]",
+      "default": "[]",
+      "desc": "每格数值，按行优先排列，范围建议 0 到 100"
+    },
+    {
+      "name": "weeks",
+      "type": "number",
+      "default": "5",
+      "desc": "显示周数，决定方格列数"
+    },
+    {
+      "name": "cellSize",
+      "type": "number",
+      "default": "14",
+      "desc": "方格边长，单位 px"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "4",
+      "desc": "方格间距，单位 px"
+    },
+    {
+      "name": "hoverScale",
+      "type": "number",
+      "default": "1.35",
+      "desc": "悬停时方格放大倍数"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Heatmap Hover（热力图悬停）",
+    "prompt": "周历热力格用 Heatmap Hover（热力图悬停）：悬停方格上移 2px、放大 1.35 倍并加阴影，180ms 缓出；数值标签从下偏 6px、0.92 倍淡入，120ms ease-out；离开 100ms ease-out 收回。减弱动态时取消缩放和标签过渡，只保留背景色变化；放大不超过 1.35 倍。"
+  }
+}
