@@ -1,0 +1,45 @@
+{
+  "slug": "shine-button",
+  "name": "ShineButton",
+  "title": "扫光按钮",
+  "category": "按钮",
+  "trigger": "hover",
+  "summary": "悬停按钮时，一道斜向高光从左下外侧快速划过按钮表面，离开后立即淡出恢复。",
+  "props": [
+    {
+      "name": "shineDuration",
+      "type": "number",
+      "default": "700",
+      "desc": "一次斜光划过按钮的时长，单位毫秒。"
+    },
+    {
+      "name": "shineAngle",
+      "type": "number",
+      "default": "20",
+      "desc": "高光带倾斜角度，正值表示从左下向右上划过。"
+    },
+    {
+      "name": "shineWidth",
+      "type": "number",
+      "default": "28",
+      "desc": "高光带宽度占按钮宽度的百分比。"
+    },
+    {
+      "name": "shineOpacity",
+      "type": "number",
+      "default": "0.55",
+      "desc": "高光带划过过程中的峰值透明度。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Shine Sweep（扫光）",
+    "prompt": "按钮用 Shine Sweep：悬停时宽28%、斜20°高光从左下外侧划到右上外侧，中心横移1.4倍宽、纵移0.6倍高，峰值透明度0.55，700ms，cubic-bezier(.22,1,.36,1)；离开时当前透明度160ms ease-out淡出。减弱动态隐藏高光；宽别超30%，透明度别超0.6。"
+  }
+}

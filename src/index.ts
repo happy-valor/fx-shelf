@@ -79,6 +79,7 @@ export { default as ScrollytellingSteps } from './effects/scrollytelling-steps/S
 export { default as SearchExpand } from './effects/search-expand/SearchExpand.vue'
 export { default as ShakeError } from './effects/shake-error/ShakeError.vue'
 export { default as SharedElementCard } from './effects/shared-element/SharedElementCard.vue'
+export { default as ShineButton } from './effects/shine-button/ShineButton.vue'
 export { default as SideDrawer } from './effects/side-drawer/SideDrawer.vue'
 export { default as SkeletonShimmer } from './effects/skeleton-shimmer/SkeletonShimmer.vue'
 export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'
