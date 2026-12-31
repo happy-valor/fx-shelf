@@ -4,6 +4,7 @@ import NumberRoll from '../../src/effects/number-roll/NumberRoll.vue'
 import { frames, freeze, thaw } from '../freeze'
 import { effects, loadDemo, type Effect } from '../registry'
 import { shelf, shelfHash } from '../shelf'
+import { createSwipe } from '../swipe'
 import { reducedMotion } from '../useScrub'
 import EffectCard from './EffectCard.vue'
 
@@ -26,12 +27,15 @@ const shown = computed(() => found.value.slice((page.value - 1) * SIZE, page.val
 
 const back = ref(false)
 const root = ref<HTMLElement>()
+// 有没有真翻过去要说出去：横扫到头的那一下没翻页，不算「刚翻过页」，
+// 不然紧跟着的一次正常点击会被白吞掉
 function go(to: number) {
-  if (to < 1 || to > pages.value || to === page.value) return
+  if (to < 1 || to > pages.value || to === page.value) return false
   back.value = to < page.value
   shelf.page = to
   // 单列排版时翻完页要回到第一张
   if (root.value!.clientWidth < 700) root.value!.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' })
+  return true
 }
 function pick(name: string) {
   back.value = false
@@ -119,12 +123,35 @@ function onKey(e: KeyboardEvent) {
   if (e.key === 'ArrowLeft') go(page.value - 1)
 }
 
+// 手机上横扫一下就是翻页。上下滚动归浏览器（.view 上写了 touch-action: pan-y），
+// 按在要手指拖的示例上也不掺和（EffectCard 给那种台子打了 data-grab）
+const swipe = createSwipe((dir) => go(page.value + dir))
+const spot = (e: PointerEvent) => ({ id: e.pointerId, type: e.pointerType, x: e.clientX, y: e.clientY, t: e.timeStamp })
+function onDown(e: PointerEvent) {
+  swipe.start(spot(e), !!(e.target as HTMLElement).closest('[data-grab]'))
+}
+// 手指挪到外面才抬起的情况不少，所以抬起和取消收在 window 上
+function onUp(e: PointerEvent) {
+  swipe.end(spot(e))
+}
+function onCancel(e: PointerEvent) {
+  swipe.cancel(e.pointerId)
+}
+// 翻完页手指一抬，浏览器还补一次 click，会把卡片链接点开
+function onSwipeClick(e: MouseEvent) {
+  if (!swipe.justSwiped(e.timeStamp)) return
+  e.preventDefault()
+  e.stopPropagation()
+}
+
 // 头一次滚到货架时，六张牌一起翻过来；看完详情回来就不再播
 const turned = ref(shelf.revealed || reducedMotion())
 let io: IntersectionObserver | undefined
 const grid = ref<HTMLElement>()
 onMounted(() => {
   window.addEventListener('keydown', onKey)
+  window.addEventListener('pointerup', onUp)
+  window.addEventListener('pointercancel', onCancel)
   if (turned.value) return
   io = new IntersectionObserver(([e]) => {
     if (!e!.isIntersecting) return
@@ -139,6 +166,8 @@ onBeforeUnmount(() => {
   turn++
   settle()
   window.removeEventListener('keydown', onKey)
+  window.removeEventListener('pointerup', onUp)
+  window.removeEventListener('pointercancel', onCancel)
 })
 </script>
 
@@ -157,7 +186,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div ref="grid" class="view">
+    <div ref="grid" class="view" @pointerdown="onDown" @click.capture="onSwipeClick">
       <ul v-if="shown.length" ref="newEl" :key="sheetKey" class="grid" :class="{ waiting: !turned, flipping: old }">
         <EffectCard v-for="(e, i) in shown" :key="e.slug" :effect="e" :style="{ '--n': (i % 3) + Math.floor(i / 3) * 0.6 }" />
       </ul>
@@ -257,6 +286,7 @@ small {
 }
 .view {
   min-height: 480px;
+  touch-action: pan-y pinch-zoom; /* 上下滚和双指放大还给浏览器，左右滑归翻页手势 */
 }
 .grid {
   display: grid;

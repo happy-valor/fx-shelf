@@ -4,7 +4,11 @@ import { triggerText, type Effect } from '../registry'
 import CopyButton from './CopyButton.vue'
 import LiveStage from './LiveStage.vue'
 
-defineProps<{ effect: Effect }>()
+const props = defineProps<{ effect: Effect }>()
+
+// 这几类示例得用手指按着拖、按、划、滚，横扫翻页不跟它们抢
+const grabTriggers: Effect['trigger'][] = ['drag', 'press', 'move', 'scroll']
+const grab = grabTriggers.includes(props.effect.trigger)
 
 const tilt = ref<HTMLElement>()
 function onMove(e: PointerEvent) {
@@ -27,7 +31,7 @@ function onLeave() {
 <template>
   <li>
     <div ref="tilt" class="item" @pointermove="onMove" @pointerleave="onLeave">
-      <LiveStage :slug="effect.slug" eager class="stage" :data-stage="effect.slug" />
+      <LiveStage :slug="effect.slug" eager class="stage" :data-stage="effect.slug" :data-grab="grab ? '' : undefined" />
       <a :href="`#/e/${effect.slug}`" class="label">
         <strong>{{ effect.title }}</strong>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
