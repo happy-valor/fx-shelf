@@ -1,0 +1,51 @@
+{
+  "slug": "duotone-image",
+  "name": "DuotoneImage",
+  "title": "双色调图片",
+  "category": "图片",
+  "trigger": "hover",
+  "summary": "悬停时双色图片从一侧逐渐还原成彩色，离开后缩回双色。",
+  "props": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "彩色遮罩从起始边扫到对侧的时间，单位 ms。"
+    },
+    {
+      "name": "revealFrom",
+      "type": "'left' | 'right' | 'top' | 'bottom'",
+      "default": "left",
+      "desc": "彩色还原的起始方向。"
+    },
+    {
+      "name": "feather",
+      "type": "number",
+      "default": "16",
+      "desc": "双色与彩色交界的羽化宽度，占图片短边百分比，0 为硬边。"
+    },
+    {
+      "name": "hueSpread",
+      "type": "number",
+      "default": "120",
+      "desc": "彩色层从强调色展开的色相范围，单位度。"
+    },
+    {
+      "name": "aspectRatio",
+      "type": "string",
+      "default": "4 / 3",
+      "desc": "图片容器比例。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Duotone Image Reveal（双色调图片揭示）",
+    "prompt": "图片卡片用 Duotone Image Reveal：默认双色，悬停或聚焦时彩色从左侧扫到右侧，420ms，cubic-bezier(0.22,0.61,0.36,1)，双色层遮罩退场；羽化占短边16%，色相展开120°，离开后缩回。减弱动态直接切彩色；羽化不超30%，不加缩放模糊。"
+  }
+}
