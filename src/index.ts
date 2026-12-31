@@ -15,6 +15,7 @@ export { default as CommandPalette } from './effects/command-palette/CommandPale
 export { default as CursorGradient } from './effects/cursor-gradient/CursorGradient.vue'
 export { default as CursorTrail } from './effects/cursor-trail/CursorTrail.vue'
 export { default as CustomCursor } from './effects/custom-cursor/CustomCursor.vue'
+export { default as DonutSegments } from './effects/donut-segments/DonutSegments.vue'
 export { default as DotsLoader } from './effects/dots-loader/DotsLoader.vue'
 export { default as DragReorder } from './effects/drag-reorder/DragReorder.vue'
 export { default as DuotoneImage } from './effects/duotone-image/DuotoneImage.vue'
