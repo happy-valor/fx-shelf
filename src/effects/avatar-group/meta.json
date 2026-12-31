@@ -1,0 +1,51 @@
+{
+  "slug": "avatar-group",
+  "name": "AvatarGroup",
+  "title": "头像堆叠",
+  "category": "列表",
+  "trigger": "hover",
+  "summary": "悬停头像时该头像抬起，左右相邻头像向两侧让开，离开后平滑恢复。",
+  "props": [
+    {
+      "name": "size",
+      "type": "number",
+      "default": "36",
+      "desc": "头像直径，单位 px。"
+    },
+    {
+      "name": "overlap",
+      "type": "number",
+      "default": "0.35",
+      "desc": "相邻头像重叠比例，0 到 0.5；越大堆叠越密。"
+    },
+    {
+      "name": "lift",
+      "type": "number",
+      "default": "10",
+      "desc": "悬停头像向上抬起的距离，单位 px。"
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": "14",
+      "desc": "相邻头像向两侧让开的距离，单位 px。"
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "default": "5",
+      "desc": "最多显示的头像数量，超出后折叠为 +N。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Avatar Stack（头像堆叠）",
+    "prompt": "头像堆叠用 Avatar Stack：悬停头像上移 10px、放大 1.1，相邻让开 14px，第二邻居 55%、第三邻居 25%，220/260ms cubic-bezier(0.2,0.8,0.2,1)，离开后 300ms 回位；最多 5 个。减弱动态关闭位移和缩放，只保留阴影；让开别超过 14px。"
+  }
+}
