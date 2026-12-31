@@ -1,0 +1,57 @@
+{
+  "slug": "morph-icon",
+  "name": "MorphIcon",
+  "title": "形变图标",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击按钮时，菜单、关闭、返回三种图标由同一组线条连续变形切换。",
+  "props": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "图标形变总时长，单位毫秒。"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "desc": "线条位移、旋转、伸缩使用的缓动曲线。"
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "线条粗细，单位像素。"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "24",
+      "desc": "图标可视尺寸，单位像素。"
+    },
+    {
+      "name": "initialIcon",
+      "type": "'menu' | 'close' | 'back'",
+      "default": "menu",
+      "desc": "初始显示的图标状态。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用按钮，不响应点击与按下缩放。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Morphing Icon（图标形变）",
+    "prompt": "按钮图标用 Morphing Icon：点击时在菜单、关闭、返回间循环，三条24px线条以320ms cubic-bezier(0.22,1,0.36,1)位移、旋转±45°、伸缩，中线条延迟0～38ms，结束后保持新图标。减弱动态立即切换；禁用不响应，线宽不超过图标尺寸的八分之一，避免额外弹跳。"
+  }
+}
