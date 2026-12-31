@@ -1,0 +1,45 @@
+{
+  "slug": "floating-label",
+  "name": "FloatingLabel",
+  "title": "浮动标签",
+  "category": "表单",
+  "trigger": "type",
+  "summary": "在输入框里打字时，框内标签缩小并上移到边框上，边框在标签处断开。",
+  "props": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "220",
+      "desc": "标签上移、缩放和边框缺口展开的时长，单位毫秒"
+    },
+    {
+      "name": "labelScale",
+      "type": "number",
+      "default": "0.75",
+      "desc": "标签上移到边框上后的字号缩放比例"
+    },
+    {
+      "name": "lift",
+      "type": "number",
+      "default": "18",
+      "desc": "标签从输入框内上移到边框上的距离，单位像素"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "12",
+      "desc": "标签嵌入边框时左右留出的缺口宽度，单位像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Floating Label（浮动标签）",
+    "prompt": "输入框用 Floating Label：聚焦时标签先上移 2px，输入后标签缩到 0.75、上移 18px 到边框上，边框在标签处展开 12px 缺口；220ms 缓出，结束后标签停在边框上并变强调色。预填内容直接就位不重播。减弱动态时取消过渡直接切换；缺口只按标签宽度展开，别做整条边框动画或大幅位移。"
+  }
+}
