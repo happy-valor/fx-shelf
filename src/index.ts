@@ -6,6 +6,7 @@ export { default as BrutalButton } from './effects/brutal-button/BrutalButton.vu
 export { default as CheckboxTick } from './effects/checkbox-tick/CheckboxTick.vue'
 export { default as FilmGrain } from './effects/film-grain/FilmGrain.vue'
 export { default as GlassPanel } from './effects/glass-panel/GlassPanel.vue'
+export { default as HalftoneDots } from './effects/halftone-dots/HalftoneDots.vue'
 export { default as MagneticButton } from './effects/magnetic-button/MagneticButton.vue'
 export { default as MeshGradient } from './effects/mesh-gradient/MeshGradient.vue'
 export { default as NavSlideIndicator } from './effects/nav-slide-indicator/NavSlideIndicator.vue'
