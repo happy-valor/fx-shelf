@@ -46,16 +46,14 @@ import CustomCursor from './CustomCursor.vue'
   position: absolute;
   left: 0;
   right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 16%;
   margin: 0;
   text-align: center;
   font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.3em;
   text-indent: 0.3em;
-  color: var(--fx-surface, #fff);
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+  color: var(--fx-ink, #16181d);
 }
 .viewer__zoom {
   position: absolute;

@@ -31,8 +31,15 @@ let reduced = false
 let raf = 0
 let tx = 0, ty = 0, cx = 0, cy = 0
 
+// fixed 不一定相对视口：外层有 transform 或 contain 时相对那一层，量出原点再减掉
+let ax = 0, ay = 0
 function place() {
-  if (cursor.value) cursor.value.style.transform = `translate3d(${cx}px, ${cy}px, 0)`
+  const el = cursor.value
+  if (!el) return
+  const r = el.getBoundingClientRect()
+  ax = cx - (r.left - ax)
+  ay = cy - (r.top - ay)
+  el.style.transform = `translate3d(${ax}px, ${ay}px, 0)`
 }
 
 // 各阶段时长不同（入场 180 / 变形 morphDuration / 回落 180 / 离开 160），由 JS 在状态切换瞬间写 CSS
@@ -178,7 +185,7 @@ onBeforeUnmount(() => {
   height: 72px;
   border-radius: 22px;
   border-color: var(--fx-accent, #e5482d);
-  background: color-mix(in srgb, var(--fx-accent, #e5482d) 18%, transparent);
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 22%, var(--fx-surface, #fff));
 }
 /* 文字切换时轻微放大进场，key 变化触发重建；keyframes 名带前缀防撞 */
 .fx-cursor__text {

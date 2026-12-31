@@ -128,6 +128,7 @@ function onPointerUp() {
   border: 0;
   border-radius: 10px;
   background: transparent;
+  color: var(--fx-ink, #16181d);
   cursor: pointer;
   transition-property: transform, background-color;
 }
@@ -152,7 +153,7 @@ function onPointerUp() {
   top: 50%;
   /* 圆头端点，变形中途不会出现尖角 */
   border-radius: 999px;
-  background: var(--fx-line, #d9dce1);
+  background: currentColor;
   transition-property: transform, width, opacity;
 }
 @media (prefers-reduced-motion: reduce) {

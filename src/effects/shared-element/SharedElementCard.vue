@@ -19,6 +19,7 @@ const props = withDefaults(
   { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', detailWidth: 420, detailHeight: 320, radius: 12 },
 )
 const closeEl = ref<HTMLButtonElement>()
+const maskEl = ref<HTMLElement>()
 const openIndex = ref(-1)
 const expanded = ref(false), closing = ref(false), lost = ref(false), reduced = ref(false)
 const rect = ref<Rect>({ top: 0, left: 0, width: 0, height: 0 })
@@ -27,19 +28,23 @@ const current = computed(() => (openIndex.value >= 0 ? props.items[openIndex.val
 let originEl: HTMLButtonElement | null = null
 let timers: number[] = []
 let mq: MediaQueryList | null = null
+// fixed 不一定相对视口：外层有 transform 或 contain 时相对那一层。遮罩铺满它，量遮罩就知道原点、大小和缩放
+function frame() {
+  const m = maskEl.value!, r = m.getBoundingClientRect()
+  return { x: r.left, y: r.top, w: m.offsetWidth, h: m.offsetHeight, k: r.width / m.offsetWidth || 1 }
+}
 function targetRect(): Rect {
-  const vw = window.innerWidth, vh = window.innerHeight
+  const { w: vw, h: vh } = frame()
   const width = Math.min(props.detailWidth, vw * 0.92)
   const height = Math.min(props.detailHeight, vh * 0.92)
   return { top: (vh - height) / 2, left: (vw - width) / 2, width, height }
 }
 // 卡片可能部分滚出视口，取可见部分，详情才从看得见的位置展开
 function visibleRect(el: HTMLElement): Rect | null {
-  const r = el.getBoundingClientRect()
-  const left = Math.max(0, r.left)
-  const top = Math.max(0, r.top)
-  const width = Math.min(window.innerWidth, r.right) - left
-  const height = Math.min(window.innerHeight, r.bottom) - top
+  const r = el.getBoundingClientRect(), f = frame()
+  const left = Math.max(0, (r.left - f.x) / f.k), top = Math.max(0, (r.top - f.y) / f.k)
+  const width = Math.min(f.w, (r.right - f.x) / f.k) - left
+  const height = Math.min(f.h, (r.bottom - f.y) / f.k) - top
   return width > 0 && height > 0 ? { top, left, width, height } : null
 }
 function open(i: number, e: Event) {
@@ -87,9 +92,7 @@ function onResize() {
   // 详情开着时窗口变了，重算目标 rect；transition 还在，会平滑跟随
   if (openIndex.value !== -1 && !closing.value) rect.value = targetRect()
 }
-function syncReduced() {
-  reduced.value = mq?.matches ?? false
-}
+const syncReduced = () => { reduced.value = mq?.matches ?? false }
 const panelStyle = computed(() => ({
   top: `${rect.value.top}px`,
   left: `${rect.value.left}px`,
@@ -131,8 +134,8 @@ onBeforeUnmount(() => {
         <span class="fx-se__card-summary">{{ item.summary }}</span>
       </button>
     </div>
+    <div ref="maskEl" class="fx-se__mask" :class="{ 'is-on': expanded && !lost }"></div>
     <template v-if="current">
-      <div class="fx-se__mask" :class="{ 'is-on': expanded && !lost }"></div>
       <div
         class="fx-se__panel"
         :class="{ 'is-on': expanded && !lost, 'is-closing': closing, 'is-lost': lost && closing }"
@@ -188,11 +191,12 @@ onBeforeUnmount(() => {
 .fx-se__mask {
   position: fixed;
   inset: 0;
-  background: color-mix(in srgb, var(--fx-ink) 40%, var(--fx-surface));
+  background: rgb(0 0 0 / 0.5);
   opacity: 0;
+  pointer-events: none;
   transition: opacity calc(var(--fx-se-dur) * 0.7);
 }
-.fx-se__mask.is-on { opacity: 1; }
+.fx-se__mask.is-on { opacity: 1; pointer-events: auto; }
 .fx-se__panel {
   position: fixed;
   box-sizing: border-box;
@@ -200,7 +204,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--fx-line, #d9dce1);
   background: var(--fx-surface, #fff);
   color: var(--fx-ink, #16181d);
-  box-shadow: 0 20px 50px color-mix(in srgb, var(--fx-ink) 22%, transparent);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
 }
 /* 原卡片没了：详情层就地淡出（过渡属性已切到 opacity） */
 .fx-se__panel.is-lost { opacity: 0; }
@@ -248,11 +252,6 @@ onBeforeUnmount(() => {
 }
 .fx-se__close:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .fx-se__mask,
-  .fx-se__content,
-  .fx-se__card,
-  .fx-se__close {
-    transition: none;
-  }
+  .fx-se__mask, .fx-se__content, .fx-se__card, .fx-se__close { transition: none; }
 }
 </style>

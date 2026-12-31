@@ -178,7 +178,8 @@ onBeforeUnmount(() => {
   z-index: 3;
   width: 100%;
   /* 顶部留白给章节名胶囊让位，胶囊才不会溢出滚动容器被裁掉 */
-  padding-top: 32px;
+  padding-top: 40px;
+  background: var(--fx-surface, #fff);
 }
 .fx-sp--fixed {
   position: fixed;

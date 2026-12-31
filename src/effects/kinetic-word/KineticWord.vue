@@ -120,9 +120,12 @@ onBeforeUnmount(() => {
   display: inline-block;
   height: 1.2em;
   line-height: 1.2;
-  vertical-align: -0.5em;
-  overflow: hidden;
+  overflow: clip; /* 用 clip 不用 hidden：hidden 会让基线变成盒子底边，词就和前后文字对不齐 */
   perspective: 600px;
+}
+/* 词都是绝对定位的，留一个看不见的字符给盒子提供文字基线 */
+.fx-kw__box::before {
+  content: '\200b';
 }
 .fx-kw__word {
   position: absolute;
