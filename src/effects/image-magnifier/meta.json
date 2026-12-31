@@ -1,0 +1,45 @@
+{
+  "slug": "image-magnifier",
+  "name": "ImageMagnifier",
+  "title": "局部放大镜",
+  "category": "图片",
+  "trigger": "move",
+  "summary": "指针在示意图上移动时，圆形镜片实时放大指针下的细节，离开后镜片淡出。",
+  "props": [
+    {
+      "name": "zoom",
+      "type": "number",
+      "default": "2.5",
+      "desc": "放大倍数，1 表示不放大，建议 1.5 到 4。"
+    },
+    {
+      "name": "lensSize",
+      "type": "number",
+      "default": "160",
+      "desc": "圆形镜片直径，单位 px。"
+    },
+    {
+      "name": "outsideDim",
+      "type": "number",
+      "default": "0.12",
+      "desc": "镜片外原图遮罩透明度，0 到 0.5。"
+    },
+    {
+      "name": "edgeInset",
+      "type": "number",
+      "default": "8",
+      "desc": "镜片靠近边缘时，镜片中心距容器边缘的最小距离，单位 px。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Image Magnifier（图片放大镜）",
+    "prompt": "示意图用 Image Magnifier：指针移动出现160px圆形镜片，2.5倍放大指针下内容，外加12%暗罩；镜片中心约90ms追指针，贴边留8px，出现180ms缓出，移出180ms缓入淡出缩回0.85。减弱动态取消过渡，直接跟随；放大不超4，遮罩不超50%，镜片不超容器。"
+  }
+}
