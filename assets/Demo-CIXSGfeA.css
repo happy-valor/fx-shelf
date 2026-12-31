@@ -1,0 +1,62 @@
+
+.fx-masonry[data-v-282ffbe1] { max-width: 100%; color: var(--fx-ink, #16181d);
+}
+.fx-masonry__chips[data-v-282ffbe1] { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+}
+.fx-masonry__chip[data-v-282ffbe1] {
+  padding: 5px 12px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 999px;
+  background: var(--fx-surface, #fff);
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 70%, transparent);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition-property: color, border-color, background-color;
+  transition-duration: 0.18s;
+}
+.fx-masonry__chip[data-v-282ffbe1]:hover { border-color: color-mix(in srgb, var(--fx-ink, #16181d) 40%, transparent);
+}
+.fx-masonry__chip.is-on[data-v-282ffbe1] {
+  border-color: var(--fx-accent, #e5482d);
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 12%, transparent);
+  color: var(--fx-accent, #e5482d);
+}
+.fx-masonry__chip[data-v-282ffbe1]:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px;
+}
+.fx-masonry__grid[data-v-282ffbe1] { position: relative; margin: 10px auto 0;
+}
+.fx-masonry__card[data-v-282ffbe1] {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  /* 移动时要盖住旁边的卡片，底色必须不透明 */
+  background: var(--fx-surface, #fff);
+}
+.fx-masonry__thumb[data-v-282ffbe1] { position: absolute; inset: 8px 8px 20px; fill: currentColor; color: color-mix(in srgb, var(--fx-ink, #16181d) 18%, transparent);
+}
+.fx-masonry__label[data-v-282ffbe1] {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 70%, transparent);
+}
+.fx-masonry__empty[data-v-282ffbe1] { position: absolute; left: 0; right: 0; top: 24px; margin: 0; text-align: center; font-size: 12px; color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-masonry__card[data-v-282ffbe1] { transition: none !important;
+}
+.fx-masonry__chip[data-v-282ffbe1] { transition: none;
+}
+}
+
+.demo[data-v-c20d83c7] {
+  width: min(330px, 100%);
+}

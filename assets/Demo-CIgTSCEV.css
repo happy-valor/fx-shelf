@@ -1,0 +1,46 @@
+
+.fx-tmr[data-v-e7eff011] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--fx-ink, #16181d);
+  line-height: 1.35;
+}
+.fx-tmr__row[data-v-e7eff011] {
+  position: relative;
+}
+.fx-tmr__win[data-v-e7eff011] {
+  display: block;
+  overflow: hidden;
+  background: var(--fx-surface, #fff);
+}
+.fx-tmr__text[data-v-e7eff011] {
+  display: block;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-tmr--leaving .fx-tmr__text[data-v-e7eff011] {
+  transition-timing-function: cubic-bezier(0.55, 0, 0.55, 1);
+}
+/* 遮罩窗口下缘的基准线，显示边界 */
+.fx-tmr__row[data-v-e7eff011]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--fx-line, #d9dce1);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-tmr__text[data-v-e7eff011] {
+    transition: none;
+}
+}
+
+.demo-tmr[data-v-890daaf2] {
+  align-items: center;
+  font-size: 40px;
+  font-weight: 600;
+}

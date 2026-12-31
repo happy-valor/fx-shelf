@@ -1,0 +1,55 @@
+
+.fx-marquee[data-v-288eb4eb] {
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  /* 里面的轨道很宽，不压掉自动最小尺寸会撑破外层网格 */
+  min-width: 0;
+  /* 组件自身宽度不随内容（轨道）变化，否则 ResizeObserver 会来回振荡 */
+  contain: inline-size;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  white-space: nowrap;
+}
+.fx-marquee__track[data-v-288eb4eb] {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+.fx-marquee__copy[data-v-288eb4eb] {
+  position: relative;
+  flex-shrink: 0;
+}
+.fx-marquee__dots[data-v-288eb4eb] {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  gap: 6px;
+  transform: translate(-50%, -50%);
+}
+.fx-marquee__dots i[data-v-288eb4eb] {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fx-line, #d9dce1);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-marquee__track[data-v-288eb4eb] {
+    transform: none;
+}
+}
+
+.demo[data-v-9c27d207] {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+}
+.demo__bar[data-v-9c27d207] {
+  padding: 16px 0;
+  border-top: 1px solid var(--fx-line, #d9dce1);
+  border-bottom: 1px solid var(--fx-line, #d9dce1);
+  font-size: 24px;
+  font-weight: 600;
+}

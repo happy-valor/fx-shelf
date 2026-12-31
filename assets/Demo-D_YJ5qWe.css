@@ -1,0 +1,60 @@
+
+.fx-sf[data-v-f066edc6] {
+  position: relative;
+  display: inline-block;
+  line-height: 1.3;
+  color: var(--fx-ink, #16181d);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.fx-sf--ready[data-v-f066edc6] {
+  opacity: 1;
+}
+.fx-sf[data-v-f066edc6]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 4px;
+}
+.fx-sf__text[data-v-f066edc6] {
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  /* 0.06em 上限防止描边相对小字号过粗、笔画粘连 */
+  -webkit-text-stroke: var(--fx-sf-stroke) var(--fx-line, #d9dce1);
+}
+.fx-sf__fill[data-v-f066edc6] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: var(--fx-sf-fill-color);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--fx-sf-out) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fx-sf:hover .fx-sf__fill[data-v-f066edc6],
+.fx-sf:focus-visible .fx-sf__fill[data-v-f066edc6] {
+  clip-path: inset(0 0 0 0);
+  transition-duration: var(--fx-sf-in);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-sf[data-v-f066edc6],
+  .fx-sf__fill[data-v-f066edc6] {
+    transition: none;
+}
+}
+
+.demo[data-v-ea6f4158] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.title[data-v-ea6f4158] {
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.hint[data-v-ea6f4158] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}

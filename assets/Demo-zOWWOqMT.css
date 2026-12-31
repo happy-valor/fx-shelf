@@ -1,0 +1,87 @@
+
+.fx-glitch[data-v-15139244] {
+  position: relative;
+  display: inline-block;
+  color: var(--fx-ink, #16181d);
+}
+/* 撑开盒子用的一份透明文字，读屏也能读到它；切片是装饰，全部 aria-hidden */
+.fx-glitch__sizer[data-v-15139244] {
+  color: transparent;
+}
+.fx-glitch__slice[data-v-15139244] {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--clip);
+}
+.fx-glitch__body[data-v-15139244],
+.fx-glitch__acc[data-v-15139244] {
+  position: absolute;
+  inset: 0;
+}
+.fx-glitch__acc[data-v-15139244] {
+  color: var(--fx-accent, #e5482d);
+  opacity: 0;
+}
+.fx-glitch.is-on .fx-glitch__slice[data-v-15139244] {
+  animation: fx-glitch-shift-15139244 var(--dur) linear var(--delay) both;
+}
+.fx-glitch.is-on .fx-glitch__acc[data-v-15139244] {
+  animation: fx-glitch-tint-15139244 var(--dur) linear var(--delay) both;
+}
+@keyframes fx-glitch-shift-15139244 {
+0% {
+    transform: translate(0, 0);
+}
+12% {
+    transform: translate(var(--dx), var(--dy));
+}
+30% {
+    transform: translate(calc(var(--dx) * -0.6), calc(var(--dy) * -0.6));
+}
+48% {
+    transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25));
+}
+70% {
+    transform: translate(calc(var(--dx) * 0.08), 0);
+}
+100% {
+    transform: translate(0, 0);
+}
+}
+@keyframes fx-glitch-tint-15139244 {
+0%,
+  8% {
+    opacity: 0;
+}
+12%,
+  34% {
+    opacity: var(--acc);
+}
+42%,
+  100% {
+    opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-glitch.is-on .fx-glitch__slice[data-v-15139244],
+  .fx-glitch.is-on .fx-glitch__acc[data-v-15139244] {
+    animation: none;
+}
+}
+
+.demo[data-v-84068a3b] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.title[data-v-84068a3b] {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.hint[data-v-84068a3b] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

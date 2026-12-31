@@ -1,0 +1,23 @@
+
+.fx-vw[data-v-1db75357] {
+  display: inline-block;
+  color: var(--fx-ink, #16181d);
+  /* 行高留余量，字放大时不被裁切 */
+  line-height: 1.5;
+  /* 空格包进 span 后仍要占宽 */
+  white-space: pre-wrap;
+}
+.fx-vw__ch[data-v-1db75357] {
+  display: inline-block;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-vw__ch[data-v-1db75357] {
+    transform: none;
+    font-variation-settings: normal;
+}
+}
+
+.demo-title[data-v-b5d7cf6b] {
+  font-size: 64px;
+}
