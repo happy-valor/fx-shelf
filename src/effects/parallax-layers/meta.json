@@ -1,0 +1,45 @@
+{
+  "slug": "parallax-layers",
+  "name": "ParallaxLayers",
+  "title": "视差滚动层",
+  "category": "滚动",
+  "trigger": "scroll",
+  "summary": "滚动时，内联 SVG 的山与楼按远、中、近三层以不同速度移动，形成清晰深度。",
+  "props": [
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "desc": "整体视差速度倍率，越大前景与背景位移差越明显。"
+    },
+    {
+      "name": "amplitude",
+      "type": "number",
+      "default": "80",
+      "desc": "前景层最大相对位移，单位 px；中景和背景按比例减少。"
+    },
+    {
+      "name": "smooth",
+      "type": "number",
+      "default": "0.12",
+      "desc": "每帧向目标位置靠拢的比例，范围 0.01 到 1；越小越滞后。"
+    },
+    {
+      "name": "direction",
+      "type": "'up' | 'down'",
+      "default": "up",
+      "desc": "向下滚动时各层移动方向。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Parallax Scroll（视差滚动）",
+    "prompt": "Parallax Scroll（视差滚动）用在内联 SVG 场景的远、中、近三层上：容器滚动时，前景最多移动 80px，中景 40px，背景 16px，默认向下滚动时各层向上移动；无固定时长，按 0.12 的每帧逼近比例向目标位置靠拢，收敛后停在当前位置，不回弹。减弱动态时保持静态分层；位移差别超过前景 80px、背景 16px，避免层间错位和眩晕。"
+  }
+}
