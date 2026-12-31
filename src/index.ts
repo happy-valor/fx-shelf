@@ -47,6 +47,7 @@ export { default as OptimisticLikeButton } from './effects/optimistic-like/Optim
 export { default as OvershootBadge } from './effects/overshoot-badge/OvershootBadge.vue'
 export { default as ParallaxLayers } from './effects/parallax-layers/ParallaxLayers.vue'
 export { default as ParticleTrail } from './effects/particle-trail/ParticleTrail.vue'
+export { default as ProgressSteps } from './effects/progress-steps/ProgressSteps.vue'
 export { default as RingLoader } from './effects/ring-loader/RingLoader.vue'
 export { default as RippleButton } from './effects/ripple-button/RippleButton.vue'
 export { default as RubberBandSlider } from './effects/rubber-band-slider/RubberBandSlider.vue'

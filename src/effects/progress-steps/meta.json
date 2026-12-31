@@ -1,0 +1,45 @@
+{
+  "slug": "progress-steps",
+  "name": "ProgressSteps",
+  "title": "分步进度",
+  "category": "加载",
+  "trigger": "click",
+  "summary": "点击当前圆点后，该圆点画出对勾，右侧连线从左到右填充，下一圆点变为当前。",
+  "props": [
+    {
+      "name": "stepCount",
+      "type": "number",
+      "default": "3",
+      "desc": "步骤数量，至少为 1。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "360",
+      "desc": "连线填充时长，单位毫秒。"
+    },
+    {
+      "name": "dotSize",
+      "type": "number",
+      "default": "18",
+      "desc": "圆点直径，单位像素。"
+    },
+    {
+      "name": "lineWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "连线粗细，单位像素。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Stepper（步进器）",
+    "prompt": "分步进度用 Stepper：点击当前圆点，对勾描边 240ms、延迟 60ms；连线延迟 120ms 后填充 360ms，cubic-bezier(0.22,1,0.36,1)，填到 60% 时下一圆点变当前并 260ms 放大到 1.12。减弱动态直接完成；圆点 18px、线宽 2px，回弹不超过 1.12。"
+  }
+}
