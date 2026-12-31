@@ -1,0 +1,86 @@
+
+.fx-cs[data-v-a492b0e5] {
+  display: block;
+  max-width: 100%;
+  color: var(--fx-ink, #16181d);
+}
+/* 所有片段初始 opacity 0 但保留占位，容器高度按完整文本预留 */
+.fx-cs__body[data-v-a492b0e5] {
+  position: relative;
+  display: block;
+  min-height: 1.2em;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-cs__body.is-out[data-v-a492b0e5] {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.fx-cs__seg[data-v-a492b0e5] {
+  display: inline-block;
+  white-space: pre-wrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-cs__seg.is-in[data-v-a492b0e5] {
+  opacity: 1;
+  transform: none;
+}
+.fx-cs__cursor[data-v-a492b0e5] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 1em;
+  background: var(--fx-accent, #e5482d);
+  transform: translate(0, 0);
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes fx-cs-blink-a492b0e5 {
+0%,
+  49.9% {
+    opacity: 1;
+}
+50%,
+  100% {
+    opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-cs__body[data-v-a492b0e5],
+  .fx-cs__seg[data-v-a492b0e5] {
+    transition: none;
+}
+.fx-cs__seg[data-v-a492b0e5] {
+    opacity: 1;
+    transform: none;
+}
+.fx-cs__cursor[data-v-a492b0e5] {
+    /* 闪烁写在行内样式里，这里要压过它 */
+    animation: none !important;
+    opacity: 1;
+}
+}
+
+.demo[data-v-099e0660] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(560px, 100%);
+  min-height: 300px;
+}
+.bubble[data-v-099e0660] {
+  max-width: 100%;
+  padding: 16px 20px;
+  border-radius: 14px 14px 14px 4px;
+  border: 1px solid color-mix(in srgb, var(--fx-line, #d9dce1) 70%, transparent);
+  background: color-mix(in srgb, var(--fx-surface, #fff) 88%, var(--fx-ink, #16181d));
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+  font-size: 17px;
+  line-height: 1.7;
+}
