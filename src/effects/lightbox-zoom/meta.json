@@ -1,0 +1,45 @@
+{
+  "slug": "lightbox-zoom",
+  "name": "LightboxZoom",
+  "title": "灯箱放大",
+  "category": "图片",
+  "trigger": "click",
+  "summary": "点击缩略图，图片从原位置放大到视口中央，背景压暗；关闭时缩回原位置。",
+  "props": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "缩略图放大到中央、中央缩回缩略图的主动画时长，单位毫秒。"
+    },
+    {
+      "name": "padding",
+      "type": "number",
+      "default": "48",
+      "desc": "灯箱打开后，图片距离视口边缘的最小留白。"
+    },
+    {
+      "name": "backdropOpacity",
+      "type": "number",
+      "default": "0.72",
+      "desc": "背景遮罩压暗程度，0 到 1。"
+    },
+    {
+      "name": "closeOnBackdrop",
+      "type": "boolean",
+      "default": "true",
+      "desc": "点击遮罩是否关闭灯箱。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Lightbox Zoom（灯箱缩放）",
+    "prompt": "图片缩略图用 Lightbox Zoom：点击后图片从缩略图等比放大到中央，四周留白 48px，遮罩 240ms 淡入到 0.72；主动画 420ms，cubic-bezier(0.22,1,0.36,1)。关闭时 357ms 缩回原位置，遮罩 252ms 淡出，关闭按钮落位后 120ms 再 147ms 淡入。减弱动态时直接切换；不要拉伸图片，不要加弹跳或视差。"
+  }
+}

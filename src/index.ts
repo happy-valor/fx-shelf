@@ -25,6 +25,7 @@ export { default as ImageMagnifier } from './effects/image-magnifier/ImageMagnif
 export { default as InfiniteFeed } from './effects/infinite-feed/InfiniteFeed.vue'
 export { default as KineticWord } from './effects/kinetic-word/KineticWord.vue'
 export { default as LayeredShadowCard } from './effects/layered-shadow/LayeredShadowCard.vue'
+export { default as LightboxZoom } from './effects/lightbox-zoom/LightboxZoom.vue'
 export { default as LiquidGlassSegmented } from './effects/liquid-glass/LiquidGlassSegmented.vue'
 export { default as MagneticButton } from './effects/magnetic-button/MagneticButton.vue'
 export { default as MarqueeText } from './effects/marquee-text/MarqueeText.vue'
