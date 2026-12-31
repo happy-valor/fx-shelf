@@ -1,0 +1,133 @@
+
+.fx-sp[data-v-2103c8e0] {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  width: 100%;
+  /* 顶部留白给章节名胶囊让位，胶囊才不会溢出滚动容器被裁掉 */
+  padding-top: 40px;
+  background: var(--fx-surface, #fff);
+}
+.fx-sp--fixed[data-v-2103c8e0] {
+  position: fixed;
+}
+.fx-sp__track[data-v-2103c8e0] {
+  position: relative;
+  height: var(--fx-sp-h);
+  background: var(--fx-line, #d9dce1);
+}
+.fx-sp__bar[data-v-2103c8e0] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--fx-sp-p, 0) * 100%);
+  background: var(--fx-accent, #e5482d);
+}
+.fx-sp__dot[data-v-2103c8e0] {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(var(--fx-sp-p, 0) * (100% - 6px));
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fx-accent, #e5482d);
+}
+.fx-sp__pill[data-v-2103c8e0] {
+  position: absolute;
+  bottom: calc(var(--fx-sp-h) + 8px);
+  left: var(--fx-sp-lx, 0px);
+  transform: translateX(-50%);
+  max-width: 160px;
+  padding: 3px 10px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 999px;
+  background: var(--fx-surface, #fff);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fx-ink, #16181d);
+}
+.fx-sp__text[data-v-2103c8e0] {
+  display: block;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-sp__text--in[data-v-2103c8e0] {
+  animation: fx-sp-in-2103c8e0 var(--fx-sp-dur) cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.fx-sp__text--out[data-v-2103c8e0] {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 3px;
+  animation: fx-sp-out-2103c8e0 var(--fx-sp-dur) cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes fx-sp-in-2103c8e0 {
+from { opacity: 0; transform: translateX(10px);
+}
+to { opacity: 1; transform: translateX(0);
+}
+}
+@keyframes fx-sp-out-2103c8e0 {
+from { opacity: 1; transform: translateX(0);
+}
+to { opacity: 0; transform: translateX(-10px);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-sp__text[data-v-2103c8e0] {
+    animation: none;
+}
+.fx-sp__text--out[data-v-2103c8e0] {
+    display: none;
+}
+}
+
+.demo[data-v-32428f33] {
+  display: flex;
+  justify-content: center;
+  width: min(420px, 100%);
+}
+.demo__article[data-v-32428f33] {
+  position: relative;
+  height: 272px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 0 16px 24px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  scrollbar-width: none;
+}
+/* 进度线通到卡片左右内边距外，铺满整宽更像文章顶栏 */
+.demo__bar[data-v-32428f33] {
+  margin-inline: -16px;
+}
+.demo__lead[data-v-32428f33] {
+  margin: 14px 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fx-ink, #16181d);
+}
+.demo__art[data-v-32428f33] {
+  margin: 14px auto 0;
+  width: min(260px, 100%);
+}
+.demo__h[data-v-32428f33] {
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fx-ink, #16181d);
+}
+.demo__body[data-v-32428f33] {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

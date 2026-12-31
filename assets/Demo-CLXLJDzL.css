@@ -1,0 +1,120 @@
+
+.fx-cursor[data-v-628cf4df] {
+  position: relative;
+}
+/* 自定义光标出现时隐藏区域内的原生光标，后代按钮的 cursor:pointer 也一并盖掉 */
+.fx-cursor--on[data-v-628cf4df],
+.fx-cursor--on[data-v-628cf4df] * {
+  cursor: none;
+}
+.fx-cursor__pos[data-v-628cf4df] {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.fx-cursor__dot[data-v-628cf4df] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fx-surface, #fff) 70%, transparent);
+  color: var(--fx-ink, #16181d);
+  white-space: nowrap;
+  opacity: 0;
+  transition-property: width, height, opacity, border-radius, border-color, background-color;
+}
+.fx-cursor__dot--in[data-v-628cf4df] {
+  width: 44px;
+  height: 44px;
+  opacity: 1;
+}
+.fx-cursor__dot--active[data-v-628cf4df] {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  border-color: var(--fx-accent, #e5482d);
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 22%, var(--fx-surface, #fff));
+}
+/* 文字切换时轻微放大进场，key 变化触发重建；keyframes 名带前缀防撞 */
+.fx-cursor__text[data-v-628cf4df] {
+  animation: fx-cursor-pop-628cf4df 150ms ease-out;
+}
+@keyframes fx-cursor-pop-628cf4df {
+from { transform: scale(0.85);
+}
+to { transform: scale(1);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-cursor__dot[data-v-628cf4df] {
+    transition: none;
+}
+.fx-cursor__text[data-v-628cf4df] {
+    animation: none;
+}
+}
+
+.demo[data-v-c66366cc] {
+  display: grid;
+  place-items: center;
+  width: min(320px, 100%);
+}
+.viewer[data-v-c66366cc] {
+  position: relative;
+  width: min(320px, 100%);
+  height: 200px;
+  overflow: hidden;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+}
+.viewer__art[data-v-c66366cc] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky[data-v-c66366cc] { fill: color-mix(in srgb, var(--fx-surface, #fff) 88%, var(--fx-ink, #16181d));
+}
+.sun[data-v-c66366cc] { fill: color-mix(in srgb, var(--fx-accent, #e5482d) 55%, var(--fx-surface, #fff));
+}
+.ridge-far[data-v-c66366cc] { fill: color-mix(in srgb, var(--fx-ink, #16181d) 34%, var(--fx-surface, #fff));
+}
+.ridge-near[data-v-c66366cc] { fill: color-mix(in srgb, var(--fx-ink, #16181d) 62%, var(--fx-surface, #fff));
+}
+.viewer__title[data-v-c66366cc] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16%;
+  margin: 0;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: var(--fx-ink, #16181d);
+}
+.viewer__zoom[data-v-c66366cc] {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 16px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  cursor: pointer;
+}
+.viewer__zoom[data-v-c66366cc]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
