@@ -1,0 +1,66 @@
+
+.fx-aurora[data-v-f4cdf472] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.fx-aurora__base[data-v-f4cdf472] {
+  position: absolute;
+  inset: 0;
+  /* 主题底色与文字色混合：恒取两者里较深的做底，顶部掺一点浅色提亮 */
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fx-aurora-light, var(--fx-surface, #fff)) 14%, var(--fx-aurora-dark, var(--fx-ink, #16181d))) 0%,
+    var(--fx-aurora-dark, var(--fx-ink, #16181d)) 100%
+  );
+}
+.fx-aurora__layer[data-v-f4cdf472] {
+  position: absolute;
+  left: 50%;
+  /* 顶部探出容器 10%，露出的上缘就是极光最亮的一条，向下渐变到 55% 处透明化开 */
+  top: -10%;
+  height: 65%;
+  transform-origin: 50% 0%;
+  transform: translate(-50%);
+  background: linear-gradient(180deg, var(--fx-aurora-color) 0%, var(--fx-aurora-color) 26%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  /* screen 只在深色底上提亮，层与层交界处保持融合 */
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  will-change: transform, opacity;
+}
+.fx-aurora__veil[data-v-f4cdf472] {
+  position: absolute;
+  inset: 0;
+  /* 中央文字可读性兜底：底色向透明的径向遮罩 */
+  background: radial-gradient(
+    120% 90% at 50% 58%,
+    color-mix(in srgb, var(--fx-aurora-dark, var(--fx-ink, #16181d)) 42%, transparent) 0%,
+    transparent 68%
+  );
+}
+.fx-aurora__content[data-v-f4cdf472] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
+  color: var(--fx-aurora-light, var(--fx-surface, #fff));
+  text-align: center;
+}
+
+.demo[data-v-3a791a37] {
+  width: min(560px, 100%);
+}
+.stage[data-v-3a791a37] {
+  height: 300px;
+  border-radius: 16px;
+}
+.line[data-v-3a791a37] {
+  margin: 0;
+  /* 固定字号：vw 在 340px 展示卡里会放大导致折行贴边，34px 保证一行居中留边距 */
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
