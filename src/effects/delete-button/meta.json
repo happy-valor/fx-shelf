@@ -1,0 +1,57 @@
+{
+  "slug": "delete-button",
+  "name": "DeleteButton",
+  "title": "删除按钮",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击后垃圾桶盖打开进入待确认，再次点击合盖并画出删除标记。",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "删除",
+      "desc": "默认状态显示的文字。"
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "default": "确认删除",
+      "desc": "第一次点击后进入待确认状态显示的文字。"
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "default": "已删除",
+      "desc": "确认删除后短暂显示的文字。"
+    },
+    {
+      "name": "confirmTimeout",
+      "type": "number",
+      "default": "3000",
+      "desc": "打开后未确认时，自动恢复默认的等待毫秒数。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "260",
+      "desc": "主动画时长毫秒数，其他子动画按它缩放。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用按钮：不响应点击，图标和文字用线条色，无动画。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Confirm Delete Button（确认删除按钮）",
+    "prompt": "删除按钮用 Confirm Delete Button：点击后垃圾桶盖旋转-75°打开，260ms弹性曲线；未确认3000ms后221ms ease-in合盖；再点确认，盖182ms合上，删除线260ms从左画到右，900ms回默认。减弱动态时只切换文字，关闭旋转、缩放和淡入淡出；盖子不超过-75°，删除线不加发光。"
+  }
+}
