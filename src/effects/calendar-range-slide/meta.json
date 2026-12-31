@@ -1,0 +1,45 @@
+{
+  "slug": "calendar-range-slide",
+  "name": "CalendarRangeSlide",
+  "title": "双月日期范围",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击两个日期后，中间日期连续高亮；点击换月箭头时，相邻月份横向滑入替换。",
+  "props": [
+    {
+      "name": "slideDuration",
+      "type": "number",
+      "default": "360",
+      "desc": "换月时月份横向滑入滑出的时长，单位毫秒。"
+    },
+    {
+      "name": "fillDuration",
+      "type": "number",
+      "default": "240",
+      "desc": "日期范围高亮从起点扩展到终点的总时长，单位毫秒。"
+    },
+    {
+      "name": "fillStagger",
+      "type": "number",
+      "default": "16",
+      "desc": "相邻日期格高亮之间的延迟，单位毫秒。"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "desc": "换月滑动和范围高亮扩展使用的缓动曲线。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Date Range Picker（日期范围选择器）",
+    "prompt": "双月日期范围选择器用 Date Range Picker：点两个日期后，中间格按日期差依次淡入高亮，每格 240ms、相邻延迟 16ms；点箭头换月时相邻月份横向滑入一格替换，360ms，缓动 cubic-bezier(0.22,1,0.36,1)，结束后显示新月份，滑动中忽略换月点击。减弱动态时直接显示；高亮只淡入不缩放，位移只用于换月。"
+  }
+}
