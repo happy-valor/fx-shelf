@@ -1,0 +1,45 @@
+{
+  "slug": "stat-delta",
+  "name": "StatDelta",
+  "title": "涨跌数值",
+  "category": "数据",
+  "trigger": "click",
+  "summary": "点击切换数据时，数值旁的箭头沿水平轴翻向涨跌方向，数值底色短暂闪一下。",
+  "props": [
+    {
+      "name": "data",
+      "type": "Array<{ value: number; delta: number }>",
+      "default": "[{ value: 128, delta: 12 }, { value: 142, delta: 18 }, { value: 119, delta: -18 }, { value: 137, delta: 15 }]",
+      "desc": "点击时依次切换的数值和涨跌百分比；delta 正负决定箭头方向。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "360",
+      "desc": "箭头翻转时长，数字切换和底色闪烁按比例变化。"
+    },
+    {
+      "name": "flashIntensity",
+      "type": "number",
+      "default": "0.18",
+      "desc": "底色闪烁峰值透明度，范围 0 到 1。"
+    },
+    {
+      "name": "showDelta",
+      "type": "boolean",
+      "default": "true",
+      "desc": "是否显示涨跌百分比。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Number Counter（数字计数）",
+    "prompt": "涨跌数值按钮用 Number Counter：点击时箭头沿 X 轴翻到 0/180 度，360ms，cubic-bezier(.2,.8,.2,1)；数值上移 8px 淡出、下移 8px 淡入，252ms ease-out；底色以 18% 闪 120ms，384ms 回落。减弱动态只淡入淡出，不翻转不闪烁；箭头限 180 度，闪烁限 18%。"
+  }
+}
