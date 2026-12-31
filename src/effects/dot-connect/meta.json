@@ -1,0 +1,51 @@
+{
+  "slug": "dot-connect",
+  "name": "DotConnect",
+  "title": "点线网络",
+  "category": "背景",
+  "trigger": "loop",
+  "summary": "挂载后若干小点缓慢漂移，距离靠近时自动连出细线，离开时连线淡出。",
+  "props": [
+    {
+      "name": "dotCount",
+      "type": "number",
+      "default": "48",
+      "desc": "点的数量，实际会根据容器面积限制上限。"
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "0.45",
+      "desc": "点漂移的基准速度，单位为 px/s。"
+    },
+    {
+      "name": "connectDistance",
+      "type": "number",
+      "default": "140",
+      "desc": "两点距离小于该值时出现连线，单位为 px。"
+    },
+    {
+      "name": "maxConnections",
+      "type": "number",
+      "default": "3",
+      "desc": "每个点最多连接的线数，用于控制网络密度。"
+    },
+    {
+      "name": "lineOpacity",
+      "type": "number",
+      "default": "0.35",
+      "desc": "最近距离时连线的最大透明度。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Particle Network（粒子网络）",
+    "prompt": "页面背景装饰层用 Particle Network：挂载后按容器面积放点，约每 6000px² 一个、默认 48 个，半径 2px，以约 27px/s 匀速漂移；两点距离小于 140px 时连 1px 线，每点最多 3 条，透明度随距离从 0.35 线性淡到 0，循环运行。减弱动态时停止漂移，只保留一帧静态点线；点数量按面积封顶，线密度别超过每点 3 条，透明度别超过 0.35。"
+  }
+}
