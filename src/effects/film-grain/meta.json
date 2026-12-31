@@ -1,0 +1,45 @@
+{
+  "slug": "film-grain",
+  "name": "FilmGrain",
+  "title": "胶片颗粒",
+  "category": "背景",
+  "trigger": "loop",
+  "summary": "强调色到底色的柔和背景上铺一层极细 1 像素噪点，持续轻微换帧和漂移，像胶片照片质感。",
+  "props": [
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.22",
+      "desc": "颗粒整体透明度，建议 0.05 到 0.45；越大越明显，超过容易像雪花。"
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "110",
+      "desc": "噪点换帧间隔毫秒；越小越闪，越大越安静。"
+    },
+    {
+      "name": "drift",
+      "type": "number",
+      "default": "3",
+      "desc": "6 秒内颗粒层沿 45° 漂移的 CSS 像素数；0 表示只换帧不漂移。"
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": "160",
+      "desc": "底层渐变角度，单位 deg。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Film Grain（胶片颗粒）",
+    "prompt": "页面背景用 Film Grain：强调色按 160deg 混入 38% 底色再过渡到底色，上铺 1 像素噪点，透明度 0.22；每 110ms 用 80ms ease-in-out 交叉换帧，6 秒沿 45° 漂移 3px，循环。减弱动态时停换帧和漂移，只留静态颗粒；透明度不超 0.45，密度约 10%，避免雪花。"
+  }
+}
