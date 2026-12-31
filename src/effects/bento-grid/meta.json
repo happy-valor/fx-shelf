@@ -1,0 +1,51 @@
+{
+  "slug": "bento-grid",
+  "name": "BentoGrid",
+  "title": "便当格悬停让位",
+  "category": "卡片",
+  "trigger": "hover",
+  "summary": "悬停某张卡片时，它横向变宽，同一行里的其他卡片向两侧让开，离开后平滑恢复。",
+  "props": [
+    {
+      "name": "items",
+      "type": "Array<{ title: string; desc?: string; span: number }>",
+      "default": "[]",
+      "desc": "卡片数据，span 表示该卡片在网格中的基础占列数，用于形成大小不一的布局。"
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "default": "4",
+      "desc": "网格总列数，决定每行可容纳的基础宽度比例。"
+    },
+    {
+      "name": "expand",
+      "type": "number",
+      "default": "0.18",
+      "desc": "悬停卡片额外增加的宽度占当前行可用宽度的比例，数值越大让开越明显。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "变宽、让开和恢复的动画时长，单位为毫秒。"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "desc": "动画缓动曲线，用于控制卡片启动和停止时的运动手感。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Bento Grid Hover Expand（便当格悬停扩展）",
+    "prompt": "Bento Grid Hover Expand（便当格悬停扩展）用在便当格卡片行：悬停卡片加宽当前行可用宽度的18%，同行卡片各向两侧让开9%，保持12px间距，320ms，缓动cubic-bezier(0.2,0.8,0.2,1)，移开恢复。减弱动态关闭过渡；扩展不超过50%，不缩放、不模糊、不挤压文字。"
+  }
+}
