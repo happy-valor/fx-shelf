@@ -1,0 +1,45 @@
+{
+  "slug": "brutal-button",
+  "name": "BrutalButton",
+  "title": "粗野按钮",
+  "category": "按钮",
+  "trigger": "hover",
+  "summary": "悬停时按钮从硬阴影上抬起，按下时压回阴影，形成粗边框硬阴影的实体反馈。",
+  "props": [
+    {
+      "name": "liftDistance",
+      "type": "number",
+      "default": "6",
+      "desc": "悬停时按钮本体向左上抬起的距离（px）。"
+    },
+    {
+      "name": "shadowOffset",
+      "type": "number",
+      "default": "8",
+      "desc": "静止时硬阴影相对按钮的右下偏移（px）。"
+    },
+    {
+      "name": "borderWidth",
+      "type": "number",
+      "default": "3",
+      "desc": "按钮粗边框宽度（px）。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "180",
+      "desc": "抬起、压回和恢复的过渡时长（ms）。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Brutalist Button（粗野按钮）",
+    "prompt": "按钮用 Brutalist Button：静止为 3px 粗边框、右下 8px 硬阴影；hover 或聚焦时本体向左上抬 6px，阴影不动，180ms cubic-bezier(0.2,0.8,0.2,1)；按下时本体回位、阴影归零，松开恢复静止。减弱动态取消位移，阴影直接切换；只用一层硬阴影，不加模糊、缩放或多层阴影。"
+  }
+}
