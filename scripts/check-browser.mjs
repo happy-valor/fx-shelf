@@ -172,8 +172,17 @@ export async function checkBrowser(browser, base, meta, shotDir) {
     await ctx.close()
   }
 
-  const names = ['正常', '减弱动态', '手机']
-  const res = await Promise.allSettled([normal(), reduced(), phone()])
+  /** 展示页卡片里的样子：同样的宽高、白底，给看图把关用 */
+  const card = async () => {
+    const { ctx, page } = await open(browser, base, slug, { viewport: { width: 380, height: 320 }, deviceScaleFactor: 2 }, errs, '[卡片] ')
+    await page.addStyleTag({ content: 'body{background:var(--fx-surface)} [data-stage]{padding:10px 20px!important;overflow:hidden;height:100vh}' })
+    await sleep(700)
+    writeFileSync(`${shotDir}/${slug}-card.png`, await page.screenshot())
+    await ctx.close()
+  }
+
+  const names = ['正常', '减弱动态', '手机', '卡片']
+  const res = await Promise.allSettled([normal(), reduced(), phone(), card()])
   res.forEach((r, i) => r.status === 'rejected' && errs.push(`${names[i]}检查没跑完：${String(r.reason.message).split('\n')[0]}`))
   return { errs: [...new Set(errs)], info }
 }
