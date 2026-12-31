@@ -1,0 +1,51 @@
+{
+  "slug": "gradient-text-sweep",
+  "name": "GradientTextSweep",
+  "title": "文字扫光",
+  "category": "文字",
+  "trigger": "loop",
+  "summary": "一行文字上有一道亮色从左侧缓慢扫到右侧，循环不停。",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "显示的文字，\\n 换行，每行分别扫光。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "2600",
+      "desc": "一次扫光周期，单位毫秒。"
+    },
+    {
+      "name": "sweepWidth",
+      "type": "number",
+      "default": "0.22",
+      "desc": "扫光带宽度占文字宽度的比例。"
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.55",
+      "desc": "扫光带中心亮度与强调色混合强度，范围 0 到 1。"
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "desc": "是否暂停循环。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Text Shimmer（文字扫光）",
+    "prompt": "标题文字用 Text Shimmer：每行从左侧外 15% 扫到右侧外 15%，带宽占行宽 22%，强调色混合强度 55%，周期 2600ms，cubic-bezier(0.33,0,0.2,1) 默认自动循环；暂停只停进度。减弱动态时直接显示静态文字；扫光带别盖满整行，不要外发光或跨行斜切。"
+  }
+}
