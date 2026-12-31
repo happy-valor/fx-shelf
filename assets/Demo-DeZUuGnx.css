@@ -1,0 +1,152 @@
+
+.fx-radial[data-v-71b20d30] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fx-radial__bar[data-v-71b20d30] {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--fx-line, #d9dce1);
+  background: var(--fx-surface, #fff);
+}
+.fx-radial__btn[data-v-71b20d30] {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fx-ink, #16181d);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.fx-radial__btn[data-v-71b20d30]:hover {
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 8%, transparent);
+}
+.fx-radial__btn[data-v-71b20d30]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+.fx-radial__line[data-v-71b20d30] {
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition-property: transform, opacity;
+  transition-duration: calc(var(--dur, 420ms) * 0.6), calc(var(--dur, 420ms) * 0.6);
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-radial__line--mid[data-v-71b20d30] {
+  width: 15px;
+}
+.fx-radial__btn.is-open .fx-radial__line[data-v-71b20d30]:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+.fx-radial__btn.is-open .fx-radial__line--mid[data-v-71b20d30] {
+  opacity: 0;
+}
+.fx-radial__btn.is-open .fx-radial__line[data-v-71b20d30]:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+.fx-radial__body[data-v-71b20d30] {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  overflow: hidden;
+}
+.fx-radial__mask[data-v-71b20d30] {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid var(--fx-line, #d9dce1);
+  /* 遮罩是规格里点明的暗面，黑色半透明是允许写死的例外，深浅主题都压得住 */
+  background: rgba(0 0 0 / 0.55);
+  transform: scale(0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition-property: transform, opacity;
+  transition-duration: var(--dur, 420ms), calc(var(--dur, 420ms) * 0.4);
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease;
+}
+.fx-radial__mask.is-open[data-v-71b20d30] {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.fx-radial__items[data-v-71b20d30] {
+  position: absolute;
+  z-index: 4;
+  width: 0;
+  height: 0;
+}
+.fx-radial__item[data-v-71b20d30] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  padding: 0 6px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 50%;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition-property: transform, opacity, border-color;
+  transition-duration: calc(var(--dur, 420ms) * 0.75), calc(var(--dur, 420ms) * 0.75), 0.2s;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1), cubic-bezier(0.2, 0.8, 0.2, 1), ease;
+}
+.fx-radial__item.is-open[data-v-71b20d30] {
+  transform: translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px))) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.fx-radial__item[data-v-71b20d30]:hover,
+.fx-radial__item[data-v-71b20d30]:focus-visible {
+  border-color: var(--fx-accent, #e5482d);
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-radial__mask[data-v-71b20d30],
+  .fx-radial__item[data-v-71b20d30],
+  .fx-radial__line[data-v-71b20d30] {
+    transition: none;
+}
+}
+
+.demo[data-v-e7d931a1] {
+  width: min(560px, 100%);
+  height: 290px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.demo__line[data-v-e7d931a1] {
+  margin: 16px 14px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+  font-size: 14px;
+}

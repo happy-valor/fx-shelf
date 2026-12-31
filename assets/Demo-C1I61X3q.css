@@ -1,0 +1,137 @@
+
+.fx-shake[data-v-75c8db20] {
+  width: 100%;
+  max-width: 100%;
+}
+.fx-shake__field[data-v-75c8db20] {
+  display: flex;
+  border-bottom: 2px solid var(--fx-line, #d9dce1);
+  transition: border-color 120ms ease-out;
+}
+.fx-shake--error .fx-shake__field[data-v-75c8db20] {
+  border-color: var(--fx-accent, #e5482d);
+}
+.fx-shake__input[data-v-75c8db20] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+}
+.fx-shake__input[data-v-75c8db20]::placeholder {
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 50%, transparent);
+}
+.fx-shake__input[data-v-75c8db20]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+.fx-shake__field--run[data-v-75c8db20] {
+  animation: fx-shake-run-75c8db20 var(--fx-shake-t, 360ms) both;
+}
+@keyframes fx-shake-run-75c8db20 {
+0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+20% {
+    transform: translateX(calc(var(--fx-shake-d, 8px) * -1));
+    animation-timing-function: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+40% {
+    transform: translateX(calc(var(--fx-shake-d, 8px) * 0.75));
+    animation-timing-function: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+60% {
+    transform: translateX(calc(var(--fx-shake-d, 8px) * -0.5));
+    animation-timing-function: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+80% {
+    transform: translateX(calc(var(--fx-shake-d, 8px) * 0.25));
+    animation-timing-function: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+100% {
+    transform: translateX(0);
+}
+}
+.fx-shake__error[data-v-75c8db20] {
+  /* 占好位置，错误出现时布局不跳；长文字换行不撑破 */
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  color: var(--fx-ink, #16181d);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 120ms ease-out,
+    transform 120ms ease-out;
+}
+.fx-shake--error .fx-shake__error[data-v-75c8db20] {
+  /* 进场用动画从下方 6px 起步；重复提交时类名不变，不会重播淡入 */
+  animation: fx-shake-in-75c8db20 180ms ease-out both;
+}
+@keyframes fx-shake-in-75c8db20 {
+from {
+    opacity: 0;
+    transform: translateY(6px);
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-shake__field[data-v-75c8db20] {
+    transition: none;
+}
+.fx-shake__field--run[data-v-75c8db20] {
+    animation: none;
+}
+.fx-shake__error[data-v-75c8db20] {
+    transition: none;
+}
+.fx-shake--error .fx-shake__error[data-v-75c8db20] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+}
+
+.demo[data-v-ab354270] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(300px, 100%);
+}
+.demo__title[data-v-ab354270] {
+  margin: 0;
+  color: var(--fx-ink, #16181d);
+  font-size: 22px;
+  font-weight: 700;
+}
+.demo__field[data-v-ab354270] {
+  width: 100%;
+}
+.demo__btn[data-v-ab354270] {
+  padding: 12px 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fx-accent, #e5482d);
+  color: var(--fx-surface, #fff);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.demo__btn[data-v-ab354270]:hover {
+  background: color-mix(in oklab, var(--fx-accent, #e5482d) 85%, var(--fx-ink, #16181d));
+}
+.demo__btn[data-v-ab354270]:active {
+  background: color-mix(in oklab, var(--fx-accent, #e5482d) 70%, var(--fx-ink, #16181d));
+}
+.demo__btn[data-v-ab354270]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}

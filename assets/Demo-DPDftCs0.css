@@ -1,0 +1,132 @@
+
+.fx-otp[data-v-c776c38d] {
+  position: relative;
+  display: inline-flex;
+  gap: var(--gap);
+  max-width: 100%;
+}
+.fx-otp__cell[data-v-c776c38d] {
+  box-sizing: border-box;
+  width: var(--cell);
+  height: var(--cell);
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font-size: calc(var(--cell) * 0.5);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 180ms ease;
+}
+.fx-otp__digit[data-v-c776c38d] {
+  display: inline-block;
+  animation: fx-otp-pop-c776c38d 120ms ease-out;
+}
+.fx-otp__caret[data-v-c776c38d] {
+  position: absolute;
+  top: 20%;
+  width: 2px;
+  height: 60%;
+  border-radius: 1px;
+  background: var(--fx-accent, #e5482d);
+  /* 格心 = 格序 ×（格宽 + 间距）+ 半个格宽，随 --i 变化由 transition 滑过去 */
+  left: calc(var(--i) * (var(--cell) + var(--gap)) + (var(--cell) - 2px) / 2);
+  transition: left 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: fx-otp-blink-c776c38d 1s ease-in-out infinite;
+}
+.fx-otp__input[data-v-c776c38d] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: text;
+}
+.fx-otp__input[data-v-c776c38d]:focus {
+  outline: none;
+}
+.fx-otp[data-v-c776c38d]:has(.fx-otp__input:focus-visible) {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+.fx-otp.is-confirm .fx-otp__cell[data-v-c776c38d] {
+  border-color: var(--fx-accent, #e5482d);
+}
+.fx-otp.is-confirm .fx-otp__digit[data-v-c776c38d] {
+  animation: fx-otp-bounce-c776c38d 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fx-otp.is-confirm[data-v-c776c38d] {
+  animation: fx-otp-lift-c776c38d var(--confirm) ease-out;
+}
+.fx-otp.is-disabled .fx-otp__cell[data-v-c776c38d] {
+  opacity: 0.55;
+}
+.fx-otp.is-disabled .fx-otp__input[data-v-c776c38d] {
+  cursor: not-allowed;
+}
+@keyframes fx-otp-pop-c776c38d {
+from {
+    opacity: 0;
+    transform: scale(0.82);
+}
+}
+@keyframes fx-otp-bounce-c776c38d {
+0%,
+  100% {
+    transform: scale(1);
+}
+40% {
+    transform: scale(1.08);
+}
+}
+/* 默认 420ms 时，62% 处落点约 260ms：抬起 4px 再落回 */
+@keyframes fx-otp-lift-c776c38d {
+0%,
+  100% {
+    transform: translateY(0);
+}
+62% {
+    transform: translateY(-4px);
+}
+}
+@keyframes fx-otp-blink-c776c38d {
+0%,
+  100% {
+    opacity: 1;
+}
+50% {
+    opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-otp[data-v-c776c38d],
+  .fx-otp__cell[data-v-c776c38d],
+  .fx-otp__caret[data-v-c776c38d],
+  .fx-otp__digit[data-v-c776c38d],
+  .fx-otp.is-confirm .fx-otp__digit[data-v-c776c38d] {
+    animation: none;
+    transition: none;
+}
+.fx-otp__caret[data-v-c776c38d] {
+    opacity: 1;
+}
+}
+
+.demo[data-v-d12a2d9d] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.demo__tip[data-v-d12a2d9d] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 65%, transparent);
+}
