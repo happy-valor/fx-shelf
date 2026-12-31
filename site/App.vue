@@ -6,6 +6,7 @@ import EffectList from './components/EffectList.vue'
 import HomeHero from './components/HomeHero.vue'
 import HomeStory from './components/HomeStory.vue'
 import { effects } from './registry'
+import WordsPage from './words/WordsPage.vue'
 import { syncFromUrl } from './shelf'
 import { reducedMotion } from './useScrub'
 
@@ -17,13 +18,14 @@ const cardStage = (slug?: string) => (slug ? document.querySelector<HTMLElement>
 async function onHash() {
   const from = slugOf(hash.value)
   const to = slugOf(location.hash)
+  const home = /^#?\/?(\?|$)/.test(location.hash)
   const swap = async () => {
     hash.value = location.hash
-    if (!to) syncFromUrl()
+    if (home) syncFromUrl()
     await nextTick()
-    window.scrollTo({ top: from && !to ? listY : 0, behavior: 'instant' })
+    window.scrollTo({ top: from && home ? listY : 0, behavior: 'instant' })
   }
-  if (!from && to) listY = lastY
+  if (route.value.view === '' && to) listY = lastY
   if (!document.startViewTransition || reducedMotion() || (!from && !to) || route.value.view === 'bare') return swap()
 
   // 卡片和详情页的台子用同一个名字，浏览器就会把一个连续地变成另一个
@@ -76,11 +78,17 @@ function toggleTheme() {
     <header ref="bar" class="top">
       <div class="in">
         <a href="#/" class="brand">动效货架</a>
+        <nav>
+          <a href="#/words" :aria-current="route.view === 'words' ? 'page' : undefined">视觉词</a>
+        </nav>
         <button type="button" class="theme" @click="toggleTheme">{{ dark ? '浅色' : '深色' }}</button>
       </div>
     </header>
     <main v-if="route.view === 'e' && current" class="page">
       <EffectDetail :key="current.slug" :effect="current" />
+    </main>
+    <main v-else-if="route.view === 'words'" class="page">
+      <WordsPage />
     </main>
     <main v-else>
       <HomeHero @browse="browse" />
@@ -112,7 +120,6 @@ function toggleTheme() {
 .in {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   max-width: 1280px;
   height: 56px;
   margin: 0 auto;
@@ -122,6 +129,22 @@ function toggleTheme() {
   font-size: 18px;
   font-weight: 700;
   text-decoration: none;
+}
+nav {
+  margin: 0 auto 0 28px;
+}
+nav a {
+  display: grid;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.18s var(--ease-out);
+}
+nav a:hover,
+nav a[aria-current] {
+  background: var(--fill);
 }
 .theme {
   min-height: 36px;

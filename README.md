@@ -38,6 +38,10 @@ import 'fx-shelf/style.css'
 
 每个效果都配了一段 Vibe Coding 描述词：业内通用的英文术语，加上触发方式、幅度、时长和约束。在展示页点「复制描述词」，贴给任何 AI 编程助手就能做出差不多的效果，不装这个库也行。
 
+## 视觉词
+
+把「高级一点」换成 AI 听得懂的词：[12 个视觉词](https://happy-valor.github.io/fx-shelf/#/words)，点一个，示例界面当场变一次，选好后一键复制合并的描述词。词条在 `site/words/words.ts`。
+
 ## 参与开发
 
 ```bash
