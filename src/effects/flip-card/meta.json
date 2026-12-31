@@ -1,0 +1,45 @@
+{
+  "slug": "flip-card",
+  "name": "FlipCard",
+  "title": "翻面详情卡",
+  "category": "卡片",
+  "trigger": "click",
+  "summary": "点击卡片时，卡片沿轴翻转 180 度，正面摘要退场，背面详情入场。",
+  "props": [
+    {
+      "name": "flipDuration",
+      "type": "number",
+      "default": "520",
+      "desc": "翻面时长，单位毫秒"
+    },
+    {
+      "name": "perspective",
+      "type": "number",
+      "default": "1200",
+      "desc": "3D 透视距离，数值越小翻面越夸张"
+    },
+    {
+      "name": "axis",
+      "type": "'x' | 'y'",
+      "default": "'y'",
+      "desc": "翻转轴，y 为左右翻，x 为上下翻"
+    },
+    {
+      "name": "contentOffset",
+      "type": "number",
+      "default": "8",
+      "desc": "正反面内容退场和入场时的位移距离，单位像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Card Flip（卡片翻面）",
+    "prompt": "详情卡用 Card Flip：点击卡片时，卡片内层沿 Y 轴翻 180°，透视 1200px，520ms cubic-bezier(0.22,0.61,0.36,1)；正面先 260ms 左移 8px 淡出，背面后 260ms 从右 8px 淡入，停在背面。减弱动态取消翻转和位移，只 150ms 淡变；透视不低于 1200px，位移不超过 8px。"
+  }
+}

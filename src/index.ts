@@ -29,6 +29,7 @@ export { default as DuotoneImage } from './effects/duotone-image/DuotoneImage.vu
 export { default as FabMenu } from './effects/fab-menu/FabMenu.vue'
 export { default as FileDropzone } from './effects/file-dropzone/FileDropzone.vue'
 export { default as FilmGrain } from './effects/film-grain/FilmGrain.vue'
+export { default as FlipCard } from './effects/flip-card/FlipCard.vue'
 export { default as FlipSortList } from './effects/flip-sort/FlipSortList.vue'
 export { default as FloatingLabel } from './effects/floating-label/FloatingLabel.vue'
 export { default as GaugeNeedle } from './effects/gauge-needle/GaugeNeedle.vue'
