@@ -22,6 +22,7 @@ export { default as CustomCursor } from './effects/custom-cursor/CustomCursor.vu
 export { default as DockMagnify } from './effects/dock-magnify/DockMagnify.vue'
 export { default as DonutSegments } from './effects/donut-segments/DonutSegments.vue'
 export { default as DotsLoader } from './effects/dots-loader/DotsLoader.vue'
+export { default as DownloadButton } from './effects/download-button/DownloadButton.vue'
 export { default as DragReorder } from './effects/drag-reorder/DragReorder.vue'
 export { default as DuotoneImage } from './effects/duotone-image/DuotoneImage.vue'
 export { default as FabMenu } from './effects/fab-menu/FabMenu.vue'

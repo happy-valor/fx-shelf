@@ -1,0 +1,45 @@
+{
+  "slug": "download-button",
+  "name": "DownloadButton",
+  "title": "下载按钮",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击后箭头落进托盘，托盘进度填满后变成对勾，停留后恢复。",
+  "props": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1200",
+      "desc": "托盘进度从 0% 到 100% 的时长，单位毫秒"
+    },
+    {
+      "name": "hold",
+      "type": "number",
+      "default": "1600",
+      "desc": "对勾完成状态停留时长，单位毫秒"
+    },
+    {
+      "name": "autoReset",
+      "type": "boolean",
+      "default": "True",
+      "desc": "完成后是否自动恢复为可下载状态"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "下载",
+      "desc": "按钮初始文字"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Progress Button（进度按钮）",
+    "prompt": "下载按钮用 Progress Button：点击后箭头先上移 4px 蓄力 120ms，再下移 10px 回弹落进托盘 260ms；托盘进度 1200ms 匀速从左到右填满，对勾描边 220ms 缓出画出，停留 1600ms 后 220ms 自动收回恢复。减弱动态直接切换状态；不要加缩放、模糊或循环动画。"
+  }
+}
