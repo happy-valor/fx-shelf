@@ -1,0 +1,51 @@
+{
+  "slug": "hamburger-overlay",
+  "name": "RadialHamburgerMenu",
+  "title": "圆形展开菜单",
+  "category": "导航",
+  "trigger": "click",
+  "summary": "点击汉堡按钮，圆形遮罩从按钮扩开，菜单项沿半径铺到圆周。",
+  "props": [
+    {
+      "name": "items",
+      "type": "string[]",
+      "default": "[]",
+      "desc": "菜单项文字列表，按顺序沿圆周均分排列。"
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "120",
+      "desc": "菜单项距按钮中心的展开半径，单位 px。"
+    },
+    {
+      "name": "arc",
+      "type": "number",
+      "default": "180",
+      "desc": "菜单项分布的扇形角度，单位度。"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "45",
+      "desc": "相邻菜单项展开或收起的延迟，单位 ms。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "圆形遮罩从按钮扩开或收回的总时长，单位 ms。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Radial Menu（径向菜单）",
+    "prompt": "汉堡按钮用 Radial Menu：点击后圆形遮罩从按钮处 scale 0.08 扩到 1，420ms 缓出；菜单项从中心 scale 0.6 移到半径 120px、180° 圆周，315ms 缓出，展开错开 45ms，首项延迟 231ms，收起倒序错开 45ms 后遮罩缩回。减弱动态直接开合；遮罩别盖满，半径不出界。"
+  }
+}
