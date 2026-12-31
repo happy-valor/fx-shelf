@@ -1,0 +1,137 @@
+
+.fx-lb[data-v-3d36e812] {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 0 var(--fx-lb-pad, 20px);
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font-family: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    width 320ms cubic-bezier(0.2, 0, 0, 1),
+    border-radius 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+.fx-lb--spin[data-v-3d36e812] {
+  border-radius: 999px;
+}
+.fx-lb--result[data-v-3d36e812] {
+  transition:
+    width 380ms cubic-bezier(0.2, 0, 0, 1),
+    border-radius 380ms cubic-bezier(0.2, 0, 0, 1);
+}
+.fx-lb--back[data-v-3d36e812] {
+  transition: width 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+.fx-lb[data-v-3d36e812]:disabled {
+  cursor: wait;
+}
+.fx-lb[data-v-3d36e812]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+/* 占位与镜像只负责撑宽/量宽，画面由 .fx-lb__label 叠层负责 */
+.fx-lb__spacer[data-v-3d36e812] {
+  visibility: hidden;
+}
+.fx-lb__ghost[data-v-3d36e812] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 var(--fx-lb-pad, 20px);
+  visibility: hidden;
+  pointer-events: none;
+}
+.fx-lb__label[data-v-3d36e812] {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 0 var(--fx-lb-pad, 20px);
+  line-height: 42px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+.fx-lb__label--hide[data-v-3d36e812] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.fx-lb__label--result[data-v-3d36e812] {
+  color: var(--fx-accent, #e5482d);
+}
+.fx-lb-r-enter-from[data-v-3d36e812] {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.fx-lb-r-enter-active[data-v-3d36e812] {
+  transition:
+    opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+.fx-lb-r-leave-active[data-v-3d36e812] {
+  transition: opacity 200ms ease;
+}
+.fx-lb-r-leave-to[data-v-3d36e812] {
+  opacity: 0;
+}
+/* 三边线色做底环，一条强调色边约占整圈 25% 当旋转弧 */
+.fx-lb__arc[data-v-3d36e812] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 3px solid var(--fx-line, #d9dce1);
+  border-top-color: var(--fx-accent, #e5482d);
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+.fx-lb__arc--on[data-v-3d36e812] {
+  opacity: 1;
+  animation: fx-lb-rot-3d36e812 900ms linear infinite;
+}
+.fx-lb__arc--out[data-v-3d36e812] {
+  opacity: 0;
+  transform: scale(0);
+}
+@keyframes fx-lb-rot-3d36e812 {
+to {
+    transform: rotate(360deg);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-lb[data-v-3d36e812],
+  .fx-lb--result[data-v-3d36e812],
+  .fx-lb--back[data-v-3d36e812],
+  .fx-lb__label[data-v-3d36e812],
+  .fx-lb__arc[data-v-3d36e812],
+  .fx-lb-r-enter-active[data-v-3d36e812],
+  .fx-lb-r-leave-active[data-v-3d36e812] {
+    transition: none;
+}
+.fx-lb__arc--on[data-v-3d36e812] {
+    animation: none;
+}
+}
+
+/* 卡片里按钮本体偏小，放大字号和内边距让主角占到卡片宽度四成以上 */
+.fx-demo-save[data-v-63e0a57a] {
+  font-size: 18px;
+  --fx-lb-pad: 40px;
+}

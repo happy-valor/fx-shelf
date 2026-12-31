@@ -1,0 +1,94 @@
+
+.fx-expand[data-v-60e5a0e0] {
+  position: relative;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--fx-line, #d9dce1) 70%, transparent);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  transition-property: height, box-shadow;
+  user-select: none;
+}
+.fx-expand--open[data-v-60e5a0e0] {
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.18);
+}
+.fx-expand__summary[data-v-60e5a0e0] {
+  padding: 16px 18px;
+}
+.fx-expand__hint[data-v-60e5a0e0] {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 24px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--fx-accent, #e5482d);
+  transition-property: width;
+  transition-duration: inherit;
+  transition-timing-function: inherit;
+}
+.fx-expand--open .fx-expand__hint[data-v-60e5a0e0] {
+  width: min(70%, 240px);
+}
+.fx-expand__detail[data-v-60e5a0e0] {
+  overflow: hidden;
+  transition-property: height;
+}
+.fx-expand__inner[data-v-60e5a0e0] {
+  padding: 14px 18px 22px;
+  border-top: 1px solid color-mix(in srgb, var(--fx-line, #d9dce1) 60%, transparent);
+  font-size: 14px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+  opacity: 0;
+  transform: translateY(var(--fx-reveal, 16px));
+  transition-property: transform, opacity;
+}
+.fx-expand--open .fx-expand__inner[data-v-60e5a0e0] {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fx-expand__toggle[data-v-60e5a0e0] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.fx-expand--open .fx-expand__toggle[data-v-60e5a0e0] {
+  cursor: default;
+}
+.fx-expand__toggle[data-v-60e5a0e0]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: -3px;
+}
+
+.demo[data-v-bd260a98] {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.help[data-v-bd260a98] {
+  width: min(320px, 100%);
+}
+.title[data-v-bd260a98] {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.sub[data-v-bd260a98] {
+  margin: 0;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
+.body[data-v-bd260a98] {
+  margin: 0;
+}

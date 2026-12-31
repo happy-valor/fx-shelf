@@ -1,0 +1,91 @@
+
+.fx-shine__btn[data-v-818c2a54] {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 36px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fx-ink, #16181d);
+  color: var(--fx-surface, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fx-shine__btn[data-v-818c2a54]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.fx-shine__btn[data-v-818c2a54]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-shine__label[data-v-818c2a54] {
+  position: relative;
+}
+.fx-shine__band[data-v-818c2a54] {
+  position: absolute;
+  left: 50%;
+  /* 带子上下各伸出按钮一倍高，旋转后依然盖满按钮，多余部分被按钮圆角裁剪 */
+  top: -100%;
+  width: var(--fx-shine-w, 28%);
+  height: 300%;
+  margin-left: calc(var(--fx-shine-w, 28%) / -2);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--fx-surface, #fff) 90%, var(--fx-ink, #16181d)),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out;
+}
+.fx-shine__band--sweep[data-v-818c2a54] {
+  animation: fx-shine-sweep-818c2a54 var(--fx-shine-dur, 700ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fx-shine-sweep-818c2a54 {
+0% {
+    opacity: 0;
+    transform: translate3d(var(--fx-shine-sx, 0), var(--fx-shine-sy, 0), 0) rotate(var(--fx-shine-a, 20deg));
+}
+45% {
+    opacity: var(--fx-shine-peak, 0.55);
+}
+85% {
+    opacity: var(--fx-shine-peak, 0.55);
+}
+100% {
+    opacity: 0;
+    transform: translate3d(var(--fx-shine-ex, 0), var(--fx-shine-ey, 0), 0) rotate(var(--fx-shine-a, 20deg));
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-shine__band[data-v-818c2a54] {
+    display: none;
+}
+}
+
+.fx-shine-demo[data-v-d0633253] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  /* 按钮字号走继承，主角放大到卡片里一眼能看清 */
+  font-size: 22px;
+}
+.fx-shine-demo__panel[data-v-d0633253] {
+  width: min(300px, 100%);
+  padding: 20px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 14px;
+  background: var(--fx-surface, #fff);
+}
+.fx-shine-demo__note[data-v-d0633253] {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
+.fx-shine-demo__row[data-v-d0633253] {
+  display: flex;
+  justify-content: flex-end;
+}

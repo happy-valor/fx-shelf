@@ -1,0 +1,85 @@
+
+.fx-stack[data-v-02c65103] {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+.fx-stack__card[data-v-02c65103] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.08);
+  transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--sc, 1));
+  opacity: var(--op, 1);
+  animation-name: fx-stack-in-02c65103;
+  cursor: default;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.fx-stack__card.is-top[data-v-02c65103] {
+  border-color: color-mix(in oklab, var(--fx-accent, #e5482d) 55%, var(--fx-line, #d9dce1));
+  cursor: pointer;
+}
+/* 只有顶牌响应点击，误点下面的卡片不换卡 */
+.fx-stack__card[data-v-02c65103]:not(.is-top) {
+  pointer-events: none;
+}
+.fx-stack__card.is-top[data-v-02c65103]:hover {
+  border-color: var(--fx-accent, #e5482d);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
+}
+.fx-stack__card[data-v-02c65103]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-stack__card.is-leaving[data-v-02c65103] {
+  animation-name: fx-stack-out-02c65103;
+  animation-fill-mode: forwards;
+  pointer-events: none;
+}
+@keyframes fx-stack-in-02c65103 {
+from {
+    opacity: 0;
+}
+}
+@keyframes fx-stack-out-02c65103 {
+to {
+    opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-stack__card[data-v-02c65103] {
+    animation: none;
+    transition: none;
+}
+}
+
+.demo[data-v-7ad6521b] {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(300px, 100%);
+}
+.demo__label[data-v-7ad6521b] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 62%, transparent);
+}
+.demo__stack[data-v-7ad6521b] {
+  width: 100%;
+}
+.demo__text[data-v-7ad6521b] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
