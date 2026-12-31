@@ -1,0 +1,51 @@
+{
+  "slug": "wave-lines",
+  "name": "WaveLines",
+  "title": "波浪线条",
+  "category": "背景",
+  "trigger": "loop",
+  "summary": "背景里几条细线沿水平方向缓慢起伏，像平静水面。",
+  "props": [
+    {
+      "name": "lineCount",
+      "type": "number",
+      "default": "4",
+      "desc": "细线数量，建议 1 到 8"
+    },
+    {
+      "name": "amplitude",
+      "type": "number",
+      "default": "18",
+      "desc": "每条线上下起伏的最大距离，单位 px"
+    },
+    {
+      "name": "wavelength",
+      "type": "number",
+      "default": "240",
+      "desc": "相邻波峰间距，单位 px"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "9000",
+      "desc": "波形平移一个完整波长所需毫秒数"
+    },
+    {
+      "name": "phaseStep",
+      "type": "number",
+      "default": "0.7",
+      "desc": "相邻线条之间的相位差，弧度"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Wave Background（波浪背景）",
+    "prompt": "页面背景装饰层用 Wave Background：4 条细线按 240px 波长水平平移，9000ms 移动一个波长，线性循环；每条线上下起伏最大 18px，相邻线相位差 0.7 弧度，振幅在 0.75～1 倍间缓慢呼吸。减弱动态时停止循环，保留当前静态波形；线数控制在 1～8，振幅不超过 18px，避免过密或过强对比。"
+  }
+}
