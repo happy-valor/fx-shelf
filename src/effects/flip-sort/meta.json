@@ -1,0 +1,45 @@
+{
+  "slug": "flip-sort",
+  "name": "FlipSortList",
+  "title": "首尾反转排序",
+  "category": "列表",
+  "trigger": "click",
+  "summary": "点击切换排序时，列表行按 FLIP 从旧位置平滑滑到新位置。",
+  "props": [
+    {
+      "name": "items",
+      "type": "FlipSortItem[]",
+      "default": "必填",
+      "desc": "列表数据，每项含 id、name、date，按姓名正序传入"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "480",
+      "desc": "每行从旧位置滑到新位置的时长，单位毫秒"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "24",
+      "desc": "按新顺序逐行启动的延迟，单位毫秒；0 表示同时移动"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "desc": "换位缓动曲线，控制起步和落位速度"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "FLIP Animation（FLIP 动画）",
+    "prompt": "列表排序切换用 FLIP Animation：点击表头切换 A→Z/Z→A 时，每行从旧位置滑到新位置，480ms，cubic-bezier(0.22,1,0.36,1)，按新顺序逐行错开 24ms，落位后清除位移和层级。减弱动态直接重排；只位移，不加缩放、模糊或颜色变化。"
+  }
+}

@@ -7,6 +7,7 @@ export { default as CheckboxTick } from './effects/checkbox-tick/CheckboxTick.vu
 export { default as ChromaticAberration } from './effects/chromatic-aberration/ChromaticAberration.vue'
 export { default as DuotoneImage } from './effects/duotone-image/DuotoneImage.vue'
 export { default as FilmGrain } from './effects/film-grain/FilmGrain.vue'
+export { default as FlipSortList } from './effects/flip-sort/FlipSortList.vue'
 export { default as GlassPanel } from './effects/glass-panel/GlassPanel.vue'
 export { default as GooeyMetaballs } from './effects/gooey-metaballs/GooeyMetaballs.vue'
 export { default as GradientBorder } from './effects/gradient-border/GradientBorder.vue'
