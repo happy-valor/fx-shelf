@@ -1,0 +1,51 @@
+{
+  "slug": "circular-progress",
+  "name": "CircularProgress",
+  "title": "环形进度",
+  "category": "数据",
+  "trigger": "click",
+  "summary": "点击圆环切换数值时，进度弧从当前角度扫到新角度，中心数字同步从旧值走到新值。",
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": "68",
+      "desc": "当前目标数值，范围 0 到 100；超出范围时自动夹取。"
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "25",
+      "desc": "每次点击圆环时数值变化的步长。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "650",
+      "desc": "数值变化动画时长，单位毫秒；设为 0 时直接跳到目标值。"
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "12",
+      "desc": "圆环线宽，决定进度弧和底环的粗细。"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "160",
+      "desc": "圆环直径，单位 px。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Circular Progress（环形进度）",
+    "prompt": "环形进度按钮用 Circular Progress：点击圆环时目标值按 25 递增，超过 100 回到 0，进度弧从当前实时弧长扫到新角度，中心数字同步走到新值，用时 650ms，easeInOutCubic，结束后停在目标值；中途再点从当前位置续走。减弱动态时直接跳到目标值；别加缩放、模糊或弹跳，弧与数字必须共用同一进度，时长别超过 800ms。"
+  }
+}
