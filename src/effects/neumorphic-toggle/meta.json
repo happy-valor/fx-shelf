@@ -1,0 +1,51 @@
+{
+  "slug": "neumorphic-toggle",
+  "name": "NeumorphicToggle",
+  "title": "新拟态按键",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击按钮时，它从背景上浮起的状态平滑沉入背景并出现内阴影，再次点击浮起恢复。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "boolean",
+      "default": "false",
+      "desc": "是否处于凹陷激活态；点击切换。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "220",
+      "desc": "浮起与凹陷切换动画时长，单位 ms。"
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "14",
+      "desc": "阴影与下沉幅度，单位 px；越大浮起和凹陷越明显。"
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "18",
+      "desc": "按钮圆角，单位 px。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "是否禁用；禁用时不响应点击，阴影保持浮起但对比降低。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Neumorphic Button（新拟态按钮）",
+    "prompt": "按钮用 Neumorphic Button：点击在浮起与凹陷激活态间切换，220ms，cubic-bezier(0.2,0.7,0.2,1)，按钮下沉 14px 的 0.28、文字下沉 0.12，外阴影转为内阴影，圆角 18px；结束后保持当前状态，再次点击恢复。禁用时不响应，浮起阴影对比降低。减弱动态时取消过渡直接切换；阴影幅度不超过按钮高度三分之一，圆角不超过高度一半，避免过深凹陷。"
+  }
+}
