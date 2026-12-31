@@ -1,0 +1,51 @@
+{
+  "slug": "checkbox-tick",
+  "name": "CheckboxTick",
+  "title": "勾选框",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击时方框轻微内缩，对勾沿一条路径从起点一笔划出，取消时反向收回。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "boolean",
+      "default": "false",
+      "desc": "勾选状态，受控时由外部传入"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "40",
+      "desc": "勾选框边长，单位 px"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "对勾画出或收回的基础时长，单位 ms"
+    },
+    {
+      "name": "pressScale",
+      "type": "number",
+      "default": "0.94",
+      "desc": "切换瞬间方框内缩比例，0.9 到 1 之间"
+    },
+    {
+      "name": "tickThickness",
+      "type": "number",
+      "default": "2",
+      "desc": "对勾描边粗细，单位 px"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "SVG Stroke Draw（SVG 描边绘制）",
+    "prompt": "勾选框用 SVG Stroke Draw：点击时方框缩到 0.94，112ms ease-out，再 176ms 弹性回弹；对勾 dashoffset 100→0 画出，勾选 320ms 缓出，取消 224ms ease-in。减弱动态直接切换；内缩不超过 0.94，回弹别过冲，对勾别加模糊。"
+  }
+}
