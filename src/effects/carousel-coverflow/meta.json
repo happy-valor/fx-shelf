@@ -1,0 +1,57 @@
+{
+  "slug": "carousel-coverflow",
+  "name": "CoverflowCarousel",
+  "title": "封面流轮播",
+  "category": "图片",
+  "trigger": "click",
+  "summary": "点击箭头或侧边封面，当前封面滑向侧边并立体侧转，相邻封面转平滑到中心。",
+  "props": [
+    {
+      "name": "spacing",
+      "type": "number",
+      "default": "120",
+      "desc": "相邻封面中心间距，单位 px"
+    },
+    {
+      "name": "sideAngle",
+      "type": "number",
+      "default": "45",
+      "desc": "左右封面绕 Y 轴侧转角度，单位 deg"
+    },
+    {
+      "name": "depthScale",
+      "type": "number",
+      "default": "0.82",
+      "desc": "侧封面相对中心封面的缩放比例"
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": "480",
+      "desc": "封面切换动画时长，单位 ms"
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": "true",
+      "desc": "是否在首尾之间循环切换"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "default": "必填",
+      "desc": "封面列表：title 封面标题、tag 角标文字，列表长度即封面数量"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Cover Flow（封面流）",
+    "prompt": "封面流轮播用 Cover Flow：点击左右箭头或侧边封面触发，当前封面水平滑向侧边，相邻封面平滑移到中心；侧封面绕 Y 轴转 45deg、缩放 0.82，中心间距 120px，时长 480ms，cubic-bezier(0.22,1,0.36,1)，结束后当前封面居中并加强调边框。系统开启减弱动态时取消滑动、侧转、缩放和过渡，只静态显示当前封面；透视不要过强，侧转不超过 45deg，避免多张同时大幅旋转造成眩晕。"
+  }
+}

@@ -19,6 +19,7 @@ export { default as CircularProgress } from './effects/circular-progress/Circula
 export { default as CommandPalette } from './effects/command-palette/CommandPalette.vue'
 export { default as ConfettiBurst } from './effects/confetti-burst/ConfettiBurst.vue'
 export { default as CopyButton } from './effects/copy-button/CopyButton.vue'
+export { default as CoverflowCarousel } from './effects/carousel-coverflow/CoverflowCarousel.vue'
 export { default as CursorGradient } from './effects/cursor-gradient/CursorGradient.vue'
 export { default as CursorTrail } from './effects/cursor-trail/CursorTrail.vue'
 export { default as CustomCursor } from './effects/custom-cursor/CustomCursor.vue'
