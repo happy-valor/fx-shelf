@@ -1,0 +1,51 @@
+{
+  "slug": "fab-menu",
+  "name": "FabMenu",
+  "title": "悬浮操作按钮",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击右下角加号主按钮，回复、转发、归档等子按钮从主按钮中心逐个向上弹出，再点则逐个收回。",
+  "props": [
+    {
+      "name": "actions",
+      "type": "string[]",
+      "default": "['回复', '转发', '归档']",
+      "desc": "子按钮文字，按从近到远顺序排列"
+    },
+    {
+      "name": "spacing",
+      "type": "number",
+      "default": "64",
+      "desc": "相邻子按钮中心间距，单位 px"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "80",
+      "desc": "相邻子按钮开始弹出的延迟，单位 ms"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "300",
+      "desc": "单个子按钮从中心到终点的动画时长，单位 ms"
+    },
+    {
+      "name": "closeOnSelect",
+      "type": "boolean",
+      "default": "true",
+      "desc": "点击子按钮后是否自动关闭菜单"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "FAB Speed Dial（悬浮按钮速度拨号菜单）",
+    "prompt": "FAB Speed Dial 用在右下角加号主按钮：点击后回复、转发、归档从中心 scale 0.35 放大到 1 并向上弹出，间距 64px，时长 300ms，ease-out，相邻延迟 80ms，关闭反向收回；点子按钮 120ms 后关闭。减弱动态直接显示隐藏；不要加模糊和过远弹跳，空间不足间距压到 40px。"
+  }
+}
