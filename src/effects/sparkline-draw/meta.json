@@ -1,0 +1,45 @@
+{
+  "slug": "sparkline-draw",
+  "name": "SparklineDraw",
+  "title": "迷你折线游标",
+  "category": "数据",
+  "trigger": "hover",
+  "summary": "悬停迷你折线时，游标沿线滑到指针最近的数据点并显示数值。",
+  "props": [
+    {
+      "name": "data",
+      "type": "number[]",
+      "default": "[12, 18, 15, 22, 19, 26, 24]",
+      "desc": "折线数据点，按时间或顺序排列。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "240",
+      "desc": "游标沿折线滑动到目标点的时长，单位毫秒。"
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "default": "2",
+      "desc": "折线描边粗细。"
+    },
+    {
+      "name": "areaOpacity",
+      "type": "number",
+      "default": "0.12",
+      "desc": "折线下方面积填充的透明度，0 表示只显示线条。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Sparkline Hover Cursor（迷你折线悬停游标）",
+    "prompt": "迷你折线用 Sparkline Hover Cursor：悬停时游标沿折线弧长滑到最近数据点，过相邻点中点才换点，滑动 240ms，cubic-bezier(0.22,1,0.36,1)，进入直接定位；游标和数值标签淡入 120ms，离开 180ms 淡出并下沉 2px。减弱动态时直接定位无过渡；不要连续跟随指针或让数值来回跳。"
+  }
+}
