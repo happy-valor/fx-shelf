@@ -1,0 +1,45 @@
+{
+  "slug": "gooey-metaballs",
+  "name": "GooeyMetaballs",
+  "title": "水滴粘球",
+  "category": "背景",
+  "trigger": "move",
+  "summary": "鼠标移动时几个主题色圆球绕指针游动，靠近时像水滴拉丝融合，拉开时拉出细颈后弹回。",
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": "5",
+      "desc": "圆球数量，建议 3 到 8 个，数量越多融合越频繁。"
+    },
+    {
+      "name": "mergeDistance",
+      "type": "number",
+      "default": "96",
+      "desc": "两个圆球中心距离小于该值时开始融合，单位 px。"
+    },
+    {
+      "name": "followEase",
+      "type": "number",
+      "default": "0.12",
+      "desc": "圆球跟随指针的缓动强度，越大越紧跟指针，越小越缓慢。"
+    },
+    {
+      "name": "bounceBack",
+      "type": "number",
+      "default": "0.6",
+      "desc": "断开和恢复时的回弹强度，0 为无弹性，1 为明显弹回。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Gooey Effect（黏液融合）",
+    "prompt": "Hero 背景装饰层用 Gooey Effect：pointermove 时 5 个主题色圆球以 0.12 跟随强度、弹簧阻尼绕指针游动，中心距小于 96px 时经 9px 模糊与 alpha 19/-8 融合成细颈，断开时按 0.6 回弹，400ms 无输入后归位。减弱动态时静止显示；球数 3-8，融合距离不超 160px，加半透明遮罩保证文字可读。"
+  }
+}
