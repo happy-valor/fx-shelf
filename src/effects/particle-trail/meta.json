@@ -1,0 +1,45 @@
+{
+  "slug": "particle-trail",
+  "name": "ParticleTrail",
+  "title": "粒子拖尾",
+  "category": "背景",
+  "trigger": "move",
+  "summary": "指针移动时留下少量向下坠落并淡出的小点，停止后回到稀疏粒子背景。",
+  "props": [
+    {
+      "name": "density",
+      "type": "number",
+      "default": "0.45",
+      "desc": "0 到 1，控制默认稀疏粒子和拖尾粒子的生成概率；0 表示几乎不出现粒子。"
+    },
+    {
+      "name": "gravity",
+      "type": "number",
+      "default": "420",
+      "desc": "粒子向下加速度，单位 px/s²；越大下落越急。"
+    },
+    {
+      "name": "lifetime",
+      "type": "number",
+      "default": "900",
+      "desc": "拖尾粒子从生成到完全淡出的时长，单位 ms。"
+    },
+    {
+      "name": "maxParticles",
+      "type": "number",
+      "default": "80",
+      "desc": "同时保留的最大粒子数，用于限制快速移动时的性能开销。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Particle Trail（粒子拖尾）",
+    "prompt": "页面背景画布用 Particle Trail：指针移动时按 0.45 概率沿路径每 14px 生成小点，快速移动每 10px 生成两个；小点以 420px/s² 向下加速，横向每 16ms 乘 0.94 阻尼，900ms 内按 cubic-bezier(0.22,0.61,0.36,1) 淡出，最多 80 个，停止后回到稀疏背景。减弱动态时只画静态淡点，不生成拖尾；粒子数量和下落速度要克制，避免满屏雪花。"
+  }
+}
