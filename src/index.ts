@@ -18,6 +18,7 @@ export { default as HalftoneDots } from './effects/halftone-dots/HalftoneDots.vu
 export { default as HoverLiftCard } from './effects/hover-lift/HoverLiftCard.vue'
 export { default as HoverRevealRow } from './effects/hover-reveal-row/HoverRevealRow.vue'
 export { default as ImageMagnifier } from './effects/image-magnifier/ImageMagnifier.vue'
+export { default as InfiniteFeed } from './effects/infinite-feed/InfiniteFeed.vue'
 export { default as LayeredShadowCard } from './effects/layered-shadow/LayeredShadowCard.vue'
 export { default as LiquidGlassSegmented } from './effects/liquid-glass/LiquidGlassSegmented.vue'
 export { default as MagneticButton } from './effects/magnetic-button/MagneticButton.vue'

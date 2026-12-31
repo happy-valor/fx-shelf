@@ -1,0 +1,45 @@
+{
+  "slug": "infinite-feed",
+  "name": "InfiniteFeed",
+  "title": "无限滚动加载",
+  "category": "滚动",
+  "trigger": "scroll",
+  "summary": "向下滚动到底时，列表末尾出现带扫光的骨架行，随后真实内容逐行替换骨架并上移淡入。",
+  "props": [
+    {
+      "name": "batchSize",
+      "type": "number",
+      "default": "6",
+      "desc": "每次自动加载的真实内容条数"
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": "0.2",
+      "desc": "底部哨兵进入视口达到该比例时触发加载"
+    },
+    {
+      "name": "skeletonCount",
+      "type": "number",
+      "default": "3",
+      "desc": "加载时显示的骨架行数"
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "真实内容替换骨架的动画时长，单位毫秒"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Infinite Scroll（无限滚动加载）",
+    "prompt": "长列表用 Infinite Scroll：向下滚动至底部哨兵入视口20%时插3行骨架，扫光1200ms linear；取回6条后真实行上移16px淡入，420ms，cubic-bezier(.22,1,.36,1)，错开40ms，骨架180ms淡出。减弱动态直接显示并停扫光；骨架最多3行，位移最多16px。"
+  }
+}
