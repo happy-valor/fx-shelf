@@ -1,0 +1,51 @@
+{
+  "slug": "command-palette",
+  "name": "CommandPalette",
+  "title": "命令面板",
+  "category": "导航",
+  "trigger": "click",
+  "summary": "点击搜索按钮打开命令面板，输入过滤时列表补位，高亮块在选项间滑动。",
+  "props": [
+    {
+      "name": "items",
+      "type": "Array<{ id: string; label: string; keywords?: string }>",
+      "default": "[]",
+      "desc": "命令列表数据，label 是显示文字，keywords 用于额外匹配。"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"输入命令\"",
+      "desc": "输入框占位文字。"
+    },
+    {
+      "name": "openDuration",
+      "type": "number",
+      "default": "220",
+      "desc": "面板打开和关闭动画时长，单位毫秒。"
+    },
+    {
+      "name": "highlightDuration",
+      "type": "number",
+      "default": "240",
+      "desc": "高亮块在选项间滑动时长，单位毫秒。"
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "default": "6",
+      "desc": "面板内最多完整显示的选项数量，超出后列表滚动。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Command Palette（命令面板）",
+    "prompt": "搜索按钮用 Command Palette：点击面板上移 8px、0.98 淡入，220ms cubic-bezier(0.2,0.8,0.2,1)；输入过滤时可见项按 36px 补位，退场项钉在原位 scaleY(0) 淡出，高亮块 240ms cubic-bezier(0.32,0.72,0,1) 滑到最近行，限 6 项。减弱动态直接开合；不加弹跳、模糊。"
+  }
+}
