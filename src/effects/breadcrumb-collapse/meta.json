@@ -1,0 +1,51 @@
+{
+  "slug": "breadcrumb-collapse",
+  "name": "BreadcrumbCollapse",
+  "title": "面包屑折叠",
+  "category": "导航",
+  "trigger": "click",
+  "summary": "点击面包屑中间的省略号，隐藏层级从省略号处向两侧展开；点击收起后反向收回。",
+  "props": [
+    {
+      "name": "items",
+      "type": "string[]",
+      "default": "[]",
+      "desc": "层级文字，最后一项为当前项"
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "default": "4",
+      "desc": "折叠时最多显示几级，包含首项和末项"
+    },
+    {
+      "name": "expandDuration",
+      "type": "number",
+      "default": "280",
+      "desc": "展开或收起动画时长，单位毫秒"
+    },
+    {
+      "name": "ellipsisLabel",
+      "type": "string",
+      "default": "…",
+      "desc": "折叠态省略号按钮文字"
+    },
+    {
+      "name": "collapseLabel",
+      "type": "string",
+      "default": "收起",
+      "desc": "展开态收起按钮文字"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Breadcrumb Collapse（面包屑折叠）",
+    "prompt": "面包屑用 Breadcrumb Collapse：超4级点省略号，隐藏项从省略号中心scale0.94淡入向两侧排开，近处先出、错开28ms，280ms，cubic-bezier(.22,1,.36,1)；收起时远处先收，省略号宽与透明归零，收起按钮延迟252ms右移8px淡入。减弱动态直接切换；不要横向挤压，缩放只从0.94起。"
+  }
+}
