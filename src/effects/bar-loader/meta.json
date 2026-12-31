@@ -1,0 +1,51 @@
+{
+  "slug": "bar-loader",
+  "name": "BarLoader",
+  "title": "条形均衡",
+  "category": "加载",
+  "trigger": "loop",
+  "summary": "循环时几根竖条像均衡器一样从底部向上起伏，表示后台正在处理。",
+  "props": [
+    {
+      "name": "bars",
+      "type": "number",
+      "default": "5",
+      "desc": "竖条数量，建议 1 到 12"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1200",
+      "desc": "一次完整起伏周期的毫秒数"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "24",
+      "desc": "竖条最高高度的像素值"
+    },
+    {
+      "name": "minScale",
+      "type": "number",
+      "default": "0.25",
+      "desc": "最低高度占最高高度的比例"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "4",
+      "desc": "竖条之间的间距像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Equalizer Loader（均衡器加载器）",
+    "prompt": "后台正在处理提示用 Equalizer Loader：5根8px宽、24px高、间距4px的竖条以1200ms循环，从底部scaleY0.25↔1，cubic-bezier(.45,0,.55,1)，每根依次提前240ms；离开视口时240ms收回0.25并淡出。减弱动态改静态错落；周期不低于300ms，条数1–12，溢出间距归零。"
+  }
+}
