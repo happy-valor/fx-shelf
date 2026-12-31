@@ -44,6 +44,7 @@ export { default as ScrollProgress } from './effects/scroll-progress/ScrollProgr
 export { default as ScrollScrubChart } from './effects/scroll-scrub-chart/ScrollScrubChart.vue'
 export { default as ScrollytellingSteps } from './effects/scrollytelling-steps/ScrollytellingSteps.vue'
 export { default as SharedElementCard } from './effects/shared-element/SharedElementCard.vue'
+export { default as SideDrawer } from './effects/side-drawer/SideDrawer.vue'
 export { default as SlideInToast } from './effects/slide-in-toast/SlideInToast.vue'
 export { default as SnapGallery } from './effects/snap-gallery/SnapGallery.vue'
 export { default as SpecularHighlightButton } from './effects/specular-highlight/SpecularHighlightButton.vue'

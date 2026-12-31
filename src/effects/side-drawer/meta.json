@@ -1,0 +1,51 @@
+{
+  "slug": "side-drawer",
+  "name": "SideDrawer",
+  "title": "侧边抽屉",
+  "category": "导航",
+  "trigger": "click",
+  "summary": "点击左侧把手后抽屉滑出，主内容向右轻微后退并缩小，再点恢复。",
+  "props": [
+    {
+      "name": "width",
+      "type": "number",
+      "default": "280",
+      "desc": "抽屉面板宽度，单位 px；窄屏时自动不超过视口 80%"
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "18",
+      "desc": "主内容后退时向右位移，单位 px；同时决定 Z 轴后退量"
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "default": "0.96",
+      "desc": "主内容后退时的缩放比例，0.9～1 之间"
+    },
+    {
+      "name": "openDuration",
+      "type": "number",
+      "default": "360",
+      "desc": "抽屉滑出和主内容后退时长，单位 ms"
+    },
+    {
+      "name": "closeDuration",
+      "type": "number",
+      "default": "260",
+      "desc": "抽屉收回和主内容恢复时长，单位 ms"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Push Drawer（推入式抽屉）",
+    "prompt": "侧边导航用 Push Drawer（推入式抽屉）：点左侧 44px 把手，280px 面板从左滑入，主内容右移 18px、Z 轴后退 27px、缩到 0.96，遮罩淡到 0.18；开 360ms 减速，关 260ms 加速，再点把手或遮罩复位。减弱动态时直接切换；位移、缩放和阴影要克制，别加模糊、旋转或弹跳。"
+  }
+}
