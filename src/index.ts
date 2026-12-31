@@ -1,5 +1,6 @@
 // 自动生成：npm run gen
 export { default as AuroraBackground } from './effects/aurora-background/AuroraBackground.vue'
+export { default as AutocompleteField } from './effects/autocomplete-field/AutocompleteField.vue'
 export { default as BentoGrid } from './effects/bento-grid/BentoGrid.vue'
 export { default as BorderBeam } from './effects/border-beam/BorderBeam.vue'
 export { default as BottomSheet } from './effects/bottom-sheet/BottomSheet.vue'

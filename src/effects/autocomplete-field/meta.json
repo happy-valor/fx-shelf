@@ -1,0 +1,51 @@
+{
+  "slug": "autocomplete-field",
+  "name": "AutocompleteField",
+  "title": "自动补全",
+  "category": "表单",
+  "trigger": "type",
+  "summary": "输入时光标后出现灰色建议剩余部分，按 Tab 后建议文字变实并短暂高亮。",
+  "props": [
+    {
+      "name": "candidates",
+      "type": "string[]",
+      "default": "[]",
+      "desc": "候选词列表，按大小写不敏感前缀匹配，取第一个匹配项。"
+    },
+    {
+      "name": "minChars",
+      "type": "number",
+      "default": "2",
+      "desc": "至少输入几个字符后才显示灰字建议。"
+    },
+    {
+      "name": "ghostOpacity",
+      "type": "number",
+      "default": "0.45",
+      "desc": "灰字建议相对文字色的透明度。"
+    },
+    {
+      "name": "acceptDuration",
+      "type": "number",
+      "default": "220",
+      "desc": "按 Tab 接受建议时，灰字变实和下划线扫过的时长，单位 ms。"
+    },
+    {
+      "name": "highlightDuration",
+      "type": "number",
+      "default": "240",
+      "desc": "接受后输入框强调色高亮保持时长，单位 ms。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Ghost Text（幽灵文本）",
+    "prompt": "输入框用Ghost Text：输入满2字后，光标后以0.45透明度显示候选剩余部分，160ms ease-out从左侧4px淡入；按Tab接受时灰字220ms ease-out变实并入文字，下划线220ms自定义缓出扫过后160ms淡出，高亮240ms。减弱动态直接出现/清除，不做位移扫线高亮；位移不超4px。"
+  }
+}
