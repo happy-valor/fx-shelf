@@ -1,0 +1,90 @@
+
+.fx-tw[data-v-85002e00] {
+  position: relative;
+  display: inline-block;
+  color: var(--fx-ink, #16181d);
+  line-height: 1.4;
+}
+.fx-tw__spacer[data-v-85002e00] {
+  visibility: hidden;
+}
+.fx-tw__line[data-v-85002e00] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.fx-tw__char[data-v-85002e00] {
+  display: inline-block;
+  animation: fx-tw-char-in-85002e00 120ms ease-out both;
+}
+.fx-tw__char--leaving[data-v-85002e00] {
+  animation: fx-tw-char-out-85002e00 100ms ease-in forwards;
+}
+.fx-tw__caret[data-v-85002e00] {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: -0.18em;
+  background: var(--fx-accent, #e5482d);
+}
+.fx-tw__caret--blink[data-v-85002e00] {
+  animation: fx-tw-blink-85002e00 1s ease-in-out infinite;
+}
+.fx-tw__sr[data-v-85002e00] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.fx-tw--reduced .fx-tw__line[data-v-85002e00] {
+  animation: fx-tw-line-fade-85002e00 600ms ease both;
+}
+@keyframes fx-tw-char-in-85002e00 {
+from {
+    opacity: 0;
+    transform: translateY(0.12em);
+}
+}
+@keyframes fx-tw-char-out-85002e00 {
+to {
+    opacity: 0;
+    transform: translateY(-0.12em);
+}
+}
+@keyframes fx-tw-blink-85002e00 {
+0%,
+  100% {
+    opacity: 1;
+}
+50% {
+    opacity: 0;
+}
+}
+@keyframes fx-tw-line-fade-85002e00 {
+from {
+    opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 逐字位移和闪烁由 matchMedia 停掉循环兜底，这里再确保残留元素也不动 */
+.fx-tw__char[data-v-85002e00],
+  .fx-tw__char--leaving[data-v-85002e00],
+  .fx-tw__caret--blink[data-v-85002e00] {
+    animation: none;
+}
+}
+
+.demo[data-v-6113d6d1] {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+.demo__line[data-v-6113d6d1] {
+  /* 380×320 卡片里最长句保持单行，换行会把文字块挤成左下 */
+  font-size: 32px;
+  font-weight: 600;
+  white-space: nowrap;
+}

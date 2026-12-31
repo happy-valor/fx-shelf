@@ -1,0 +1,78 @@
+
+.fx-ssc[data-v-3e023700] {
+  position: relative;
+  width: 100%;
+}
+.fx-ssc__svg[data-v-3e023700] {
+  display: block;
+  max-width: 100%;
+}
+.fx-ssc__track[data-v-3e023700] {
+  fill: none;
+  stroke: var(--fx-line, #d9dce1);
+  stroke-width: var(--fx-ssc-sw);
+}
+.fx-ssc__scrub[data-v-3e023700] {
+  fill: none;
+  stroke: var(--fx-accent, #e5482d);
+  stroke-width: var(--fx-ssc-sw);
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--fx-ssc-off, 100);
+}
+.fx-ssc__ring[data-v-3e023700] {
+  fill: var(--fx-surface, #fff);
+  stroke: var(--fx-line, #d9dce1);
+  stroke-width: 1.5;
+}
+.fx-ssc__dot[data-v-3e023700] {
+  fill: var(--fx-accent, #e5482d);
+}
+.fx-ssc__value[data-v-3e023700] {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--fx-ink, #16181d);
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+.fx-ssc__empty[data-v-3e023700] {
+  margin: 0;
+  padding: 56px 0;
+  text-align: center;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 擦洗由 JS 按滚动位置直接落位（matchMedia 已判断），这里保证没有任何补间残留 */
+.fx-ssc__scrub[data-v-3e023700] {
+    transition: none;
+}
+}
+
+.demo[data-v-66c9efb0] {
+  display: flex;
+  justify-content: center;
+  width: min(344px, 100%);
+}
+.demo__panel[data-v-66c9efb0] {
+  height: 284px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
+  scrollbar-width: none;
+}
+.demo__label[data-v-66c9efb0] {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
+.demo__heat[data-v-66c9efb0] {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+}
