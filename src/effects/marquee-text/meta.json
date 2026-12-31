@@ -1,0 +1,45 @@
+{
+  "slug": "marquee-text",
+  "name": "MarqueeText",
+  "title": "跑马灯文字",
+  "category": "文字",
+  "trigger": "loop",
+  "summary": "一行文字首尾相接循环滚动，悬停时平滑减速停下，离开后恢复原速。",
+  "props": [
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "60",
+      "desc": "每秒移动像素，0 表示静止"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "32",
+      "desc": "两份内容之间的空白宽度"
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "default": "false",
+      "desc": "是否从右向左改为从左向右"
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "desc": "悬停是否减速停下"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Marquee（跑马灯）",
+    "prompt": "文字条用 Marquee（跑马灯）：一行内容默认从右向左以 60px/s 首尾相接循环平移，每份后留 32px 间距，按一份加间距回绕不跳变；悬停 240ms easeOutCubic 减速停在当前位置，离开 320ms easeInCubic 恢复原速继续循环。减弱动态时直接静止显示；克制在单行匀速，不加缩放、模糊或多行堆叠。"
+  }
+}
