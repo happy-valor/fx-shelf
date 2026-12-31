@@ -1,0 +1,51 @@
+{
+  "slug": "accordion-smooth",
+  "name": "AccordionSmooth",
+  "title": "平滑手风琴",
+  "category": "列表",
+  "trigger": "click",
+  "summary": "点击列表标题时内容高度平滑展开，加号变减号，再次点击反向收起。",
+  "props": [
+    {
+      "name": "items",
+      "type": "Array<{ title: string; body: string }>",
+      "default": "[]",
+      "desc": "手风琴项列表，每项有标题和展开内容。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "内容高度动画时长，单位毫秒。"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "desc": "高度和图标变形使用的主缓动曲线。"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "false",
+      "desc": "是否允许多个面板同时展开。"
+    },
+    {
+      "name": "iconSize",
+      "type": "number",
+      "default": "18",
+      "desc": "加减号图标的尺寸，单位像素。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Accordion（手风琴）",
+    "prompt": "FAQ 手风琴用 Accordion：点击标题时高度 0 到内容高，320ms cubic-bezier(0.22,1,0.36,1)；内容淡入上移 8px，220ms 延迟 60ms；加号竖线旋 90° 缩到 0 成减号。收起高度延迟 40ms。减弱动态直接切换。只动画高度，padding 放内层，不加缩放模糊。"
+  }
+}
