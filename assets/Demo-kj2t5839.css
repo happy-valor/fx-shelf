@@ -1,0 +1,57 @@
+
+.fx-ca[data-v-d6cb703e] {
+  position: relative;
+  display: inline-block;
+  color: var(--fx-ink, #16181d);
+  text-decoration: none;
+  cursor: pointer;
+}
+.fx-ca__base[data-v-d6cb703e] {
+  position: relative;
+}
+.fx-ca__ch[data-v-d6cb703e] {
+  position: absolute;
+  inset: 0;
+  opacity: var(--fx-ca-alpha, 0.5);
+  pointer-events: none;
+}
+.fx-ca__ch--left[data-v-d6cb703e] {
+  color: oklch(from var(--fx-accent, #e5482d) l c calc(h - var(--fx-ca-hue, 120deg)));
+  transform: translateX(calc(-1 * var(--fx-ca-off, 0px)));
+}
+.fx-ca__ch--right[data-v-d6cb703e] {
+  color: oklch(from var(--fx-accent, #e5482d) l c calc(h + var(--fx-ca-hue, 120deg)));
+  transform: translateX(var(--fx-ca-off, 0px));
+}
+.fx-ca[data-v-d6cb703e]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* JS 侧已不起帧循环，这里把静止错位也抹平，只留普通文字 */
+.fx-ca__ch[data-v-d6cb703e] {
+    transform: none;
+}
+}
+
+.demo-nav[data-v-29ec6538] {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  max-width: 100%;
+}
+.demo-nav__link[data-v-29ec6538] {
+  font-size: 17px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 60%, transparent);
+  text-decoration: none;
+}
+.demo-nav__link--focus[data-v-29ec6538] {
+  font-size: 34px;
+  font-weight: 700;
+}
+.demo-nav__link[data-v-29ec6538]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}

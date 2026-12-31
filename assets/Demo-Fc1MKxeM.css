@@ -1,0 +1,60 @@
+
+.fx-grain[data-v-50041d7c] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fx-grain__base[data-v-50041d7c] {
+  position: absolute;
+  inset: 0;
+}
+/* 四周多铺一个平铺尺寸：漂移取模后偏移不超过 tile，平移也不会露边 */
+.fx-grain__drift[data-v-50041d7c] {
+  position: absolute;
+  top: -128px;
+  left: -128px;
+  width: calc(100% + 256px);
+  height: calc(100% + 256px);
+}
+.fx-grain__layer[data-v-50041d7c] {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  opacity: 1;
+  transition: opacity 80ms ease-in-out;
+}
+.fx-grain__layer--back[data-v-50041d7c] {
+  opacity: 0;
+}
+.fx-grain__probe[data-v-50041d7c] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  background-color: color-mix(in srgb, var(--fx-ink, #16181d) 50%, var(--fx-surface, #fff));
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-grain__layer[data-v-50041d7c] {
+    transition: none;
+}
+}
+
+.demo[data-v-28f08fbe] {
+  position: relative;
+  width: min(560px, 100%);
+  height: 300px;
+  overflow: hidden;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 16px;
+  background: var(--fx-surface, #fff);
+  display: grid;
+  place-items: center;
+}
+.demo__title[data-v-28f08fbe] {
+  position: relative;
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--fx-ink, #16181d);
+}
