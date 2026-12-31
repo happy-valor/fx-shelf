@@ -56,6 +56,7 @@ export { default as OvershootBadge } from './effects/overshoot-badge/OvershootBa
 export { default as PaginationPill } from './effects/pagination-pill/PaginationPill.vue'
 export { default as ParallaxLayers } from './effects/parallax-layers/ParallaxLayers.vue'
 export { default as ParticleTrail } from './effects/particle-trail/ParticleTrail.vue'
+export { default as PopoverOrigin } from './effects/popover-origin/PopoverOrigin.vue'
 export { default as ProgressSteps } from './effects/progress-steps/ProgressSteps.vue'
 export { default as RadialHamburgerMenu } from './effects/hamburger-overlay/RadialHamburgerMenu.vue'
 export { default as RingLoader } from './effects/ring-loader/RingLoader.vue'

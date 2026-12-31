@@ -1,0 +1,45 @@
+{
+  "slug": "popover-origin",
+  "name": "PopoverOrigin",
+  "title": "方向气泡菜单",
+  "category": "反馈",
+  "trigger": "click",
+  "summary": "点击按钮后，气泡菜单沿按钮方向从连接线生长展开，关闭时缩回按钮。",
+  "props": [
+    {
+      "name": "placement",
+      "type": "'auto' | 'top' | 'bottom' | 'left' | 'right'",
+      "default": "'auto'",
+      "desc": "气泡菜单相对触发按钮的方向；auto 会根据视口空间自动选择。"
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": "12",
+      "desc": "连接线长度，也是菜单面板与按钮之间的间距，单位 px。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "220",
+      "desc": "菜单面板展开和收回的动画时长，单位 ms。"
+    },
+    {
+      "name": "itemStagger",
+      "type": "number",
+      "default": "45",
+      "desc": "菜单项逐条入场的时间间隔，单位 ms。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Directional Popover（方向气泡菜单）",
+    "prompt": "按钮菜单用 Directional Popover：按视口空间选方向，点击后 12px 连接线从按钮向面板生长，面板以线端为原点从 0.86 缩放、4px 偏移展开，220ms cubic-bezier(0.2,0.8,0.2,1)；菜单项按 45ms 错开滑入 10px，总错开不超过 340ms，展开后停在原位；关闭先淡 80ms 再缩回。减弱动态时取消位移、缩放和错开，直接显隐；连接线别超过 12px，不加模糊弹跳。"
+  }
+}
