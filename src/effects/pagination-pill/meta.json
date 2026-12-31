@@ -1,0 +1,51 @@
+{
+  "slug": "pagination-pill",
+  "name": "PaginationPill",
+  "title": "分页胶囊",
+  "category": "导航",
+  "trigger": "click",
+  "summary": "点击页码时，当前页的强调色长条会在页码圆点间伸缩移动，经过中间页时先拉长再收拢。",
+  "props": [
+    {
+      "name": "modelValue",
+      "type": "number",
+      "default": "1",
+      "desc": "当前页码，支持 v-model；宿主可预置初始页码。"
+    },
+    {
+      "name": "pages",
+      "type": "number",
+      "default": "5",
+      "desc": "页码数量，决定圆点排列、可点击范围和胶囊移动距离。"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "desc": "胶囊从旧页码移动到目标页码的总时长，单位毫秒。"
+    },
+    {
+      "name": "stretch",
+      "type": "number",
+      "default": "0.65",
+      "desc": "移动途中胶囊额外拉长的比例；0 表示几乎只平移，1 表示尽量覆盖途经页码。"
+    },
+    {
+      "name": "easing",
+      "type": "string",
+      "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "desc": "胶囊位移与收拢使用的缓动曲线。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Sliding Indicator（滑动指示器）",
+    "prompt": "分页导航用 Sliding Indicator（滑动指示器）：点击页码时，强调色胶囊从旧页码移到新页码，420ms，cubic-bezier(0.22,1,0.36,1)，途中在 55% 处按 0.65 比例拉长再收拢到目标页码宽度。减弱动态时直接切换，不做位移；拉长别超过 0.65，避免胶囊盖过相邻页码。"
+  }
+}
