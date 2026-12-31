@@ -1,0 +1,45 @@
+{
+  "slug": "text-stroke-fill",
+  "name": "TextStrokeFill",
+  "title": "描边填充",
+  "category": "文字",
+  "trigger": "hover",
+  "summary": "悬停时，只有描边的文字从底部向上被强调色灌满，离开后从顶部向下收回。",
+  "props": [
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "default": "1.5",
+      "desc": "描边粗细，单位 px；小字号可减小，避免笔画糊在一起。"
+    },
+    {
+      "name": "fillDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "悬停时从下往上灌满的时长，单位 ms。"
+    },
+    {
+      "name": "exitDuration",
+      "type": "number",
+      "default": "260",
+      "desc": "离开时填充向下收回的时长，单位 ms。"
+    },
+    {
+      "name": "fillMode",
+      "type": "'accent' | 'text' | 'line'",
+      "default": "accent",
+      "desc": "填充使用的主题语义色，默认强调色。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Text Stroke Fill（文字描边填充）",
+    "prompt": "标题文字用 Text Stroke Fill：1.5px 描边（≤0.06em），悬停时强调色从底部向上灌满，420ms，cubic-bezier(.22,1,.36,1)；离开后 260ms，cubic-bezier(.4,0,.2,1) 从顶部向下收回。减弱动态取消过渡；描边≤0.06em，避免小字粘连，不加缩放模糊。"
+  }
+}
