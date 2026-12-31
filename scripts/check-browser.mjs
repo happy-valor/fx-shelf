@@ -63,14 +63,24 @@ async function open(browser, base, slug, opts, errs, tag) {
   return { ctx, page, before }
 }
 
-/** 按触发方式操作一遍，返回截图序列里最大的差异 */
+/** 记住和起始画面差得最多的那一帧：涟漪、扫光这类一闪而过的，等播完再截就看不到了 */
+function tracker(base, shot) {
+  const t = { max: 0, frame: base, async look() {
+    const now = await shot(), n = diff(base, now)
+    if (n > t.max) Object.assign(t, { max: n, frame: now })
+  } }
+  return t
+}
+
+/** 按触发方式操作一遍，返回变化最大的一帧和它的差异 */
 async function act(page, trigger, shot, keep) {
   const target = page.locator('[data-fx-target]').first()
   if (trigger === 'mount') {
     const first = await shot()
-    let max = 0
-    for (let i = 0; i < 6; i++) { await sleep(150); max = Math.max(max, diff(first, await shot())) }
-    return max
+    keep(first)
+    const t = tracker(first, shot)
+    for (let i = 0; i < 6; i++) { await sleep(150); await t.look() }
+    return t
   }
   await sleep(900) // 等入场动画播完，下面量的才是操作带来的变化
   const base = await shot()
@@ -89,26 +99,26 @@ async function act(page, trigger, shot, keep) {
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await page.mouse.wheel(0, 260)
   } else if (trigger === 'type') { await target.click(); await page.keyboard.type('hello 123', { delay: 40 }) }
-  let max = 0
-  for (let i = 0; i < 6; i++) { await sleep(130); max = Math.max(max, diff(base, await shot())) }
-  if (trigger === 'press') { await sleep(900); max = Math.max(max, diff(base, await shot())); await page.mouse.up() }
-  return max
+  const t = tracker(base, shot)
+  for (let i = 0; i < 8; i++) { await t.look(); await sleep(110) }
+  if (trigger === 'press') { await sleep(900); await t.look(); await page.mouse.up() }
+  return t
 }
 
 /** 按住往右下、再往左下拖，拖着的时候也要看得到变化 */
 async function drag(page, box, base, shot) {
   const x = box.x + box.width / 2, y = box.y + box.height / 2
-  let max = 0
+  const t = tracker(base, shot)
   await page.mouse.move(x, y)
   await page.mouse.down()
   for (const [dx, dy] of [[60, 45], [-70, 45]]) {
     await page.mouse.move(x + dx, y + dy, { steps: 10 })
     await sleep(150)
-    max = Math.max(max, diff(base, await shot()))
+    await t.look()
   }
   await page.mouse.up()
   await sleep(200)
-  return max
+  return t
 }
 
 export async function checkBrowser(browser, base, meta, shotDir) {
@@ -119,8 +129,9 @@ export async function checkBrowser(browser, base, meta, shotDir) {
   const normal = async () => {
     const { ctx, page, before } = await open(browser, base, slug, {}, errs, '')
     const shot = () => page.screenshot()
-    info.diff = await act(page, trigger, shot, (b) => writeFileSync(`${shotDir}/${slug}-before.png`, b))
-    writeFileSync(`${shotDir}/${slug}.png`, await shot())
+    const seen = await act(page, trigger, shot, (b) => writeFileSync(`${shotDir}/${slug}-before.png`, b))
+    info.diff = seen.max
+    writeFileSync(`${shotDir}/${slug}.png`, seen.frame)
     if (info.diff < MIN_DIFF) errs.push(`按「${trigger}」操作后画面几乎没变（差 ${info.diff} 像素，至少要 ${MIN_DIFF}）`)
     if (['click', 'type', 'press'].includes(trigger)) {
       const ok = await page.locator('[data-fx-target]').first().evaluate((el) => {
