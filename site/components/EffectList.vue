@@ -74,19 +74,30 @@ watch([sheetKey, shown], async ([key, items]) => {
   const side = back.value ? -1 : 1
   const face = (deg: number) => `perspective(1400px) rotateY(${deg}deg)`
   const cards = (el?: HTMLElement) => [...(el?.children ?? [])] as HTMLElement[]
-  // 先把新的一页转到背面藏好
-  running = cards(newEl.value).map((el) => el.animate([{ transform: face(180 * side) }, { transform: face(180 * side) }], { duration: 1, fill: 'both' }))
+  // 先把新的一页藏好
+  running = cards(newEl.value).map((el) => el.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: 'both' }))
   await Promise.race([load(items), new Promise((r) => setTimeout(r, 400))])
   await frames(3) // 让新示例画出第一眼的样子，再一起定格
   if (mine !== turn) return
   freeze()
   await frames(1)
   if (mine !== turn) return
-  // 正反两面用同一条曲线转半圈，转过侧面时速度是连着的，不会顿一下
-  const spin = (el: HTMLElement, i: number, a: number, b: number) =>
-    el.animate([{ transform: face(a) }, { transform: face(b) }], { duration: 760, delay: ((i % 3) + Math.floor(i / 3) * 0.6) * 60, easing: 'cubic-bezier(0.45, 0.05, 0.2, 1)', fill: 'both' })
-  const front = cards(oldEl.value).map((el, i) => spin(el, i, 0, -180 * side))
-  const next = cards(newEl.value).map((el, i) => spin(el, i, 180 * side, 0))
+  // 正反两面用同一条曲线转半圈，转过侧面时速度是连着的，不会顿一下。
+  // 正好侧对着人的那一刻换面；backface-visibility 对里面还有立体变换的卡片不管用，所以自己藏
+  const spin = (el: HTMLElement, i: number, from: number, to: number, show: [number, number]) => {
+    const middle = face((from + to) / 2)
+    return el.animate(
+      [
+        { transform: face(from), opacity: show[0] },
+        { transform: middle, opacity: show[0], offset: 0.5 },
+        { transform: middle, opacity: show[1], offset: 0.5 },
+        { transform: face(to), opacity: show[1] },
+      ],
+      { duration: 760, delay: ((i % 3) + Math.floor(i / 3) * 0.6) * 60, easing: 'cubic-bezier(0.45, 0.05, 0.2, 1)', fill: 'both' },
+    )
+  }
+  const front = cards(oldEl.value).map((el, i) => spin(el, i, 0, -180 * side, [1, 0]))
+  const next = cards(newEl.value).map((el, i) => spin(el, i, 180 * side, 0, [0, 1]))
   running.push(...front, ...next)
   await Promise.all(next.map((a) => a.finished)).catch(() => {})
   if (mine === turn) settle()
@@ -263,12 +274,6 @@ small {
   grid-area: 1 / 1;
   align-self: start;
   min-width: 0;
-}
-.grid > li {
-  backface-visibility: hidden;
-}
-.flipping > li {
-  will-change: transform;
 }
 .flipping > li :deep(*),
 .flipping > li :deep(*)::before,
