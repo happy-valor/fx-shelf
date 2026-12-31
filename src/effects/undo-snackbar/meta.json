@@ -1,0 +1,45 @@
+{
+  "slug": "undo-snackbar",
+  "name": "UndoSnackbar",
+  "title": "删除撤销条",
+  "category": "反馈",
+  "trigger": "click",
+  "summary": "点击删除后列表行收起，底部滑入带倒计时环的撤销条，点撤销可恢复该行。",
+  "props": [
+    {
+      "name": "items",
+      "type": "string[]",
+      "default": "['整理季度报表', '核对发票明细', '回复供应商邮件']",
+      "desc": "列表行文字内容，按数组顺序显示"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "260",
+      "desc": "列表行收起和恢复的动画时长，单位毫秒"
+    },
+    {
+      "name": "undoWindow",
+      "type": "number",
+      "default": "5000",
+      "desc": "撤销条可点击的倒计时时长，单位毫秒"
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "default": "撤销",
+      "desc": "撤销按钮显示的文字"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2026-12-31",
+  "vibe": {
+    "term": "Undo Toast（撤销提示条）",
+    "prompt": "列表删除按钮用 Undo Toast：点击后行高收 0、文字淡出上移 8px，其余行按 56px 补位，260ms 缓出；260ms 后撤销条上移 24px、缩放 .98 淡入 240ms，5s 线性倒计时环。撤销时行反向恢复，条左移 24px 淡出；超时右移 24px 淡出。减弱动态只淡入淡出；位移不超 24px。"
+  }
+}
