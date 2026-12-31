@@ -76,4 +76,5 @@ export { default as TextStrokeFill } from './effects/text-stroke-fill/TextStroke
 export { default as TiltCard } from './effects/tilt-card/TiltCard.vue'
 export { default as TypewriterText } from './effects/typewriter-text/TypewriterText.vue'
 export { default as UndoSnackbar } from './effects/undo-snackbar/UndoSnackbar.vue'
+export { default as UploadProgress } from './effects/upload-progress/UploadProgress.vue'
 export { default as VariableWeightText } from './effects/variable-weight/VariableWeightText.vue'
