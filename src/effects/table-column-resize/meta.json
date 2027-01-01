@@ -1,0 +1,63 @@
+{
+  "slug": "table-column-resize",
+  "name": "TableColumnResize",
+  "title": "列宽拖拽",
+  "category": "列表",
+  "trigger": "drag",
+  "summary": "拖动表头列边界时，该列实时变宽变窄，右侧相邻列同步让位，松手后保持新宽度。",
+  "props": [
+    {
+      "name": "minWidth",
+      "type": "number",
+      "default": "64",
+      "desc": "列允许的最小宽度，单位 px。"
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "default": "480",
+      "desc": "列允许的最大宽度，单位 px。"
+    },
+    {
+      "name": "snapStep",
+      "type": "number",
+      "default": "0",
+      "desc": "拖拽吸附步长，单位 px；为 0 时不吸附。"
+    },
+    {
+      "name": "keyboardStep",
+      "type": "number",
+      "default": "8",
+      "desc": "键盘左右方向键每次调整的列宽，单位 px。"
+    },
+    {
+      "name": "defaultWidth",
+      "type": "number",
+      "default": "160",
+      "desc": "双击边界时恢复的列宽，单位 px。"
+    },
+    {
+      "name": "columns",
+      "type": "string[]",
+      "default": "[\"名称\", \"大小\", \"修改时间\"]",
+      "desc": "表头文字，第一列的右边界可拖拽。"
+    },
+    {
+      "name": "rows",
+      "type": "string[][]",
+      "default": "[[\"巡检记录汇总.docx\", \"2.4 MB\", \"11月8日\"], [\"现场设备台账.xlsx\", \"18.6 MB\", \"11月12日\"], [\"年度结算明细.pdf\", \"860 KB\", \"12月1日\"], [\"运维交接说明.md\", \"1.2 MB\", \"12月19日\"]]",
+      "desc": "数据行，每行三段文字，依次对应各列。"
+    }
+  ],
+  "source": {
+    "title": "自拟",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Column Resizing（列宽拖拽）",
+    "prompt": "表格列边界用 Column Resizing：拖动第一列右边界时，列宽从 64px 到可用上限实时变化，右侧相邻列同步让位，总宽不变，松手保持；方向键每次 8px，双击恢复 160px，用 240ms cubic-bezier(0.2,0.8,0.2,1)。边界线悬停 120ms 变色，拖拽时 200ms 展开，到限透明度 0.45。减弱动态取消过渡，双击直接恢复；拖拽时不给列宽加过渡，吸附脉冲只闪 80ms。"
+  }
+}
