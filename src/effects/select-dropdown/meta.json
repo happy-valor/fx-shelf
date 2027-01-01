@@ -1,0 +1,63 @@
+{
+  "slug": "select-dropdown",
+  "name": "SelectDropdown",
+  "title": "下拉选择器",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击选择框后菜单向下展开，选中后框内文字从旧值滑出、新值滑入。",
+  "props": [
+    {
+      "name": "options",
+      "type": "string[]",
+      "default": "['待处理', '进行中', '已完成']",
+      "desc": "选项列表，按顺序显示。"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "'请选择'",
+      "desc": "未选择时框内显示的文字。"
+    },
+    {
+      "name": "openDuration",
+      "type": "number",
+      "default": "220",
+      "desc": "菜单展开和收起时长，单位 ms。"
+    },
+    {
+      "name": "textSwapDuration",
+      "type": "number",
+      "default": "180",
+      "desc": "框内旧值退场、新值入场的时长，单位 ms。"
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "default": "6",
+      "desc": "菜单最多完整显示的选项数，超出后内部滚动。"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "desc": "初始选中值，空字符串表示未选择。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "desc": "禁用选择框，点击无响应。"
+    }
+  ],
+  "source": {
+    "title": "自拟",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Select Dropdown（下拉选择器）",
+    "prompt": "Select Dropdown（下拉选择器）用在状态选择框：点击后菜单 220ms cubic-bezier(0.2,0.8,0.3,1) 向下展开，箭头转 180°，前 6 项延迟 24ms 淡入上移 8px；选中后旧值上移 110% 淡出、新值从下 110% 滑入，180ms ease，菜单收起。最多 6 项，超出滚动。减弱动态直接切换；位移别超一行，菜单别弹跳。"
+  }
+}
