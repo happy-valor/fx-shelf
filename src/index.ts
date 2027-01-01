@@ -54,6 +54,7 @@ export { default as HeatmapCells } from './effects/heatmap-cells/HeatmapCells.vu
 export { default as HoldToConfirmButton } from './effects/hold-to-confirm/HoldToConfirmButton.vue'
 export { default as HoverLiftCard } from './effects/hover-lift/HoverLiftCard.vue'
 export { default as HoverRevealRow } from './effects/hover-reveal-row/HoverRevealRow.vue'
+export { default as HueRingPicker } from './effects/hue-ring-picker/HueRingPicker.vue'
 export { default as ImageMagnifier } from './effects/image-magnifier/ImageMagnifier.vue'
 export { default as ImageRevealWipe } from './effects/image-reveal-wipe/ImageRevealWipe.vue'
 export { default as InfiniteFeed } from './effects/infinite-feed/InfiniteFeed.vue'

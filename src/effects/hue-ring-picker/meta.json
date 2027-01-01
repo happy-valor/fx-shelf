@@ -1,0 +1,45 @@
+{
+  "slug": "hue-ring-picker",
+  "name": "HueRingPicker",
+  "title": "色相环选择器",
+  "category": "表单",
+  "trigger": "drag",
+  "summary": "按住色相环上的手柄拖动时，手柄沿圆环移动，中心预览色实时从强调色转色相，松手后吸附到最近角度并保持。",
+  "props": [
+    {
+      "name": "size",
+      "type": "number",
+      "default": "160",
+      "desc": "色相环直径，单位 px。"
+    },
+    {
+      "name": "handleSize",
+      "type": "number",
+      "default": "18",
+      "desc": "拖动手柄直径，单位 px。"
+    },
+    {
+      "name": "snapStep",
+      "type": "number",
+      "default": "15",
+      "desc": "松手后吸附角度步长，单位度；0 表示不吸附。"
+    },
+    {
+      "name": "transitionMs",
+      "type": "number",
+      "default": "180",
+      "desc": "松手吸附和预览色回缩的过渡时长，单位 ms。"
+    }
+  ],
+  "source": {
+    "title": "自拟",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Hue Ring Picker（色相环选择器）",
+    "prompt": "Hue Ring Picker（色相环选择器）用在色相环手柄上：按住手柄沿圆环拖动时，手柄按指针角度实时移动，中心预览色同步转色相；松手后吸附到最近 15° 步长，手柄与预览色用 180ms ease-out 归位并保持。减弱动态时取消过渡和拖动放大；不要加弹跳、旋转或超过 1.06 的缩放。"
+  }
+}
