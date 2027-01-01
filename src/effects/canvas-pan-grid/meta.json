@@ -1,0 +1,45 @@
+{
+  "slug": "canvas-pan-grid",
+  "name": "CanvasPanGrid",
+  "title": "拖拽平移画布",
+  "category": "背景",
+  "trigger": "drag",
+  "summary": "按住网格画布拖动时，网格随指针平移，松手后按速度惯性滑行并在边界回弹。",
+  "props": [
+    {
+      "name": "gridSize",
+      "type": "number",
+      "default": "24",
+      "desc": "网格间距，单位 px，最小 8。"
+    },
+    {
+      "name": "damping",
+      "type": "number",
+      "default": "0.92",
+      "desc": "惯性衰减系数，范围 0.80 到 0.98，越大滑得越远。"
+    },
+    {
+      "name": "bounce",
+      "type": "boolean",
+      "default": "True",
+      "desc": "是否开启边界橡皮筋阻尼和松手回弹。"
+    },
+    {
+      "name": "maxPanRatio",
+      "type": "number",
+      "default": "0.5",
+      "desc": "最大平移距离占容器宽高的比例，范围 0 到 1。"
+    }
+  ],
+  "source": {
+    "title": "自拟",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Momentum Panning（惯性平移）",
+    "prompt": "网格画布用 Momentum Panning：按住拖动时背景网格随指针平移，最大平移为容器宽高的 50%，越界按 35% 橡皮筋阻尼；松手后按最后 120ms 速度每帧 0.92 衰减，低于 0.2px/帧后 420ms easeOutQuart 回弹到边界内。减弱动态时取消惯性滑行和边界阴影；惯性别滑太远，回弹别过冲，边界阴影最深 22%。"
+  }
+}
