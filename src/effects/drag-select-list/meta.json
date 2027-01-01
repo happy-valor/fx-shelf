@@ -1,0 +1,51 @@
+{
+  "slug": "drag-select-list",
+  "name": "DragSelectList",
+  "title": "拖拽框选列表",
+  "category": "列表",
+  "trigger": "drag",
+  "summary": "在列表空白处按住拖动，出现选框，经过的行高亮，松手后保持选中。",
+  "props": [
+    {
+      "name": "items",
+      "type": "{ id, subject, time }[]",
+      "default": "必填",
+      "desc": "列表行数据，id 用于记住选中行。"
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": "4",
+      "desc": "开始显示选框的最小拖动距离，单位 px。"
+    },
+    {
+      "name": "highlightDuration",
+      "type": "number",
+      "default": "120",
+      "desc": "行进入或离开选框时的高亮过渡时长，单位 ms。"
+    },
+    {
+      "name": "fadeDuration",
+      "type": "number",
+      "default": "180",
+      "desc": "松手后选框淡出的时长，单位 ms。"
+    },
+    {
+      "name": "snapToRows",
+      "type": "boolean",
+      "default": "true",
+      "desc": "是否只选中行中心落入选框的行，避免擦边误选。"
+    }
+  ],
+  "source": {
+    "title": "自拟",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Rubber Band Selection（橡皮筋框选）",
+    "prompt": "列表行用 Rubber Band Selection：空白处拖动超过 4px 出现选框，选框跟随指针；行中心落入选框即高亮，进入/离开用 120ms ease-out 过渡背景和小圆点；贴上下边缘 24px 内按 120px/s 滚动。松手后选框 180ms ease-in 淡出，选中保持。减弱动态时取消过渡和自动滚动；选框只用 1px 边框和 12% 半透明底，不加缩放、阴影或模糊。"
+  }
+}
