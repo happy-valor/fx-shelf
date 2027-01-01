@@ -1,0 +1,51 @@
+{
+  "slug": "image-crop-frame",
+  "name": "ImageCropFrame",
+  "title": "图片裁剪框",
+  "category": "图片",
+  "trigger": "drag",
+  "summary": "拖动裁剪框或四角手柄时，框实时移动缩放，框外遮罩同步变化，松手后保持新裁剪区域。",
+  "props": [
+    {
+      "name": "aspectRatio",
+      "type": "number | 'free'",
+      "default": "1",
+      "desc": "裁剪框宽高比，free 表示允许自由缩放"
+    },
+    {
+      "name": "minSize",
+      "type": "number",
+      "default": "72",
+      "desc": "裁剪框最小边长，单位 px"
+    },
+    {
+      "name": "snapStep",
+      "type": "number",
+      "default": "0",
+      "desc": "松手后吸附网格的步长，单位 px，0 表示不吸附"
+    },
+    {
+      "name": "handleSize",
+      "type": "number",
+      "default": "14",
+      "desc": "四角手柄尺寸，单位 px"
+    },
+    {
+      "name": "maskOpacity",
+      "type": "number",
+      "default": "0.45",
+      "desc": "裁剪框外遮罩的不透明度"
+    }
+  ],
+  "source": {
+    "title": "自拟",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-01",
+  "vibe": {
+    "term": "Crop Box（裁剪框）",
+    "prompt": "图片裁剪框用Crop Box：拖动框体或14px四角手柄时，裁剪框实时跟手移动缩放，框外遮罩同步重绘，遮罩不透明度0.45；默认比例1，最小边长72px，顶边时贴边手柄内压2px，120ms弹回；松手后保持新区域，开启吸附时180ms缓出对齐网格。减弱动态时关闭过渡和吸附动画；拖动过程不要加缓动，回弹不超过2px。"
+  }
+}
