@@ -1,0 +1,93 @@
+
+.fx-liquid[data-v-a67de62b] {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+}
+.fx-liquid__slice[data-v-a67de62b] {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+/* 只有离开后才挂弹簧过渡；波纹进行中逐帧写 transform，过渡会把它拖糊 */
+.fx-liquid--settle .fx-liquid__slice[data-v-a67de62b] {
+  transition: transform 0.42s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+.fx-liquid__art[data-v-a67de62b] {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  /* 底部横向线条是静态水纹，提示这块图片可交互 */
+  background:
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--fx-ink, #16181d) 10%, transparent) 0 1px, transparent 1px 16px) left bottom / 100% 46% no-repeat,
+    linear-gradient(165deg, color-mix(in srgb, var(--fx-accent, #e5482d) 8%, var(--fx-surface, #fff)), var(--fx-surface, #fff) 55%);
+}
+.fx-liquid__bottle[data-v-a67de62b] {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 30%;
+  height: 72%;
+}
+.fx-liquid__cap[data-v-a67de62b] {
+  width: 36%;
+  height: 12px;
+  border-radius: 3px 3px 0 0;
+  background: var(--fx-accent, #e5482d);
+}
+.fx-liquid__body[data-v-a67de62b] {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 35%, transparent);
+  border-radius: 10px 10px 14px 14px;
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 7%, var(--fx-surface, #fff));
+  overflow: hidden;
+}
+.fx-liquid__liquid[data-v-a67de62b] {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 44%;
+  border-top: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 20%, transparent);
+  background: color-mix(in srgb, var(--fx-accent, #e5482d) 24%, var(--fx-surface, #fff));
+}
+.fx-liquid__reflect[data-v-a67de62b] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--fx-ink, #16181d) 45%, var(--fx-surface, #fff)), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 切片不再位移，只留低强度反光跟随 */
+.fx-liquid__slice[data-v-a67de62b] {
+    transition: none;
+}
+}
+
+.demo[data-v-4bfa3301] {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(560px, 100%);
+}
+.tip[data-v-4bfa3301] {
+  margin: 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

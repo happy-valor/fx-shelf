@@ -1,0 +1,126 @@
+
+.fx-tcr[data-v-cb1c6918] {
+  position: relative;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--fx-ink, #16181d);
+}
+.fx-tcr[data-v-cb1c6918] *,
+.fx-tcr[data-v-cb1c6918] *::before,
+.fx-tcr[data-v-cb1c6918] *::after {
+  box-sizing: border-box;
+}
+.fx-tcr__row[data-v-cb1c6918] {
+  display: flex;
+}
+.fx-tcr__row--head[data-v-cb1c6918] {
+  border-bottom: 1px solid var(--fx-line, #d9dce1);
+}
+.fx-tcr__cell[data-v-cb1c6918] {
+  padding: 6px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fx-tcr__row--head .fx-tcr__cell[data-v-cb1c6918] {
+  padding: 8px 6px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 72%, transparent);
+}
+.fx-tcr__cell--side[data-v-cb1c6918] {
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 62%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.fx-tcr__resizer[data-v-cb1c6918] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+/* 常态的 1px 分隔线画在热区自己身上，变色和短竖线才能共用同一条 */
+.fx-tcr__resizer[data-v-cb1c6918]::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--fx-line, #d9dce1);
+  transition: background-color 120ms ease-out;
+}
+.fx-tcr__resizer[data-v-cb1c6918]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  margin: -8px 0 0 -1px;
+  background: var(--fx-accent, #e5482d);
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.fx-tcr__resizer[data-v-cb1c6918]:hover::before,
+.fx-tcr__resizer[data-v-cb1c6918]:focus-visible::before {
+  background: var(--fx-accent, #e5482d);
+}
+.fx-tcr__resizer[data-v-cb1c6918]:hover::after,
+.fx-tcr__resizer[data-v-cb1c6918]:focus-visible::after {
+  opacity: 1;
+}
+.fx-tcr__resizer.is-dragging[data-v-cb1c6918]::after {
+  opacity: 0;
+}
+.fx-tcr__resizer[data-v-cb1c6918]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+.fx-tcr__line[data-v-cb1c6918] {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--fx-accent, #e5482d);
+  transform-origin: top;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 160ms ease-in, opacity 160ms ease-in;
+}
+.fx-tcr__line.is-drag[data-v-cb1c6918] {
+  transform: scaleY(1);
+  opacity: 1;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 120ms ease-out;
+}
+.fx-tcr__line.is-flash[data-v-cb1c6918] {
+  transform: scaleY(1);
+  opacity: 0.9;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.fx-tcr__line.is-limit[data-v-cb1c6918] {
+  opacity: 0.45;
+}
+.fx-tcr__line.is-pulse[data-v-cb1c6918] {
+  box-shadow: 0 0 0 1px var(--fx-accent, #e5482d);
+}
+/* 只有双击恢复走过渡；拖拽期间不设过渡，列宽才不会滞后抖动 */
+.fx-tcr--tween .fx-tcr__cell[data-v-cb1c6918],
+.fx-tcr--tween .fx-tcr__resizer[data-v-cb1c6918] {
+  transition: width 240ms cubic-bezier(0.2, 0.8, 0.2, 1), left 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-tcr__resizer[data-v-cb1c6918]::before,
+  .fx-tcr__resizer[data-v-cb1c6918]::after,
+  .fx-tcr__line[data-v-cb1c6918],
+  .fx-tcr--tween .fx-tcr__cell[data-v-cb1c6918],
+  .fx-tcr--tween .fx-tcr__resizer[data-v-cb1c6918] {
+    transition: none;
+}
+}

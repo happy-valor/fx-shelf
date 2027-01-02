@@ -1,0 +1,24 @@
+
+.fx-pp[data-v-26847a16] { position: relative; width: 100%; height: 100%; max-width: 100%; overflow: hidden; touch-action: pan-y;
+}
+.fx-pp__view[data-v-26847a16], .fx-pp__trail[data-v-26847a16] { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+}
+.fx-pp__trail[data-v-26847a16] { pointer-events: none;
+}
+.fx-pp__probe[data-v-26847a16] { position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none;
+}
+
+.demo[data-v-bdad9ad6] {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.portrait[data-v-bdad9ad6] {
+  width: min(320px, 100%);
+  height: 252px;
+}
+.tip[data-v-bdad9ad6] {
+  margin: 0;
+  font-size: 12px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 65%, var(--fx-surface, #fff));
+}

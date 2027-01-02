@@ -1,0 +1,107 @@
+
+.fx-hrp[data-v-9c32dd54] {
+  position: relative;
+  flex: none;
+  touch-action: none; /* 触摸按住拖动时不带动页面滚动 */
+  cursor: grab;
+}
+.fx-hrp.is-dragging[data-v-9c32dd54] {
+  cursor: grabbing;
+}
+.fx-hrp__ring[data-v-9c32dd54],
+.fx-hrp__preview[data-v-9c32dd54],
+.fx-hrp__dial[data-v-9c32dd54],
+.fx-hrp__marker[data-v-9c32dd54] {
+  position: absolute;
+  border-radius: 50%;
+}
+.fx-hrp__ring[data-v-9c32dd54] {
+  inset: 0;
+  background: conic-gradient(
+    in oklch,
+    oklch(from var(--fx-accent, #e5482d) l c calc(h + 0)) 0deg,
+    oklch(from var(--fx-accent, #e5482d) l c calc(h + 90)) 90deg,
+    oklch(from var(--fx-accent, #e5482d) l c calc(h + 180)) 180deg,
+    oklch(from var(--fx-accent, #e5482d) l c calc(h + 270)) 270deg,
+    oklch(from var(--fx-accent, #e5482d) l c calc(h + 360)) 360deg
+  );
+  /* closest-side 让 100% 正好等于半径，挖出的才是环带而不是整块扇形 */
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - var(--fx-hrp-ringw, 32px)), #000 calc(100% - var(--fx-hrp-ringw, 32px)));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - var(--fx-hrp-ringw, 32px)), #000 calc(100% - var(--fx-hrp-ringw, 32px)));
+}
+.fx-hrp__preview[data-v-9c32dd54] {
+  top: 50%;
+  left: 50%;
+  width: var(--fx-hrp-preview, 96px);
+  height: var(--fx-hrp-preview, 96px);
+  translate: -50% -50%;
+  background-color: oklch(from var(--fx-accent, #e5482d) l c calc(h + var(--fx-hrp-hue, 0)));
+  border: 1px solid var(--fx-line, #d9dce1); /* 强调色饱和度很低时也要看出边界 */
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  transform: scale(1);
+  transition: background-color var(--fx-hrp-dur, 180ms) ease-out, transform var(--fx-hrp-dur, 180ms) ease-out;
+}
+.fx-hrp.is-dragging .fx-hrp__preview[data-v-9c32dd54] {
+  transition-duration: 0ms, 0ms; /* 拖动中实时跟手，过渡只用于松手吸附 */
+  transform: scale(1.06);
+}
+.fx-hrp__dial[data-v-9c32dd54] {
+  inset: 0;
+  transition: transform var(--fx-hrp-dur, 180ms) ease-out;
+}
+.fx-hrp.is-dragging .fx-hrp__dial[data-v-9c32dd54] {
+  transition-duration: 0ms;
+}
+.fx-hrp__marker[data-v-9c32dd54] {
+  inset: 0;
+  /* 靠近手柄的一小段弧加深，作为当前角度标记 */
+  background: conic-gradient(
+    from -16deg,
+    transparent 0deg 4deg,
+    color-mix(in srgb, var(--fx-ink, #16181d) 34%, transparent) 16deg,
+    transparent 28deg 360deg
+  );
+  /* closest-side 让 100% 正好等于半径，挖出的才是环带而不是整块扇形 */
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - var(--fx-hrp-ringw, 32px)), #000 calc(100% - var(--fx-hrp-ringw, 32px)));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - var(--fx-hrp-ringw, 32px)), #000 calc(100% - var(--fx-hrp-ringw, 32px)));
+}
+.fx-hrp__handle[data-v-9c32dd54] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--fx-hrp-handle, 18px);
+  height: var(--fx-hrp-handle, 18px);
+  padding: 0;
+  border: 2px solid var(--fx-line, #d9dce1);
+  border-radius: 50%;
+  background: var(--fx-surface, #fff);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  cursor: grab;
+  transform: translate(-50%, -50%) translateY(calc(-1 * var(--fx-hrp-band, 64px)));
+}
+.fx-hrp__handle[data-v-9c32dd54]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-hrp__preview[data-v-9c32dd54],
+  .fx-hrp__dial[data-v-9c32dd54] {
+    transition: none;
+}
+.fx-hrp.is-dragging .fx-hrp__preview[data-v-9c32dd54] {
+    transform: none;
+}
+}
+
+.demo[data-v-4c6d7a02] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.demo__tip[data-v-4c6d7a02] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

@@ -1,0 +1,99 @@
+
+.fx-ev[data-v-eab90dfe] {
+  --tick: repeating-linear-gradient(to right, color-mix(in srgb, var(--fx-ink, #16181d) 35%, transparent) 0 2px, transparent 2px 6px);
+  position: relative;
+  width: min(420px, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 4%, var(--fx-surface, #fff));
+  color: var(--fx-ink, #16181d);
+}
+.fx-ev[data-v-eab90dfe]::-webkit-scrollbar { display: none;
+}
+.fx-ev[data-v-eab90dfe]:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: -2px;
+}
+.fx-ev__stage[data-v-eab90dfe] { position: sticky; top: 0; height: 100%;
+}
+.fx-ev__axis[data-v-eab90dfe] {
+  position: absolute; top: 8%; bottom: 8%; left: 50%; width: 1px;
+  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--fx-ink, #16181d) 16%, transparent) 0 4px, transparent 4px 9px);
+}
+/* 内部结构标记：强调色细环加十字刻度线，只在爆炸中段显形 */
+.fx-ev__inner[data-v-eab90dfe] {
+  position: absolute; top: 50%; left: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px;
+  border: 1px solid color-mix(in srgb, var(--fx-accent, #e5482d) 75%, transparent);
+  border-radius: 50%; opacity: 0;
+}
+.fx-ev__inner[data-v-eab90dfe]::before, .fx-ev__inner[data-v-eab90dfe]::after {
+  content: ''; position: absolute;
+  background: repeating-linear-gradient(to right, color-mix(in srgb, var(--fx-accent, #e5482d) 55%, transparent) 0 5px, transparent 5px 10px);
+}
+.fx-ev__inner[data-v-eab90dfe]::before {
+  top: -9px; bottom: -9px; left: 50%; width: 1px;
+  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--fx-accent, #e5482d) 55%, transparent) 0 5px, transparent 5px 10px);
+}
+.fx-ev__inner[data-v-eab90dfe]::after { top: 50%; left: -9px; right: -9px; height: 1px;
+}
+.fx-ev__part[data-v-eab90dfe] {
+  position: absolute; top: 50%; left: 50%; box-sizing: border-box;
+  background: var(--fx-surface, #fff);
+  border: 1.5px solid color-mix(in srgb, var(--fx-ink, #16181d) 72%, var(--fx-surface, #fff));
+}
+.fx-ev__part--hood[data-v-eab90dfe] { border-radius: 12px 12px 5px 5px;
+}
+.fx-ev__part--hood[data-v-eab90dfe]::after { content: ''; position: absolute; top: 3px; left: 12px; right: 12px; height: 4px; background: var(--tick);
+}
+.fx-ev__part--lens[data-v-eab90dfe] {
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fx-ink, #16181d) 16%, var(--fx-surface, #fff)) 0 32%, var(--fx-surface, #fff) 64%);
+}
+.fx-ev__part--lens[data-v-eab90dfe]::before {
+  content: ''; position: absolute; inset: 4px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 42%, transparent);
+}
+/* 镜筒保持半透明线条轮廓，内缘画一圈对焦刻度 */
+.fx-ev__part--barrel[data-v-eab90dfe] {
+  border-radius: 7px;
+  border-color: color-mix(in srgb, var(--fx-ink, #16181d) 55%, var(--fx-surface, #fff));
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 6%, var(--fx-surface, #fff));
+}
+.fx-ev__part--barrel[data-v-eab90dfe]::after {
+  content: ''; position: absolute; bottom: 4px; left: 9px; right: 9px; height: 5px;
+  border-top: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 22%, transparent); background: var(--tick);
+}
+.fx-ev__part--sensor[data-v-eab90dfe] {
+  border-radius: 5px; background: color-mix(in srgb, var(--fx-ink, #16181d) 9%, var(--fx-surface, #fff));
+}
+.fx-ev__part--sensor[data-v-eab90dfe]::before {
+  content: ''; position: absolute; inset: auto 9px 3px; height: 4px;
+  background: repeating-linear-gradient(to right, color-mix(in srgb, var(--fx-ink, #16181d) 45%, transparent) 0 3px, transparent 3px 8px);
+}
+.fx-ev__part--rear[data-v-eab90dfe] { border-radius: 5px 5px 12px 12px;
+}
+.fx-ev__part--rear[data-v-eab90dfe]::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 32px; height: 10px; margin: -5px 0 0 -16px;
+  border: 1px dashed color-mix(in srgb, var(--fx-ink, #16181d) 40%, transparent); border-radius: 50%;
+}
+.fx-ev__track[data-v-eab90dfe] { width: 1px;
+}
+
+.demo[data-v-296a2b9e] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(420px, 100%);
+}
+.demo__title[data-v-296a2b9e] {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fx-ink, #16181d);
+}
+.demo__hint[data-v-296a2b9e] {
+  margin: 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
