@@ -1,0 +1,112 @@
+
+.fx-bcg[data-v-5089fd3f] {
+  width: 100%;
+  max-width: 100%;
+}
+.fx-bcg__plot[data-v-5089fd3f] {
+  position: relative;
+  display: flex;
+  height: 150px;
+  padding-top: 22px;
+  background: var(--fx-surface, #fff);
+  border-bottom: 2px solid var(--fx-line, #d9dce1);
+}
+.fx-bcg__grid[data-v-5089fd3f] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--fx-line, #d9dce1);
+  opacity: 0.55;
+}
+.fx-bcg__empty[data-v-5089fd3f] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}
+.fx-bcg__slot[data-v-5089fd3f] {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.fx-bcg__bar[data-v-5089fd3f] {
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  right: 18%;
+  background: var(--fx-accent, #e5482d);
+  border-radius: 5px 5px 0 0;
+}
+.fx-bcg__num[data-v-5089fd3f] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fx-ink, #16181d);
+}
+.fx-bcg__labels[data-v-5089fd3f] {
+  display: flex;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--fx-ink, #16181d);
+}
+.fx-bcg__labels span[data-v-5089fd3f] {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-bcg__bar[data-v-5089fd3f],
+  .fx-bcg__num[data-v-5089fd3f] {
+    transition: none;
+}
+}
+
+.demo[data-v-94a0e4f0] {
+  display: grid;
+  gap: 10px;
+  width: min(320px, 100%);
+}
+.demo__head[data-v-94a0e4f0] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.demo__title[data-v-94a0e4f0] {
+  font-size: 15px;
+  color: var(--fx-ink, #16181d);
+}
+.demo__tabs[data-v-94a0e4f0] {
+  display: flex;
+  gap: 6px;
+}
+.demo__tabs button[data-v-94a0e4f0] {
+  padding: 5px 10px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 999px;
+  background: var(--fx-surface, #fff);
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition-property: background-color, color, border-color;
+  transition-duration: 0.2s;
+}
+.demo__tabs button.is-on[data-v-94a0e4f0] {
+  background: var(--fx-accent, #e5482d);
+  border-color: var(--fx-accent, #e5482d);
+  color: var(--fx-surface, #fff);
+}
+.demo__tabs button[data-v-94a0e4f0]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}

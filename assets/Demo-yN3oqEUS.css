@@ -1,0 +1,124 @@
+
+/* 注册转盘角度后，吸附阶段才能用 CSS 过渡补间 --fx-dial-a，惯性阶段由 rAF 直接写值 */
+@property --fx-dial-a { syntax: '<angle>'; inherits: true; initial-value: 0deg;
+}
+@property --fx-dial-dist { syntax: '<length>'; inherits: false; initial-value: 0px;
+}
+.fx-dial[data-v-0582fec8] { position: relative; width: calc(var(--fx-dial-r) * 2 + 44px); height: calc(var(--fx-dial-r) * 2 + 44px);
+}
+.fx-dial__wheel[data-v-0582fec8] { position: absolute; inset: 0; transform: rotate(var(--fx-dial-a));
+}
+.fx-dial__pad[data-v-0582fec8] { position: absolute; inset: 0; border: 0; border-radius: 50%; padding: 0; background: none; cursor: pointer;
+}
+.fx-dial__ring[data-v-0582fec8] {
+  position: absolute; left: 50%; top: 50%; width: calc(var(--fx-dial-r) * 2); height: calc(var(--fx-dial-r) * 2);
+  margin: calc(var(--fx-dial-r) * -1); border: 1px solid color-mix(in srgb, var(--fx-ink) 22%, transparent);
+  border-radius: 50%; pointer-events: none; transform: scale(0); opacity: 0;
+  transition-property: transform, opacity; transition-duration: 220ms; transition-timing-function: ease-in;
+}
+.fx-dial--open .fx-dial__ring[data-v-0582fec8] {
+  transform: scale(1); opacity: 1; transition-duration: 260ms; transition-timing-function: cubic-bezier(0.22,1,0.36,1);
+}
+.fx-dial__item[data-v-0582fec8] {
+  position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: 0; padding: 0; background: none; cursor: pointer; opacity: 0;
+  /* 先按自身角度站到圆环上，再反向抵消自身角度与转盘旋转，图标始终正立 */
+  transform: rotate(var(--fx-dial-ia)) translateY(calc(-1 * var(--fx-dial-dist))) rotate(calc(-1 * var(--fx-dial-ia))) rotate(calc(-1 * var(--fx-dial-a)));
+  transition-property: --fx-dial-dist, opacity; transition-duration: 220ms; transition-timing-function: ease-in;
+  transition-delay: calc(var(--fx-dial-d) * 30ms);
+}
+.fx-dial--open .fx-dial__item[data-v-0582fec8] {
+  --fx-dial-dist: var(--fx-dial-r); opacity: 1;
+  transition-duration: 260ms; transition-timing-function: cubic-bezier(0.22,1,0.36,1);
+}
+.fx-dial__glyph[data-v-0582fec8] {
+  position: absolute; left: 50%; top: 50%; width: var(--fx-dial-g); height: var(--fx-dial-g); border-radius: 50%;
+  color: color-mix(in srgb, var(--fx-ink) 65%, transparent); transform: translate(-50%, -50%);
+  transition-property: background-color, color, transform; transition-duration: 180ms; transition-timing-function: ease-out;
+}
+.fx-dial__item.is-on .fx-dial__glyph[data-v-0582fec8] {
+  background: var(--fx-accent, #e5482d); color: var(--fx-ink, #16181d); transform: translate(-50%, -50%) scale(1.15);
+}
+.fx-dial__glyph[data-v-0582fec8] { display: grid; place-items: center;
+}
+.fx-dial__glyph svg[data-v-0582fec8] { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.fx-dial__center[data-v-0582fec8] {
+  position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; z-index: 2;
+  border: 0; border-radius: 50%; background: var(--fx-accent, #e5482d); color: var(--fx-ink, #16181d);
+  cursor: pointer; box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
+}
+.fx-dial__plus[data-v-0582fec8] { position: absolute; inset: 0;
+}
+.fx-dial__plus[data-v-0582fec8]::before, .fx-dial__plus[data-v-0582fec8]::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; margin: -1px 0 0 -9px;
+  border-radius: 1px; background: currentColor;
+  transition-property: transform; transition-duration: 220ms; transition-timing-function: ease-in;
+}
+.fx-dial__plus[data-v-0582fec8]::before { transform: rotate(0deg);
+}
+.fx-dial__plus[data-v-0582fec8]::after { transform: rotate(90deg);
+}
+.fx-dial--open .fx-dial__plus[data-v-0582fec8]::before { transform: rotate(45deg);
+}
+.fx-dial--open .fx-dial__plus[data-v-0582fec8]::after { transform: rotate(135deg);
+}
+.fx-dial--open .fx-dial__plus[data-v-0582fec8]::before, .fx-dial--open .fx-dial__plus[data-v-0582fec8]::after {
+  transition-duration: 260ms; transition-timing-function: cubic-bezier(0.22,1,0.36,1);
+}
+.fx-dial__center[data-v-0582fec8]:focus-visible, .fx-dial__pad[data-v-0582fec8]:focus-visible, .fx-dial__item[data-v-0582fec8]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 3px;
+}
+.fx-dial__pad[data-v-0582fec8]:disabled, .fx-dial__item[data-v-0582fec8]:disabled { pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-dial__ring[data-v-0582fec8], .fx-dial__item[data-v-0582fec8], .fx-dial__glyph[data-v-0582fec8], .fx-dial__plus[data-v-0582fec8]::before, .fx-dial__plus[data-v-0582fec8]::after { transition: none;
+}
+}
+
+.demo[data-v-f0f0b7ab] {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(100%, 320px);
+}
+.mail[data-v-f0f0b7ab] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--fx-ink) 4%, var(--fx-surface));
+  color: var(--fx-ink, #16181d);
+}
+.mail__dot[data-v-f0f0b7ab] {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fx-accent, #e5482d);
+}
+.mail__text[data-v-f0f0b7ab] {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+.mail__text strong[data-v-f0f0b7ab] {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mail__text em[data-v-f0f0b7ab] {
+  font-style: normal;
+  color: color-mix(in srgb, var(--fx-ink) 60%, transparent);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.hint[data-v-f0f0b7ab] {
+  margin: 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fx-ink) 65%, transparent);
+}
