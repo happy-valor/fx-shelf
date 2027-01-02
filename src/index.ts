@@ -92,6 +92,7 @@ export { default as PasswordReveal } from './effects/password-reveal/PasswordRev
 export { default as PopoverOrigin } from './effects/popover-origin/PopoverOrigin.vue'
 export { default as ProgressSteps } from './effects/progress-steps/ProgressSteps.vue'
 export { default as RadialHamburgerMenu } from './effects/hamburger-overlay/RadialHamburgerMenu.vue'
+export { default as RadialShatter } from './effects/radial-shatter/RadialShatter.vue'
 export { default as RadioSlideCard } from './effects/radio-slide/RadioSlideCard.vue'
 export { default as RangeBubbleSlider } from './effects/range-bubble/RangeBubbleSlider.vue'
 export { default as RingLoader } from './effects/ring-loader/RingLoader.vue'
