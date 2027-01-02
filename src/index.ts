@@ -14,6 +14,7 @@ export { default as BreadcrumbCollapse } from './effects/breadcrumb-collapse/Bre
 export { default as BrutalButton } from './effects/brutal-button/BrutalButton.vue'
 export { default as CalendarRangeSlide } from './effects/calendar-range-slide/CalendarRangeSlide.vue'
 export { default as CanvasPanGrid } from './effects/canvas-pan-grid/CanvasPanGrid.vue'
+export { default as CascadeSelect } from './effects/cascade-select/CascadeSelect.vue'
 export { default as CharCounterRing } from './effects/char-counter/CharCounterRing.vue'
 export { default as ChatStream } from './effects/chat-stream/ChatStream.vue'
 export { default as CheckboxTick } from './effects/checkbox-tick/CheckboxTick.vue'

@@ -1,0 +1,57 @@
+{
+  "slug": "cascade-select",
+  "name": "CascadeSelect",
+  "title": "级联选择器",
+  "category": "表单",
+  "trigger": "click",
+  "summary": "点击输入框展开级联面板，选完一层右侧滑出下一层，选完末层三列一起收起并回填完整路径。",
+  "props": [
+    {
+      "name": "options",
+      "type": "CascadeOption[]",
+      "default": "[]",
+      "desc": "级联选项数据，每项含 label、value、children"
+    },
+    {
+      "name": "modelValue",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "当前已选完整路径"
+    },
+    {
+      "name": "separator",
+      "type": "string",
+      "default": " / ",
+      "desc": "输入框中完整路径的分隔符"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"请选择\"",
+      "desc": "未选择时输入框里的占位提示"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "220",
+      "desc": "列展开、切换和收起的基础时长，单位 ms"
+    },
+    {
+      "name": "columnWidth",
+      "type": "number",
+      "default": "160",
+      "desc": "每列宽度，单位 px，窄屏时按可用空间压缩"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "Cascader（级联选择器）",
+    "prompt": "Cascader：点击输入框展开面板，高度0到240px，220ms cubic-bezier(.2,.8,.2,1)；选一层后下一列160px宽滑入，位移12px淡入；选末层后三列左移16px淡出收高，180ms ease-in，路径141ms淡入回填。减弱动态直接落终态；窄屏列宽压到120px，位移不超16px。"
+  }
+}
