@@ -1,0 +1,25 @@
+
+.fx-pp[data-v-0d081748] { position: relative; width: 100%; height: 100%;
+}
+.fx-pp__cv[data-v-0d081748] {
+  display: block; width: 100%; height: 100%;
+  border-radius: 12px; background: var(--fx-surface, #fff);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.1);
+}
+.fx-pp__probe[data-v-0d081748] { position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none;
+}
+
+.demo[data-v-3bdbd81f] {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.portrait[data-v-3bdbd81f] {
+  width: min(320px, 100%);
+  height: 268px;
+}
+.hint[data-v-3bdbd81f] {
+  margin: 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
