@@ -1,0 +1,45 @@
+{
+  "slug": "fab-morph-label",
+  "name": "FabMorphLabel",
+  "title": "伸展新建按钮",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击圆形悬浮按钮后横向拉长成药丸形，图标滑到左端，右侧淡入文字标签；再点收回成圆。",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "新建",
+      "desc": "展开后显示的文字标签"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "56",
+      "desc": "圆形按钮直径和药丸高度，单位 px"
+    },
+    {
+      "name": "expandedWidth",
+      "type": "number",
+      "default": "160",
+      "desc": "展开成药丸形后的总宽度，单位 px"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "320",
+      "desc": "一次展开或收回的总动画时长，单位 ms"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "Expandable FAB（可展开悬浮按钮）",
+    "prompt": "新建悬浮按钮用 Expandable FAB：点击后56px圆扩到160px药丸，图标滑到左内边距，标签延迟112ms淡入并左移12px；展开320ms，cubic-bezier(0.2,0.8,0.2,1)。再点收回，延迟112ms，208ms回到圆，标签112ms淡出。减弱动态时直接切换；不要加缩放、旋转或阴影弹跳。"
+  }
+}
