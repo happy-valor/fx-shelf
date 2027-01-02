@@ -1,0 +1,51 @@
+{
+  "slug": "dial-fab",
+  "name": "DialFab",
+  "title": "旋转指盘",
+  "category": "按钮",
+  "trigger": "click",
+  "summary": "点击圆形按钮后展开成五格转盘，点击外圈会带惯性转动并吸附到顶部选中项。",
+  "props": [
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "120",
+      "desc": "外圈半径，决定转盘大小和图标间距。"
+    },
+    {
+      "name": "items",
+      "type": "string[]",
+      "default": "['回复','转发','归档','标记','删除']",
+      "desc": "外圈图标数量与无障碍名称，数量建议 3 到 8。"
+    },
+    {
+      "name": "impulse",
+      "type": "number",
+      "default": "260",
+      "desc": "点击外圈空白段一次施加的初始角速度，单位度/秒。"
+    },
+    {
+      "name": "friction",
+      "type": "number",
+      "default": "0.94",
+      "desc": "惯性衰减系数，越大转盘转得越久，范围建议 0.80 到 0.98。"
+    },
+    {
+      "name": "modelValue",
+      "type": "number",
+      "default": "0",
+      "desc": "当前选中图标索引，支持 v-model。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "Radial Menu（径向菜单）",
+    "prompt": "圆形操作按钮用 Radial Menu：点击中心展开 5 格转盘，图标从中心移到 120px 半径，260ms cubic-bezier(0.22,1,0.36,1)，依次错开 30ms；点外圈空白让转盘加 260°/s 角速度，按 0.94 每帧衰减，低于 12°/s 后吸附到最近槽位，先越过头最多 6°，再 180ms 回正，停稳后选中顶部项。减弱动态直接落位；惯性封顶 650°/s，图标 3～8 个，半径不小于 90px。"
+  }
+}

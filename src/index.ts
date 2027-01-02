@@ -28,6 +28,7 @@ export { default as CursorGradient } from './effects/cursor-gradient/CursorGradi
 export { default as CursorTrail } from './effects/cursor-trail/CursorTrail.vue'
 export { default as CustomCursor } from './effects/custom-cursor/CustomCursor.vue'
 export { default as DeleteButton } from './effects/delete-button/DeleteButton.vue'
+export { default as DialFab } from './effects/dial-fab/DialFab.vue'
 export { default as DockMagnify } from './effects/dock-magnify/DockMagnify.vue'
 export { default as DonutSegments } from './effects/donut-segments/DonutSegments.vue'
 export { default as DotConnect } from './effects/dot-connect/DotConnect.vue'
