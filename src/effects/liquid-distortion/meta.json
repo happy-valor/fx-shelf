@@ -1,0 +1,45 @@
+{
+  "slug": "liquid-distortion",
+  "name": "LiquidDistortion",
+  "title": "液态扭曲",
+  "category": "图片",
+  "trigger": "move",
+  "summary": "指针在图片上移动时，画面沿轨迹被推开成水波，并拖出流动反光，停下或离开后波纹扩散回弹归位。",
+  "props": [
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "90",
+      "desc": "单个波纹的影响半径，单位 px"
+    },
+    {
+      "name": "strength",
+      "type": "number",
+      "default": "18",
+      "desc": "切片被推开的最大距离，单位 px"
+    },
+    {
+      "name": "trail",
+      "type": "number",
+      "default": "6",
+      "desc": "保留的拖尾扰动源数量，越大越黏"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "520",
+      "desc": "单个波纹从生成到消散的毫秒数"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "Liquid Distortion（液态扭曲）",
+    "prompt": "图片卡片用 Liquid Distortion：指针移动时切成 24 片，保留 6 个扰动源，每个 520ms 从 90px 扩到 144px，切片沿速度方向最多推开 18px、垂直 0.35 倍，反光随指针拉长；停下后波纹消散，离开后 420ms 弹性曲线回弹归位。减弱动态时切片不位移，只留 0.08 反光；位移别超 18px，反光别过亮。"
+  }
+}
