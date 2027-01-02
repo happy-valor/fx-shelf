@@ -1,0 +1,45 @@
+{
+  "slug": "exploded-view",
+  "name": "ExplodedView",
+  "title": "爆炸视图",
+  "category": "图片",
+  "trigger": "scroll",
+  "summary": "向下滚动时，CSS 绘制的产品图沿中轴逐级散开成悬浮零件，向上滚动再反向装回。",
+  "props": [
+    {
+      "name": "parts",
+      "type": "number",
+      "default": "5",
+      "desc": "零件层数，建议 3 到 7；奇数时中心零件保持中轴，偶数时中心两层对称让位。"
+    },
+    {
+      "name": "explodeDistance",
+      "type": "number",
+      "default": "120",
+      "desc": "最大爆炸位移，单位 px；数值越大，拆解越夸张，零件间距越清楚。"
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "0.18",
+      "desc": "逐级延迟，范围 0 到 0.35；0 表示所有零件同时散开，越大越像说明书逐层展开。"
+    },
+    {
+      "name": "scrollRange",
+      "type": "number",
+      "default": "1.8",
+      "desc": "滚动行程倍数，范围 1.2 到 3；越大需要滚越远才完成拆解，手感越慢。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "Exploded View（爆炸视图）",
+    "prompt": "产品图（镜头结构）用 Exploded View：向下滚动时 5 层零件沿中轴散开，外端先动、每层错开 0.18 进度，最大位移 120px，左右交替偏移 6px；滚动行程 1.8 倍后完全散开，向上滚反向装回。位移用三次曲线，快速滚动每帧靠近目标 12%。减弱动态时取消阻尼和横向偏移，阴影固定，位移线性跟随；零件 3–7，错层不超过 0.35。"
+  }
+}
