@@ -1,0 +1,51 @@
+{
+  "slug": "edge-dock-fab",
+  "name": "EdgeDockFab",
+  "title": "靠边吸附按钮",
+  "category": "按钮",
+  "trigger": "drag",
+  "summary": "拖动圆形悬浮按钮，经过的图标让开，松手后它滑到最近屏幕边半藏，点击又完整浮出。",
+  "props": [
+    {
+      "name": "diameter",
+      "type": "number",
+      "default": "56",
+      "desc": "悬浮按钮直径，单位 px"
+    },
+    {
+      "name": "dockGap",
+      "type": "number",
+      "default": "18",
+      "desc": "点击浮出时按钮边缘距画布边的距离，单位 px"
+    },
+    {
+      "name": "avoidRadius",
+      "type": "number",
+      "default": "72",
+      "desc": "按钮经过其他图标时触发让开的感应半径，单位 px"
+    },
+    {
+      "name": "avoidOffset",
+      "type": "number",
+      "default": "10",
+      "desc": "其他图标被让开的最大位移，单位 px"
+    },
+    {
+      "name": "snapDuration",
+      "type": "number",
+      "default": "420",
+      "desc": "松手后吸附到屏幕边的动画时长，单位 ms"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "Edge Docking（边缘吸附）",
+    "prompt": "圆形悬浮按钮用 Edge Docking：拖动 56px 按钮时，72px 内图标让开最多 10px；松手按速度或最近距离中心贴边半藏，420ms cubic-bezier(0.22,1,0.36,1)；点击浮出边缘距边 18px，260ms ease-out。减弱动态直接切换；让开不超 10px，缩放只到 1.06。"
+  }
+}

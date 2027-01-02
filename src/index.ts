@@ -37,6 +37,7 @@ export { default as DownloadButton } from './effects/download-button/DownloadBut
 export { default as DragReorder } from './effects/drag-reorder/DragReorder.vue'
 export { default as DragSelectList } from './effects/drag-select-list/DragSelectList.vue'
 export { default as DuotoneImage } from './effects/duotone-image/DuotoneImage.vue'
+export { default as EdgeDockFab } from './effects/edge-dock-fab/EdgeDockFab.vue'
 export { default as ExpandCard } from './effects/expand-card/ExpandCard.vue'
 export { default as ExplodedView } from './effects/exploded-view/ExplodedView.vue'
 export { default as FabMenu } from './effects/fab-menu/FabMenu.vue'
