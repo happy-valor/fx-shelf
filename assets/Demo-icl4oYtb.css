@@ -1,0 +1,151 @@
+
+.fx-toast[data-v-36e88970] {
+  --fx-edge: 16px;
+  position: fixed;
+  top: 0;
+  z-index: 50;
+  width: min(360px, 100vw);
+  height: 100%;
+  pointer-events: none;
+}
+.fx-toast.is-right[data-v-36e88970] {
+  right: 0;
+  --fx-from-x: calc(100% + var(--fx-edge));
+}
+.fx-toast.is-left[data-v-36e88970] {
+  left: 0;
+  --fx-from-x: calc(-100% - var(--fx-edge));
+}
+.fx-toast__slot[data-v-36e88970] {
+  position: absolute;
+  left: var(--fx-edge);
+  right: var(--fx-edge);
+  /* 补位和退场用同一曲线，进入的滑行动画在卡片层，互不覆盖 */
+  transition: transform var(--fx-toast-dur, 320ms) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fx-toast.is-top .fx-toast__slot[data-v-36e88970] {
+  top: var(--fx-edge);
+}
+.fx-toast.is-bottom .fx-toast__slot[data-v-36e88970] {
+  bottom: var(--fx-edge);
+}
+.fx-toast__card[data-v-36e88970] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+  pointer-events: auto;
+}
+.fx-toast__card.is-in[data-v-36e88970] {
+  animation: fx-toast-slide-in-36e88970 var(--fx-toast-dur, 320ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.fx-toast__card.is-out[data-v-36e88970] {
+  animation: fx-toast-slide-out-36e88970 var(--fx-toast-dur, 320ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.fx-toast__title[data-v-36e88970] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.fx-toast__close[data-v-36e88970] {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fx-ink, #16181d);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.fx-toast__close[data-v-36e88970]:hover {
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 8%, transparent);
+}
+.fx-toast__close[data-v-36e88970]:focus-visible,
+.fx-toast__close[data-v-36e88970]:active {
+  color: var(--fx-accent, #e5482d);
+}
+.fx-toast__close[data-v-36e88970]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+@keyframes fx-toast-slide-in-36e88970 {
+from {
+    transform: translateX(var(--fx-from-x, 100%));
+    opacity: 0;
+}
+to {
+    transform: translateX(0);
+    opacity: 1;
+}
+}
+@keyframes fx-toast-slide-out-36e88970 {
+from {
+    transform: translateX(0);
+    opacity: 1;
+}
+to {
+    transform: translateX(var(--fx-from-x, 100%));
+    opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-toast__slot[data-v-36e88970] {
+    transition: none;
+}
+.fx-toast__card.is-in[data-v-36e88970],
+  .fx-toast__card.is-out[data-v-36e88970] {
+    animation-name: fx-toast-fade-36e88970;
+}
+}
+@keyframes fx-toast-fade-36e88970 {
+from {
+    opacity: 0;
+}
+to {
+    opacity: 1;
+}
+}
+
+.demo[data-v-72ba6da6] {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.demo > button[data-v-72ba6da6] {
+  padding: 16px 34px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.demo > button[data-v-72ba6da6]:hover {
+  transform: translateY(-1px);
+}
+.demo > button[data-v-72ba6da6]:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.demo > button[data-v-72ba6da6]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}

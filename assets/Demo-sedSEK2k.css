@@ -1,0 +1,92 @@
+
+.fx-heat[data-v-e1d1fac6] {
+  display: inline-block;
+}
+.fx-heat__grid[data-v-e1d1fac6] {
+  display: grid;
+}
+.fx-heat__cell[data-v-e1d1fac6] {
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 3px;
+  animation: fx-heat-in-e1d1fac6 180ms ease-out backwards;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease-out;
+}
+@keyframes fx-heat-in-e1d1fac6 {
+from {
+    opacity: 0;
+    transform: scale(0.82);
+}
+to {
+    opacity: 1;
+    transform: none;
+}
+}
+.fx-heat__label[data-v-e1d1fac6] {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  padding: 2px 6px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 5px;
+  /* 底色调深后再掺一点透明，压在方格上方仍分得清前后 */
+  background-color: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--fx-surface, #fff) 84%, var(--fx-ink, #16181d)) 90%,
+    transparent
+  );
+  color: var(--fx-ink, #16181d);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(0.92);
+  /* 离开时 100ms 收回去，比进入短一点 */
+  transition:
+    opacity 100ms ease-out,
+    transform 100ms ease-out;
+}
+/* 第一行往上浮标签会超出容器，改放到格子下方 */
+.fx-heat__cell--below .fx-heat__label[data-v-e1d1fac6] {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+/* 触屏没有悬停，保持静态热力格 */
+@media (hover: hover) {
+.fx-heat__cell[data-v-e1d1fac6]:hover {
+    z-index: 2;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.32);
+    transform: translateY(-2px) scale(var(--fx-hs, 1.35));
+}
+.fx-heat__cell:hover .fx-heat__label[data-v-e1d1fac6] {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    transition-duration: 120ms;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-heat__cell[data-v-e1d1fac6] {
+    animation: none;
+    transition-property: background-color;
+}
+.fx-heat__label[data-v-e1d1fac6] {
+    transition: none;
+}
+}
+
+.demo[data-v-8a4176c4] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.cap[data-v-8a4176c4] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

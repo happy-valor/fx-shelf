@@ -1,0 +1,50 @@
+
+.fx-underline[data-v-4be4ff0c] {
+  position: relative;
+  display: inline-block;
+  /* 强制单行，下划线才能和文字同宽；长文案由外层换行或省略 */
+  white-space: nowrap;
+  color: var(--fx-ink, #16181d);
+  text-decoration: none;
+}
+.fx-underline__bar[data-v-4be4ff0c] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(0.2em - var(--fx-ul-offset, 3px));
+  height: var(--fx-ul-thickness, 2px);
+  background: var(--fx-accent, #e5482d);
+  /* 隐藏态贴着左端而不是整条透明，进入动画从左侧生长 */
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+.fx-underline__bar.is-ink[data-v-4be4ff0c] {
+  background: var(--fx-ink, #16181d);
+}
+.fx-underline[data-v-4be4ff0c]:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--fx-accent, #e5482d) 55%, transparent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-underline__bar[data-v-4be4ff0c] {
+    transition: none;
+}
+}
+
+.demo[data-v-c7a640e3] {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0;
+  max-width: min(560px, 100%);
+  text-align: center;
+  line-height: 1.5;
+}
+.demo__note[data-v-c7a640e3] {
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 68%, var(--fx-surface, #fff));
+  font-size: 15px;
+}
+.demo__link[data-v-c7a640e3] {
+  font-size: 34px;
+  font-weight: 600;
+}

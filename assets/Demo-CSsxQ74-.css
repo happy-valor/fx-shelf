@@ -1,0 +1,142 @@
+
+.fx-search[data-v-45684140] {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.fx-search__box[data-v-45684140] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-left: 44px;
+  box-sizing: border-box;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  transition-property: width, border-radius, background-color, border-color;
+  transition-duration: var(--close, 306ms);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fx-search--open .fx-search__box[data-v-45684140] {
+  border-radius: 12px;
+  background: var(--fx-surface, #fff);
+  cursor: default;
+  transition-duration: var(--open, 360ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-search--open.fx-search--focus .fx-search__box[data-v-45684140] {
+  border-color: var(--fx-accent, #e5482d);
+}
+.fx-search__box[data-v-45684140]:has(.fx-search__icon:disabled) {
+  cursor: not-allowed;
+}
+.fx-search__icon[data-v-45684140] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.fx-search__icon[data-v-45684140]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+.fx-search__lens[data-v-45684140] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1.5px solid var(--fx-ink, #16181d);
+  border-radius: 50%;
+}
+.fx-search__handle[data-v-45684140] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 1.5px;
+  margin: 4px 0 0 4px;
+  border-radius: 1px;
+  background: var(--fx-ink, #16181d);
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+.fx-search__icon:disabled .fx-search__lens[data-v-45684140] {
+  border-color: var(--fx-line, #d9dce1);
+}
+.fx-search__icon:disabled .fx-search__handle[data-v-45684140] {
+  background: var(--fx-line, #d9dce1);
+}
+.fx-search__input[data-v-45684140] {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  cursor: inherit;
+  opacity: 0;
+  transform: translateX(12px);
+  transition-property: opacity, transform;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}
+.fx-search--open .fx-search__input[data-v-45684140] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 220ms;
+  transition-delay: 80ms;
+}
+/* 焦点由外框变色表示，里面不再套一个方框 */
+.fx-search__input[data-v-45684140]:focus-visible {
+  outline: none;
+}
+.fx-search__input[data-v-45684140]::placeholder {
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-search__box[data-v-45684140],
+  .fx-search__input[data-v-45684140] {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+}
+}
+
+.demo[data-v-31d94374] {
+  display: grid;
+  place-items: center;
+  width: min(100%, 340px);
+}
+.demo__bar[data-v-31d94374] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 14px;
+  background: var(--fx-surface, #fff);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+}
+.demo__title[data-v-31d94374] {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fx-ink, #16181d);
+  white-space: nowrap;
+}
+.demo__search[data-v-31d94374] {
+  flex: 1;
+  min-width: 0;
+}

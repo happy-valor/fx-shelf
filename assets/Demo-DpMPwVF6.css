@@ -1,0 +1,100 @@
+
+.fx-ns[data-v-0578e482] {
+  position: relative;
+  width: 100%;
+  height: var(--h0, 0px);
+  transition: height var(--dur, 320ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-ns[data-v-0578e482]:hover {
+  height: var(--h1);
+}
+.fx-ns__card[data-v-0578e482] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 64px;
+  padding: 0 14px 0 16px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  transform: translateY(var(--y0, 0px));
+  transition:
+    transform var(--dur, 320ms) cubic-bezier(0.22, 1, 0.36, 1) var(--d-out, 0ms),
+    box-shadow var(--dur, 320ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* 堆叠时最上面那张离眼睛最近，阴影重一档 */
+.fx-ns__card[data-v-0578e482]:first-child {
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.12);
+}
+.fx-ns:hover .fx-ns__card[data-v-0578e482] {
+  transform: translateY(var(--y1, 0px));
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  transition-delay: var(--d-in, 0ms);
+}
+.fx-ns__bar[data-v-0578e482] {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  transition: opacity 120ms ease-out;
+  background: var(--fx-accent, #e5482d);
+}
+/* 堆着时只有最上面那张露出色条，底下的漏出来像脏点 */
+.fx-ns:not(:hover) .fx-ns__card:not(:first-child) .fx-ns__bar[data-v-0578e482] {
+  opacity: 0;
+}
+.fx-ns__card.is-read .fx-ns__bar[data-v-0578e482] {
+  background: var(--fx-line, #d9dce1);
+}
+.fx-ns__title[data-v-0578e482] {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fx-ink, #16181d);
+}
+.fx-ns__sum[data-v-0578e482] {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 62%, transparent);
+}
+.fx-ns__more[data-v-0578e482] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 24px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 5%, transparent);
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 62%, transparent);
+  transform: translateY(var(--y0, 0px));
+  transition: transform var(--dur, 320ms) cubic-bezier(0.22, 1, 0.36, 1) var(--d-out, 0ms);
+}
+.fx-ns:hover .fx-ns__more[data-v-0578e482] {
+  transform: translateY(var(--y1, 0px));
+  transition-delay: var(--d-in, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-ns[data-v-0578e482],
+  .fx-ns__card[data-v-0578e482],
+  .fx-ns__more[data-v-0578e482] {
+    transition-duration: 120ms !important;
+    transition-delay: 0ms !important;
+}
+}
+
+.demo[data-v-9a6f012c] {
+  width: min(320px, 100%);
+}

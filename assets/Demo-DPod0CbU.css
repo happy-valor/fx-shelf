@@ -1,0 +1,141 @@
+
+.fx-navshrink[data-v-f169664f] {
+  --fxns-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: var(--fxns-exp, 64px);
+  padding: 16px 24px;
+  /* 高度变化过程中裁掉多出的内边距，文字靠 flex 始终垂直居中 */
+  overflow: hidden;
+  background: var(--fx-surface, #fff);
+  border-bottom: 1px solid var(--fx-line, #d9dce1);
+  transition:
+    height var(--fxns-dur, 280ms) var(--fxns-ease),
+    padding var(--fxns-dur, 280ms) var(--fxns-ease);
+}
+.fx-navshrink.is-compact[data-v-f169664f] {
+  height: var(--fxns-cmp, 44px);
+  padding: 8px 16px;
+}
+.fx-navshrink__brand[data-v-f169664f] {
+  flex: none;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fx-ink, #16181d);
+  transition: font-size var(--fxns-dur, 280ms) var(--fxns-ease);
+}
+.fx-navshrink.is-compact .fx-navshrink__brand[data-v-f169664f] {
+  font-size: 15px;
+}
+.fx-navshrink__links[data-v-f169664f] {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+  /* 窄屏下链接不换行，在导航条内部横向滚动 */
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  transition: gap var(--fxns-dur, 280ms) var(--fxns-ease);
+}
+.fx-navshrink__links[data-v-f169664f]::-webkit-scrollbar {
+  display: none;
+}
+.fx-navshrink.is-compact .fx-navshrink__links[data-v-f169664f] {
+  gap: 12px;
+}
+.fx-navshrink__links[data-v-f169664f] a {
+  flex: none;
+  font-size: 15px;
+  line-height: 1.2;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: var(--fx-ink, #16181d);
+  text-decoration: none;
+  transition:
+    font-size var(--fxns-dur, 280ms) var(--fxns-ease),
+    padding var(--fxns-dur, 280ms) var(--fxns-ease),
+    background-color var(--fxns-dur, 280ms) var(--fxns-ease);
+}
+.fx-navshrink.is-compact .fx-navshrink__links[data-v-f169664f] a {
+  font-size: 13px;
+  padding: 6px 12px;
+}
+.fx-navshrink__links[data-v-f169664f] a:hover {
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 7%, transparent);
+}
+.fx-navshrink__links[data-v-f169664f] a:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 2px;
+}
+/* 窄屏先收紧字号与间距，让品牌加三个链接全部可见；横向滚动只作兜底，不然末项会被卡片边缘切掉 */
+@media (max-width: 420px) {
+.fx-navshrink[data-v-f169664f] {
+    padding: 12px 12px;
+    gap: 8px;
+}
+.fx-navshrink__brand[data-v-f169664f] {
+    font-size: 16px;
+}
+.fx-navshrink__links[data-v-f169664f] {
+    gap: 10px;
+}
+.fx-navshrink__links[data-v-f169664f] a {
+    font-size: 13px;
+    padding: 8px 10px;
+}
+.fx-navshrink.is-compact[data-v-f169664f] {
+    padding: 6px 10px;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-navshrink[data-v-f169664f],
+  .fx-navshrink__brand[data-v-f169664f],
+  .fx-navshrink__links[data-v-f169664f],
+  .fx-navshrink__links[data-v-f169664f] a {
+    transition: none;
+}
+}
+
+.demo[data-v-57d658a3] {
+  /* 加宽到舒展态导航全宽能放下，末项不被切 */
+  width: min(368px, 100%);
+  height: 272px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 5%, var(--fx-surface, #fff));
+  scrollbar-width: none;
+}
+.demo[data-v-57d658a3]::-webkit-scrollbar {
+  display: none;
+}
+.demo__tip[data-v-57d658a3] {
+  margin: 14px 16px 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}
+.demo__body[data-v-57d658a3] {
+  padding: 16px;
+}
+.demo__heading[data-v-57d658a3] {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fx-ink, #16181d);
+}
+.demo__line[data-v-57d658a3] {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+}

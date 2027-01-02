@@ -1,0 +1,119 @@
+
+/* min-width:0 逐层传下去：4 列月历的固有宽度会把网格撑破，靠它把 1fr 轨压回可用宽 */
+.fx-crs[data-v-1d7b46a7] { position: relative; width: 100%; min-width: 0; color: var(--fx-ink, #16181d);
+}
+/* 箭头分居标题两侧（整行两端），不压住月份标题 */
+.fx-crs__nav[data-v-1d7b46a7] { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; pointer-events: none;
+}
+.fx-crs__arrow[data-v-1d7b46a7] {
+  pointer-events: auto;
+  width: 28px; height: 28px; display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--fx-line, #d9dce1); border-radius: 8px;
+  background: var(--fx-surface, #fff); cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.fx-crs__arrow svg[data-v-1d7b46a7] {
+  width: 15px; height: 15px; fill: none;
+  /* 描边用文字色：--fx-line 太淡，图标看不见 */
+  stroke: var(--fx-ink, #16181d); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.fx-crs__arrow[data-v-1d7b46a7]:hover { background: color-mix(in oklab, var(--fx-ink, #16181d) 8%, var(--fx-surface, #fff));
+}
+.fx-crs__arrow[data-v-1d7b46a7]:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px;
+}
+.fx-crs__window[data-v-1d7b46a7] { overflow: hidden; min-width: 0;
+}
+/* 4 列无间隙、窗口宽 = 2 列：静止时 translateX(-25%) 露中间两列，换月位移正好一列宽；
+   月份左右各留 9px，两个月的数字才不会连成一行 */
+.fx-crs__strip[data-v-1d7b46a7] {
+  width: 200%; display: grid; grid-template-columns: repeat(4, 1fr);
+  transform: translateX(-25%);
+}
+.fx-crs--moved .fx-crs__strip--fwd[data-v-1d7b46a7] { animation: fx-crs-fwd-1d7b46a7 var(--fx-crs-slide, 360ms) var(--fx-crs-ease, ease) both;
+}
+.fx-crs--moved .fx-crs__strip--back[data-v-1d7b46a7] { animation: fx-crs-back-1d7b46a7 var(--fx-crs-slide, 360ms) var(--fx-crs-ease, ease) both;
+}
+@keyframes fx-crs-fwd-1d7b46a7 {
+from { transform: translateX(0);
+}
+to { transform: translateX(-25%);
+}
+}
+@keyframes fx-crs-back-1d7b46a7 {
+from { transform: translateX(-50%);
+}
+to { transform: translateX(-25%);
+}
+}
+.fx-crs__title[data-v-1d7b46a7] { margin: 0 0 5px; font-size: 14px; font-weight: 600; text-align: center;
+}
+/* 可见的右列是第 3 列，标题让开右侧箭头 */
+.fx-crs__month:nth-child(3) .fx-crs__title[data-v-1d7b46a7] { padding-right: 30px;
+}
+.fx-crs--moved .fx-crs__title[data-v-1d7b46a7] { animation: fx-crs-title-1d7b46a7 var(--fx-crs-slide, 360ms) var(--fx-crs-ease, ease) both;
+}
+@keyframes fx-crs-title-1d7b46a7 {
+from { opacity: 0; transform: translateX(10px);
+}
+to { opacity: 1; transform: none;
+}
+}
+.fx-crs__week[data-v-1d7b46a7], .fx-crs__grid[data-v-1d7b46a7] { display: grid; grid-template-columns: repeat(7, 1fr);
+}
+.fx-crs__week[data-v-1d7b46a7] { margin-bottom: 3px;
+}
+.fx-crs__week span[data-v-1d7b46a7] { font-size: 11px; text-align: center; color: color-mix(in oklab, var(--fx-ink, #16181d) 60%, transparent);
+}
+.fx-crs__month[data-v-1d7b46a7] { min-width: 0; padding-inline: 9px;
+}
+.fx-crs__cell[data-v-1d7b46a7] {
+  position: relative; min-width: 0; aspect-ratio: 1; padding: 1px; border: 0;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.fx-crs__cell--dim[data-v-1d7b46a7] { cursor: default;
+}
+.fx-crs__dot[data-v-1d7b46a7] {
+  position: relative; z-index: 1; display: grid; place-items: center;
+  width: 100%; height: 100%; border-radius: 7px; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.fx-crs__cell--dim .fx-crs__dot[data-v-1d7b46a7] { color: color-mix(in oklab, var(--fx-ink, #16181d) 30%, transparent);
+}
+/* 高亮带铺满整格宽：相邻格的带首尾相接，跨月、换月时都连续 */
+.fx-crs__band[data-v-1d7b46a7] {
+  position: absolute; inset: 22% 1px;
+  background: color-mix(in oklab, var(--fx-accent, #e5482d) 22%, transparent);
+  animation: fx-crs-fill-1d7b46a7 var(--fx-crs-fill, 240ms) var(--fx-crs-ease, ease) both;
+  animation-delay: calc(var(--fx-crs-i, 0) * var(--fx-crs-stagger, 16ms));
+}
+@keyframes fx-crs-fill-1d7b46a7 {
+from { opacity: 0;
+}
+to { opacity: 1;
+}
+}
+/* 起点格只向右延伸、终点格只向左延伸，带子不伸出胶囊圆弧 */
+.fx-crs__band--head[data-v-1d7b46a7] { inset: 22% 1px 22% 50%;
+}
+.fx-crs__band--tail[data-v-1d7b46a7] { inset: 22% 50% 22% 1px;
+}
+.fx-crs__cell--cap .fx-crs__dot[data-v-1d7b46a7] { background: var(--fx-accent, #e5482d); color: var(--fx-surface, #fff); font-weight: 600;
+}
+.fx-crs__cell[data-v-1d7b46a7]:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: -2px; border-radius: 7px;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-crs__strip[data-v-1d7b46a7], .fx-crs__title[data-v-1d7b46a7], .fx-crs__band[data-v-1d7b46a7] { animation: none;
+}
+}
+
+.demo[data-v-2ab222ba] {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(330px, 100%);
+  min-width: 0;
+}
+.demo__tip[data-v-2ab222ba] {
+  margin: 0;
+  font-size: 12px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 65%, transparent);
+}

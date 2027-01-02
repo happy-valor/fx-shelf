@@ -1,0 +1,131 @@
+
+.fx-dl[data-v-c44be264] {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 13px 22px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 10px;
+  background: var(--fx-surface, #fff);
+  color: var(--fx-ink, #16181d);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.fx-dl.is-idle[data-v-c44be264]:hover {
+  background: color-mix(in oklab, var(--fx-ink, #16181d) 8%, var(--fx-surface, #fff));
+  border-color: color-mix(in oklab, var(--fx-ink, #16181d) 30%, var(--fx-line, #d9dce1));
+}
+.fx-dl[data-v-c44be264]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 3px;
+}
+.fx-dl__icon[data-v-c44be264] { flex: none; width: 24px; height: 24px; overflow: visible;
+}
+.fx-dl__icon path[data-v-c44be264] { fill: none; stroke: var(--fx-ink, #16181d); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.fx-dl__arrow[data-v-c44be264] { transform: translateY(0); transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.is-idle:hover .fx-dl__arrow[data-v-c44be264] { transform: translateY(2px);
+}
+.is-windup .fx-dl__arrow[data-v-c44be264] { transform: translateY(-4px); transition: transform 0.12s ease-out;
+}
+/* 蓄力停在 -4，此处落 10：箭尖原位 y=9，加 6 正好停在托盘横线（y=15）中央 */
+.is-drop .fx-dl__arrow[data-v-c44be264] { transform: translateY(6px); transition: transform 0.26s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.is-loading .fx-dl__arrow[data-v-c44be264],
+.is-done .fx-dl__arrow[data-v-c44be264] { transform: translateY(6px); opacity: 0;
+}
+.is-reset .fx-dl__arrow[data-v-c44be264] { animation: fx-dl-arrow-back-c44be264 0.22s ease-in both;
+}
+@keyframes fx-dl-arrow-back-c44be264 {
+from { transform: translateY(-6px); opacity: 0;
+}
+to { transform: translateY(0); opacity: 1;
+}
+}
+.is-loading .fx-dl__tray[data-v-c44be264] { animation: fx-dl-squish-c44be264 0.18s ease-in-out;
+}
+@keyframes fx-dl-squish-c44be264 {
+0%, 100% { transform: translateY(0);
+}
+40% { transform: translateY(2px);
+}
+}
+.fx-dl__tray[data-v-c44be264] { transition: opacity 0.15s ease;
+}
+.is-done .fx-dl__tray[data-v-c44be264] { opacity: 0;
+} /* 对勾要自己占满图标，托盘还在会叠成一团 */
+.fx-dl__trayline[data-v-c44be264] { transition: stroke-width 0.18s ease-in-out;
+}
+.is-loading .fx-dl__trayline[data-v-c44be264] { stroke-width: 3;
+}
+.fx-dl__fill[data-v-c44be264] { fill: var(--fx-accent, #e5482d); transform: scaleX(0); transform-box: fill-box; transform-origin: left center;
+}
+.is-loading .fx-dl__fill[data-v-c44be264] { transform: scaleX(1); transition: transform var(--fill-dur, 1.2s) linear;
+}
+.fx-dl__check[data-v-c44be264] { fill: none; stroke: var(--fx-accent, #e5482d); stroke-width: 2.5; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 0.18s ease-in;
+}
+/* pathLength=100 把整条对勾归一，dashoffset 100→0 即先短边后长边；收回沿原路径回到 100 */
+.is-done .fx-dl__check[data-v-c44be264] { stroke-dashoffset: 0; transition-duration: 0.22s; transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-dl__labelbox[data-v-c44be264] { position: relative; min-width: 3em; height: 1.3em; text-align: center;
+}
+.fx-dl__txt[data-v-c44be264] { position: absolute; inset: 0; white-space: nowrap; opacity: 0; transition: opacity 0.12s;
+}
+.fx-dl__txt.is-on[data-v-c44be264] { opacity: 1;
+}
+.fx-dl.is-narrow .fx-dl__labelbox[data-v-c44be264] { display: none;
+}
+/* 隐藏文字后放大图标：托盘横线占 viewBox 的 14/24，84px 下进度槽约 49px，不低于 48px */
+.fx-dl.is-narrow .fx-dl__icon[data-v-c44be264] { width: 84px; height: 84px;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-dl[data-v-c44be264],
+  .fx-dl__arrow[data-v-c44be264],
+  .fx-dl__trayline[data-v-c44be264],
+  .fx-dl__fill[data-v-c44be264],
+  .fx-dl__check[data-v-c44be264],
+  .fx-dl__txt[data-v-c44be264] { transition: none;
+}
+.is-loading .fx-dl__tray[data-v-c44be264],
+  .is-reset .fx-dl__arrow[data-v-c44be264] { animation: none;
+}
+.is-reset .fx-dl__arrow[data-v-c44be264] { opacity: 1;
+}
+}
+
+.fx-dl-demo[data-v-5669fc7e] {
+  display: grid;
+  place-items: center;
+  width: min(340px, 100%);
+}
+.fx-dl-demo__card[data-v-5669fc7e] {
+  width: 100%;
+  padding: 18px;
+  border: 1px solid var(--fx-line, #d9dce1);
+  border-radius: 14px;
+  background: var(--fx-surface, #fff);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.08);
+  color: var(--fx-ink, #16181d);
+}
+.fx-dl-demo__head[data-v-5669fc7e] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fx-dl-demo__name[data-v-5669fc7e] {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.fx-dl-demo__meta[data-v-5669fc7e] {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: color-mix(in oklab, var(--fx-ink, #16181d) 60%, transparent);
+}

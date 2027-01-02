@@ -1,0 +1,66 @@
+
+.fx-sf[data-v-7be36404] {
+  position: relative;
+  display: inline-block;
+  line-height: 1.3;
+  color: var(--fx-ink, #16181d);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.fx-sf--ready[data-v-7be36404] {
+  opacity: 1;
+}
+.fx-sf[data-v-7be36404]:focus-visible {
+  outline: 2px solid var(--fx-accent, #e5482d);
+  outline-offset: 4px;
+}
+.fx-sf__text[data-v-7be36404] {
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  transition: -webkit-text-stroke-color var(--fx-sf-out) cubic-bezier(0.4, 0, 0.2, 1);
+  /* 0.06em 上限防止描边相对小字号过粗、笔画粘连 */
+  -webkit-text-stroke: var(--fx-sf-stroke) color-mix(in srgb, var(--fx-ink, #16181d) 50%, var(--fx-surface, #fff));
+}
+.fx-sf__fill[data-v-7be36404] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: var(--fx-sf-fill-color);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--fx-sf-out) cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* 填满后描边跟着变色，不留一圈灰边 */
+.fx-sf:hover .fx-sf__text[data-v-7be36404],
+.fx-sf:focus-visible .fx-sf__text[data-v-7be36404] {
+  -webkit-text-stroke-color: var(--fx-sf-fill-color);
+}
+.fx-sf:hover .fx-sf__fill[data-v-7be36404],
+.fx-sf:focus-visible .fx-sf__fill[data-v-7be36404] {
+  clip-path: inset(0 0 0 0);
+  transition-duration: var(--fx-sf-in);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-sf[data-v-7be36404],
+  .fx-sf__fill[data-v-7be36404] {
+    transition: none;
+}
+}
+
+.demo[data-v-ea6f4158] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.title[data-v-ea6f4158] {
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.hint[data-v-ea6f4158] {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+}

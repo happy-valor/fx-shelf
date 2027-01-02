@@ -1,0 +1,117 @@
+
+.fx-usb[data-v-a77bb985] {
+  --fx-usb-ease: cubic-bezier(0.2, 0, 0, 1);
+  position: relative; width: 100%; max-width: 100%;
+  padding-bottom: 64px; /* 给撤销条留位，独立使用时也不压住最后一行 */
+}
+.fx-usb__list[data-v-a77bb985] { position: relative;
+}
+.fx-usb__row[data-v-a77bb985] {
+  position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 48px; overflow: hidden;
+  transition: height var(--fx-usb-dur) var(--fx-usb-ease), transform var(--fx-usb-dur) var(--fx-usb-ease);
+}
+.fx-usb__row.is-dead[data-v-a77bb985] { height: 0;
+}
+.fx-usb__inner[data-v-a77bb985] {
+  display: flex; align-items: center; gap: 12px; height: 48px;
+  border-bottom: 1px solid var(--fx-line, #d9dce1); /* 描边在内层，随行收高度被裁掉、随文字淡出 */
+  transition: opacity var(--fx-usb-dur) var(--fx-usb-ease), transform var(--fx-usb-dur) var(--fx-usb-ease);
+}
+.fx-usb__row.is-dead .fx-usb__inner[data-v-a77bb985] { opacity: 0; transform: translateY(-8px);
+}
+.fx-usb__text[data-v-a77bb985] {
+  flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: var(--fx-ink, #16181d);
+}
+.fx-usb__del[data-v-a77bb985] {
+  flex: none; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 14px; cursor: pointer;
+  color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.fx-usb__del[data-v-a77bb985]:hover:not(:disabled) { color: var(--fx-accent, #e5482d); background: color-mix(in srgb, var(--fx-ink, #16181d) 7%, transparent);
+}
+.fx-usb__del[data-v-a77bb985]:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px;
+}
+.fx-usb__del.is-nudge[data-v-a77bb985] { animation: fx-usb-nudge-a77bb985 120ms ease-out;
+}
+@keyframes fx-usb-nudge-a77bb985 {
+50% { transform: translateY(2px);
+}
+}
+.fx-usb__bar[data-v-a77bb985] {
+  position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; width: min(340px, 100%); margin: 0 auto;
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px;
+  border: 1px solid var(--fx-line, #d9dce1); border-radius: 12px; color: var(--fx-ink, #16181d);
+  background: color-mix(in srgb, var(--fx-surface, #fff) 91%, var(--fx-ink, #16181d));
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.16);
+}
+.fx-usb__bar.is-in[data-v-a77bb985] { animation: fx-usb-bar-in-a77bb985 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.fx-usb__bar.is-out-left[data-v-a77bb985] { --fx-usb-out: translateX(-24px);
+}
+.fx-usb__bar.is-out-right[data-v-a77bb985] { --fx-usb-out: translateX(24px);
+}
+.fx-usb__bar.is-out-left[data-v-a77bb985], .fx-usb__bar.is-out-right[data-v-a77bb985] { animation: fx-usb-bar-out-a77bb985 240ms var(--fx-usb-ease) forwards;
+}
+@keyframes fx-usb-bar-in-a77bb985 {
+from { transform: translateY(24px) scale(0.98); opacity: 0;
+}
+}
+@keyframes fx-usb-bar-out-a77bb985 {
+to { transform: var(--fx-usb-out); opacity: 0;
+}
+}
+.fx-usb__msg[data-v-a77bb985] { flex: 1; min-width: 0; font-size: 14px; font-weight: 600;
+}
+.fx-usb__timer[data-v-a77bb985] { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px;
+}
+.fx-usb__dial[data-v-a77bb985] { position: absolute; inset: 0;
+}
+.fx-usb__track[data-v-a77bb985] { fill: none; stroke: var(--fx-line, #d9dce1); stroke-width: 2;
+}
+.fx-usb__prog[data-v-a77bb985] {
+  fill: none; stroke: var(--fx-accent, #e5482d); stroke-width: 2; stroke-dasharray: 75.4; /* 半径 12 一圈的周长 */
+  transform: rotate(-90deg); transform-origin: 14px 14px;
+  animation: fx-usb-ring-a77bb985 var(--fx-usb-win) linear forwards;
+}
+@keyframes fx-usb-ring-a77bb985 {
+to { stroke-dashoffset: 75.4;
+}
+}
+.fx-usb__secs[data-v-a77bb985] { position: relative; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--fx-ink, #16181d);
+}
+.fx-usb__undo[data-v-a77bb985] {
+  flex: none; padding: 6px 14px; border: 1px solid var(--fx-line, #d9dce1); border-radius: 8px; cursor: pointer;
+  background: var(--fx-surface, #fff); color: var(--fx-ink, #16181d); font: inherit; font-size: 14px; font-weight: 600;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.fx-usb__undo[data-v-a77bb985]:hover { color: var(--fx-accent, #e5482d); border-color: var(--fx-accent, #e5482d);
+}
+.fx-usb__undo[data-v-a77bb985]:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+.fx-usb__row[data-v-a77bb985], .fx-usb__inner[data-v-a77bb985] { transition: none;
+}
+.fx-usb__row.is-dead .fx-usb__inner[data-v-a77bb985] { transform: none;
+}
+.fx-usb__del.is-nudge[data-v-a77bb985] { animation: none;
+}
+  /* 撤销条只留淡入淡出，左右滑出的方向不再有意义 */
+.fx-usb__bar.is-in[data-v-a77bb985], .fx-usb__bar.is-out-left[data-v-a77bb985], .fx-usb__bar.is-out-right[data-v-a77bb985] { animation-name: fx-usb-fade-a77bb985;
+}
+}
+@keyframes fx-usb-fade-a77bb985 {
+from { opacity: 0;
+}
+}
+
+.demo[data-v-099f0340] {
+  display: grid;
+  justify-items: center;
+  width: min(560px, 100%);
+  padding-top: 64px; /* 组件给撤销条留了 64px 底部空间，顶部补等量，列表在卡片里才视觉居中 */
+}
+.list[data-v-099f0340] {
+  width: min(340px, 100%);
+  font-size: 15px;
+}
