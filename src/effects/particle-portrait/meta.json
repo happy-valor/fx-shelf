@@ -1,0 +1,51 @@
+{
+  "slug": "particle-portrait",
+  "name": "ParticlePortrait",
+  "title": "粒子人像",
+  "category": "图片",
+  "trigger": "move",
+  "summary": "一张由上万小点组成的正面半身人像，指针划过时附近点被吹散并拖出细碎轨迹，离开后弹簧回位聚成脸。",
+  "props": [
+    {
+      "name": "density",
+      "type": "number",
+      "default": "4",
+      "desc": "采样网格步长，越小点越多，人像越细"
+    },
+    {
+      "name": "pointSize",
+      "type": "number",
+      "default": "1.6",
+      "desc": "最亮区域粒子的基础半径"
+    },
+    {
+      "name": "scatterRadius",
+      "type": "number",
+      "default": "48",
+      "desc": "指针吹散粒子的影响半径"
+    },
+    {
+      "name": "scatterStrength",
+      "type": "number",
+      "default": "1",
+      "desc": "指针移动时吹散力度，越大越容易打散"
+    },
+    {
+      "name": "breath",
+      "type": "number",
+      "default": "2",
+      "desc": "静止呼吸浮动幅度，像素"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "Particle Scatter（粒子散射）",
+    "prompt": "人像展示区用 Particle Scatter：上万点成半身像；pointermove 时 48px 内粒子被推开，拖出 120ms 细尾；离开后约 700ms 弹簧聚回，静止 2px 呼吸。减弱动态时推力 0.3、取消呼吸拖尾；点数不超 12000，半径别过大。"
+  }
+}
