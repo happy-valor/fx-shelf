@@ -1,0 +1,45 @@
+{
+  "slug": "ascii-flow",
+  "name": "AsciiFlow",
+  "title": "字符流动",
+  "category": "背景",
+  "trigger": "move",
+  "summary": "整块背景由等宽字符组成，指针经过时附近字符被推开变疏，移开后缓慢平复。",
+  "props": [
+    {
+      "name": "cellSize",
+      "type": "number",
+      "default": "14",
+      "desc": "每个 ASCII 字符格子的像素大小，越小背景越密。"
+    },
+    {
+      "name": "influenceRadius",
+      "type": "number",
+      "default": "120",
+      "desc": "指针影响半径，决定字符被推开的范围。"
+    },
+    {
+      "name": "recoveryDuration",
+      "type": "number",
+      "default": "900",
+      "desc": "指针停下后，字符密度恢复原状所需时间。"
+    },
+    {
+      "name": "ambientSpeed",
+      "type": "number",
+      "default": "1",
+      "desc": "不操作时背景字符密度缓慢流动的速度。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "ASCII Cursor Repulsion（ASCII 光标排斥）",
+    "prompt": "整块背景用 ASCII Cursor Repulsion：14px 等宽字符格中，指针 120px 内字符变疏，拖尾 500ms 内变疏；停下 150ms 后按 easeOutCubic 900ms 恢复，离开 600ms 淡出；空闲以 18s 周期流动。减弱动态保留静态网格；不加缩放、模糊、颜色，密度变化克制在字符集内。"
+  }
+}
