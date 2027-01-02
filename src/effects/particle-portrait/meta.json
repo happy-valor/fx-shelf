@@ -1,0 +1,51 @@
+{
+  "slug": "particle-portrait",
+  "name": "ParticlePortrait",
+  "title": "粒子人像",
+  "category": "图片",
+  "trigger": "move",
+  "summary": "移动指针时人像粒子被吹散并拖出细碎轨迹，离开后粒子缓慢回位重新聚成脸。",
+  "props": [
+    {
+      "name": "particleCount",
+      "type": "number",
+      "default": "12000",
+      "desc": "粒子数量，越大人像越细密；超过 20000 按上限生成。"
+    },
+    {
+      "name": "scatterRadius",
+      "type": "number",
+      "default": "90",
+      "desc": "指针影响半径，单位 CSS px。"
+    },
+    {
+      "name": "scatterStrength",
+      "type": "number",
+      "default": "1",
+      "desc": "吹散力度，0 关闭交互，1 为默认。"
+    },
+    {
+      "name": "breathAmount",
+      "type": "number",
+      "default": "2",
+      "desc": "呼吸浮动幅度，单位 CSS px，0 关闭。"
+    },
+    {
+      "name": "trailLength",
+      "type": "number",
+      "default": "4",
+      "desc": "拖尾保留帧数，0 关闭拖尾。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "Particle Portrait（粒子人像）",
+    "prompt": "人像展示区用 Particle Portrait（粒子人像）：12000 个粒子按蒙版成脸，指针移动进入 90px 半径时按距离线性吹散，带 4 帧拖尾；离开后以刚度 0.08、阻尼 0.82 弹簧回位，静止 2px 呼吸。减弱动态时关拖尾、呼吸减半、弹簧改 0.16/0.72；粒子数上限 20000，散开别盖过脸。"
+  }
+}
