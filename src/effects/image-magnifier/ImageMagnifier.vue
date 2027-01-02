@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
 .fx-mag__dim {
   position: absolute;
   inset: 0;
-  background: var(--fx-ink, #16181d);
+  background: rgb(0 0 0 / 1);
   opacity: 0;
   transition: opacity 0.18s ease-in;
 }
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--fx-line, #d9dce1);
   border-radius: 50%;
   background: var(--fx-surface, #fff);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--fx-ink, #16181d) 18%, transparent);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
   opacity: 0;
   transform: scale(0.85);
   transition: transform 0.18s ease-in, opacity 0.18s ease-in;

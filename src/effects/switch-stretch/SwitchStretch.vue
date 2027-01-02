@@ -54,7 +54,7 @@ function maxW() {
 
 const x = ref(props.modelValue ? TRAVEL : 0)
 const w = ref(REST_W)
-const fw = ref(props.modelValue ? INNER_W : 0)
+const fw = ref(props.modelValue ? TRACK_W : 0)
 const wDur = ref(props.duration)
 const dur = ref(`${props.duration}ms`)
 
@@ -65,7 +65,7 @@ watch(
   (on) => {
     clearTimeout(timer)
     x.value = on ? TRAVEL : 0
-    fw.value = on ? INNER_W : 0
+    fw.value = on ? TRACK_W : 0
     // 禁用或减弱动态时状态直接到位，不播动画
     if (props.disabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       w.value = REST_W
@@ -115,6 +115,9 @@ onBeforeUnmount(() => clearTimeout(timer))
 </template>
 
 <style scoped>
+/* 注册后位移和宽度才能各自过渡，同时让宽度随时按位移封顶，滑块不会伸出轨道 */
+@property --fx-ss-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --fx-ss-w { syntax: '<length>'; inherits: true; initial-value: 56px; }
 .fx-switch {
   position: relative;
   flex: none;
@@ -141,12 +144,12 @@ onBeforeUnmount(() => clearTimeout(timer))
   top: 10px;
   bottom: 10px;
   left: 10px;
-  width: var(--fx-ss-w, 56px);
+  width: min(var(--fx-ss-w, 56px), 140px - var(--fx-ss-x, 0px));
   border-radius: 999px;
   background: var(--fx-surface, #fff);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
   transform: translateX(var(--fx-ss-x, 0px));
-  transition-property: transform, width;
+  transition-property: --fx-ss-x, --fx-ss-w;
   transition-duration: var(--fx-ss-dur, 360ms), var(--fx-ss-wdur, 360ms);
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease-out;
 }

@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
     radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--fx-ink, #16181d) 10%, var(--fx-surface, #fff)) 0 14%, transparent 15%),
     linear-gradient(to top, color-mix(in srgb, var(--fx-line, #d9dce1) 75%, var(--fx-surface, #fff)) 0 30%, transparent 30%);
 }
-.fx-crop__mask { position: absolute; background: var(--fx-ink, #16181d); opacity: var(--mo); }
+.fx-crop__mask { position: absolute; background: rgb(0 0 0 / 1); opacity: var(--mo); }
 .fx-crop__mask, .fx-crop__frame { transition: left var(--dur, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1), top var(--dur, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1), width var(--dur, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1), height var(--dur, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1); }
 .fx-crop__frame { position: absolute; box-sizing: border-box; border: 1px solid var(--fx-accent, #e5482d); cursor: move; touch-action: none; }
 .fx-crop__frame:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px; }

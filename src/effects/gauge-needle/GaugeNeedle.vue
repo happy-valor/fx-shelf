@@ -182,7 +182,7 @@ defineExpose({ next })
 .fx-gauge__num {
   position: absolute;
   left: 0;
-  top: 62%;
+  top: 75%; /* 指针尾巴在 71% 处结束，读数放它下面 */
   width: 100%;
   text-align: center;
   font-size: 30px;

@@ -90,22 +90,22 @@ const contentStyle = computed(() => ({
   display: flex;
   flex-direction: column;
   justify-content: center;
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--fx-ink, #16181d) 8%, transparent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
 .fx-drawer.is-open .fx-drawer__content {
   opacity: 0.92;
-  box-shadow: 0 18px 44px color-mix(in srgb, var(--fx-ink, #16181d) 26%, transparent);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.26);
 }
-/* 遮罩在主内容层里面，跟着内容一起后退，颜色取文字色 */
+/* 遮罩在主内容层里面，跟着内容一起后退；用黑色，深色主题下才是压暗而不是发白 */
 .fx-drawer__scrim {
   position: absolute;
   inset: 0;
-  background: var(--fx-ink, #16181d);
+  background: rgb(0 0 0 / 1);
   opacity: 0;
   pointer-events: none;
 }
 .fx-drawer.is-open .fx-drawer__scrim {
-  opacity: 0.18;
+  opacity: 0.45;
   pointer-events: auto;
   cursor: pointer;
 }
@@ -125,7 +125,7 @@ const contentStyle = computed(() => ({
 }
 .fx-drawer.is-open .fx-drawer__panel {
   transform: translateX(0);
-  box-shadow: 10px 0 30px color-mix(in srgb, var(--fx-ink, #16181d) 16%, transparent);
+  box-shadow: 10px 0 30px rgb(0 0 0 / 0.2);
 }
 .fx-drawer__handle {
   position: absolute;
@@ -142,7 +142,7 @@ const contentStyle = computed(() => ({
   border: 1px solid var(--fx-line, #d9dce1);
   border-left: 0;
   border-radius: 0 12px 12px 0;
-  box-shadow: 4px 0 14px color-mix(in srgb, var(--fx-ink, #16181d) 10%, transparent);
+  box-shadow: 4px 0 14px rgb(0 0 0 / 0.1);
   color: var(--fx-ink, #16181d);
   font: inherit;
   cursor: pointer;

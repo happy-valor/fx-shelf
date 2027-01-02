@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
 .fx-like:active { transform: scale(0.97); }
 .fx-like:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 3px; }
 
-/* 心形：外层线条色剪影 + 内层底色剪影挖空出轮廓 + 强调色从尖端升起填充 */
+/* 心形：外层文字色剪影 + 内层底色剪影挖空出轮廓 + 强调色从尖端升起填充 */
 .fx-like__heart {
   position: relative;
   flex: none;
@@ -183,7 +183,7 @@ onBeforeUnmount(() => {
 }
 .fx-like__ring, .fx-like__core, .fx-like__fill { position: absolute; inset: 0; }
 .fx-like__ring {
-  background: var(--fx-line, #d9dce1);
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 60%, var(--fx-surface, #fff));
   clip-path: path('M12 20.5 C4.8 14.8 1.5 10.8 1.5 7 C1.5 4 3.8 1.5 6.5 1.5 C8.8 1.5 11 3 12 5 C13 3 15.2 1.5 17.5 1.5 C20.2 1.5 22.5 4 22.5 7 C22.5 10.8 19.2 14.8 12 20.5 Z');
   transition: background-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

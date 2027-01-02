@@ -129,9 +129,8 @@ onBeforeUnmount(() => {
 .fx-skeleton__row {
   position: relative;
   height: 14px;
-  border: 1px solid var(--fx-line, #d9dce1);
   border-radius: 7px;
-  background: var(--fx-surface, #fff);
+  background: color-mix(in srgb, var(--fx-ink, #16181d) 12%, var(--fx-surface, #fff));
   overflow: hidden;
 }
 /* 外层只管匀速位移，透明度淡入淡出走里层，两套缓动互不干扰 */
@@ -155,7 +154,7 @@ onBeforeUnmount(() => {
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--fx-ink, #16181d) 14%, var(--fx-surface, #fff)) 50%,
+    color-mix(in srgb, var(--fx-ink, #16181d) 30%, var(--fx-surface, #fff)) 50%,
     transparent
   );
   animation: fx-skeleton-glow var(--fx-skel-cycle) ease-in-out var(--fx-skel-delay) infinite backwards;

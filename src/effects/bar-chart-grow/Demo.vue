@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import BarChartGrow from './BarChartGrow.vue'
 
 const ranges = [
-  { name: '7天', labels: ['周一', '周二', '周三', '周四', '周五', '周六'], values: [12, 18, 9, 24, 16, 21] },
+  { name: '7天', labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'], values: [12, 18, 9, 24, 16, 21, 14] },
   { name: '30天', labels: ['第1周', '第2周', '第3周', '第4周'], values: [580, 640, 710, 690] },
   { name: '90天', labels: ['7月', '8月', '9月', '10月', '11月', '12月'], values: [1500, 2100, 1800, 2400, 1900, 2300] },
 ]

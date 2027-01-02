@@ -18,6 +18,14 @@ const props = withDefaults(
 )
 const emit = defineEmits<{ (e: 'update:modelValue', index: number): void; (e: 'select', index: number): void }>()
 
+// 回复、转发、归档、标记、删除，多于五项时循环使用
+const ICONS = [
+  'M9 6 4 11l5 5M4 11h9a7 7 0 0 1 7 7',
+  'M15 6l5 5-5 5M20 11h-9a7 7 0 0 0-7 7',
+  'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
+  'M6 21V4h12l-3 4 3 4H6',
+  'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
+]
 const open = ref(false)
 const index = ref(props.modelValue)
 const wheel = ref<HTMLDivElement>()
@@ -161,13 +169,13 @@ onBeforeUnmount(stop)
         :key="i"
         type="button"
         class="fx-dial__item"
-        :class="[`fx-dial__i${i % 5}`, { 'is-on': i === index }]"
+        :class="{ 'is-on': i === index }"
         :style="{ '--fx-dial-ia': `${i * step}deg`, '--fx-dial-d': i }"
         :aria-label="label"
         :disabled="!open"
         @click="onItem(i)"
       >
-        <span class="fx-dial__glyph" aria-hidden="true"></span>
+        <span class="fx-dial__glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path :d="ICONS[i % 5]" /></svg></span>
       </button>
     </div>
     <button
@@ -216,20 +224,10 @@ onBeforeUnmount(stop)
   transition-property: background-color, color, transform; transition-duration: 180ms; transition-timing-function: ease-out;
 }
 .fx-dial__item.is-on .fx-dial__glyph {
-  background: var(--fx-accent, #e5482d); color: var(--fx-ink, #16181d); transform: translate(-50%, -50%) scale(1.35);
+  background: var(--fx-accent, #e5482d); color: var(--fx-ink, #16181d); transform: translate(-50%, -50%) scale(1.15);
 }
-.fx-dial__glyph::before, .fx-dial__glyph::after { content: ''; position: absolute; }
-/* 五个图标全部用几何标记绘制，不依赖图片和字体 */
-.fx-dial__i0 .fx-dial__glyph::before { left: 56%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-top: 2px solid; border-right: 2px solid; border-radius: 1px; transform: rotate(-135deg); }
-.fx-dial__i0 .fx-dial__glyph::after { top: 50%; left: 58%; width: 9px; height: 2px; margin-top: -1px; background: currentColor; }
-.fx-dial__i1 .fx-dial__glyph::before { left: 44%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-top: 2px solid; border-right: 2px solid; border-radius: 1px; transform: rotate(45deg); }
-.fx-dial__i1 .fx-dial__glyph::after { top: 50%; right: 58%; width: 9px; height: 2px; margin-top: -1px; background: currentColor; }
-.fx-dial__i2 .fx-dial__glyph::before { left: 50%; top: calc(50% + 3px); width: 14px; height: 11px; margin-left: -7px; border: 2px solid; border-radius: 0 0 2px 2px; }
-.fx-dial__i2 .fx-dial__glyph::after { left: 50%; top: calc(50% - 9px); width: 18px; height: 3px; margin-left: -9px; border-radius: 1px; background: currentColor; }
-.fx-dial__i3 .fx-dial__glyph::before { left: calc(50% - 6px); top: 50%; width: 2px; height: 17px; margin-top: -8px; background: currentColor; }
-.fx-dial__i3 .fx-dial__glyph::after { left: calc(50% - 5px); top: calc(50% - 5px); width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 9px solid currentColor; }
-.fx-dial__i4 .fx-dial__glyph::before { left: 50%; top: calc(50% + 4px); width: 12px; height: 11px; margin-left: -6px; border: 2px solid; border-top: 0; border-radius: 0 0 2px 2px; }
-.fx-dial__i4 .fx-dial__glyph::after { left: 50%; top: calc(50% - 8px); width: 18px; height: 2px; margin-left: -9px; background: currentColor; }
+.fx-dial__glyph { display: grid; place-items: center; }
+.fx-dial__glyph svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fx-dial__center {
   position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; z-index: 2;
   border: 0; border-radius: 50%; background: var(--fx-accent, #e5482d); color: var(--fx-ink, #16181d);

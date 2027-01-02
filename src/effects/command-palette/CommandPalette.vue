@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
 }
 .fx-cp__overlay {
   position: absolute; inset: 0; z-index: 1; opacity: 0;
-  background: color-mix(in srgb, var(--fx-ink, #16181d) 28%, transparent);
+  background: rgb(0 0 0 / 0.45);
   transition: opacity 0.18s ease-in;
 }
 .fx-cp--open .fx-cp__overlay { opacity: 1; transition: opacity 0.18s ease-out; }

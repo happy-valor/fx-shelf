@@ -47,7 +47,9 @@ const commands = [
   color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
 }
 /* 入口按搜索框的体量放大，撑满导航右侧 */
-.demo :deep(.fx-cp) { flex: none; width: 190px; height: auto; }
+/* 定位让给外层卡片，遮罩才盖得住整张卡，而不是只盖住按钮那一条 */
+.demo :deep(.fx-cp) { position: static; flex: none; width: 190px; height: auto; }
+.demo :deep(.fx-cp__overlay) { border-radius: 11px; }
 .demo :deep(.fx-cp__entry) { width: 100%; justify-content: flex-start; }
 .demo__doc {
   display: flex;

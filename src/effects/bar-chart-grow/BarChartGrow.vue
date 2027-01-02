@@ -35,6 +35,10 @@ function valuesOf(i: number): number[] {
   const src = props.datasets[i] ?? []
   return slots.value.map((j) => Math.max(0, src[j] ?? 0))
 }
+// 这一组没有的柱位收成 0 宽，剩下的柱子铺满
+function presence(i: number): number[] {
+  return slots.value.map((j) => (j < (props.datasets[i]?.length ?? 0) ? 1 : 0))
+}
 function scaleOf(vals: number[]): number {
   if (props.maxValue > 0) return props.maxValue
   return Math.max(1, ...vals)
@@ -65,7 +69,7 @@ function animate(to: number[], staggered: boolean) {
   const from = shown.value
   const fromScale = shownScale.value
   const fromA = shownAlpha.value
-  const toA = to.map((v) => (v > 0 ? 1 : 0))
+  const toA = presence(index.value)
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || props.duration <= 0) {
     shown.value = to
     shownAlpha.value = toA
@@ -113,7 +117,10 @@ function show(i: number) {
 }
 
 watch(() => props.datasets, () => animate(valuesOf(index.value), false))
-onMounted(() => animate(valuesOf(index.value), true))
+onMounted(() => {
+  shownAlpha.value = presence(index.value)
+  animate(valuesOf(index.value), true)
+})
 onBeforeUnmount(() => cancelAnimationFrame(raf))
 
 defineExpose({ show })
@@ -124,13 +131,13 @@ defineExpose({ show })
     <div class="fx-bcg__plot">
       <i v-for="q in 3" :key="q" class="fx-bcg__grid" :style="{ top: `${q * 25}%` }" aria-hidden="true" />
       <span v-if="empty" class="fx-bcg__empty">暂无数据</span>
-      <div v-for="i in slots" :key="i" class="fx-bcg__slot" aria-hidden="true">
-        <span class="fx-bcg__bar" :style="{ height: `${pct(i)}%`, opacity: shownAlpha[i] ?? 0 }" />
+      <div v-for="i in slots" :key="i" class="fx-bcg__slot" :style="{ flexGrow: shownAlpha[i] ?? 0, opacity: shownAlpha[i] ?? 0 }" aria-hidden="true">
+        <span class="fx-bcg__bar" :style="{ height: `${pct(i)}%` }" />
         <span class="fx-bcg__num" :style="{ bottom: `calc(${pct(i)}% + 5px)` }">{{ fmt(shown[i] ?? 0) }}</span>
       </div>
     </div>
     <div class="fx-bcg__labels" aria-hidden="true">
-      <span v-for="i in slots" :key="i">{{ labels[i] ?? '' }}</span>
+      <span v-for="i in slots" :key="i" :style="{ flexGrow: shownAlpha[i] ?? 0, opacity: shownAlpha[i] ?? 0 }">{{ labels[i] ?? '' }}</span>
     </div>
   </div>
 </template>
@@ -166,7 +173,7 @@ defineExpose({ show })
 }
 .fx-bcg__slot {
   position: relative;
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
 }
 .fx-bcg__bar {
@@ -194,7 +201,10 @@ defineExpose({ show })
   color: var(--fx-ink, #16181d);
 }
 .fx-bcg__labels span {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
   text-align: center;
 }
 @media (prefers-reduced-motion: reduce) {

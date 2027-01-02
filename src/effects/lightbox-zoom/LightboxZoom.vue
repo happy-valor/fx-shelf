@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
 .fx-lbz__thumb:hover .fx-lbz__pic { border-color: color-mix(in srgb, var(--fx-accent, #e5482d) 45%, var(--fx-line, #d9dce1)); }
 .fx-lbz__tag { position: absolute; left: 12%; bottom: 12%; width: 26%; height: 14%; border-radius: 4px; background: color-mix(in srgb, var(--fx-accent, #e5482d) 92%, var(--fx-ink, #16181d)); }
 .fx-lbz__hint { font-size: 12px; color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent); }
-.fx-lbz__backdrop { position: absolute; inset: 0; z-index: 1; border-radius: 12px; background: color-mix(in srgb, var(--fx-ink, #16181d) 82%, var(--fx-surface, #fff)); transition-property: opacity; transition-timing-function: ease-out; }
+.fx-lbz__backdrop { position: absolute; inset: 0; z-index: 1; border-radius: 12px; background: rgb(0 0 0 / 1); transition-property: opacity; transition-timing-function: ease-out; }
 .fx-lbz__zoom { position: absolute; z-index: 2; box-sizing: border-box; transform-origin: top left; will-change: transform; }
 .fx-lbz__pic--full { width: 100%; height: 100%; box-shadow: 0 12px 32px rgb(0 0 0 / 0.28); }
 .fx-lbz__close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--fx-line, #d9dce1); border-radius: 8px; background: var(--fx-surface, #fff); color: var(--fx-ink, #16181d); cursor: pointer; transform: scale(0.8); opacity: 0; transition-property: transform, opacity; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
