@@ -1,0 +1,51 @@
+{
+  "slug": "spiral-gallery",
+  "name": "SpiralGallery",
+  "title": "螺旋画廊",
+  "category": "图片",
+  "trigger": "scroll",
+  "summary": "滚动时十几张 CSS 小图沿螺旋带绕中心转动，正对视线的图最大最清晰，两侧图后退、侧转、缩小，停下后带惯性并轻微回弹吸附。",
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": "12",
+      "desc": "卡片数量，建议 8 到 16；数量决定相邻卡片的角度差。"
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "180",
+      "desc": "螺旋带半径，单位 px；越大侧边卡片后退越明显。"
+    },
+    {
+      "name": "pitch",
+      "type": "number",
+      "default": "18",
+      "desc": "相邻卡片沿 Y 轴的螺旋错开距离，单位 px；越大螺旋感越强。"
+    },
+    {
+      "name": "sensitivity",
+      "type": "number",
+      "default": "1",
+      "desc": "滚动到旋转角度的灵敏度；0.5 更慢，2 更快。"
+    },
+    {
+      "name": "snap",
+      "type": "boolean",
+      "default": "true",
+      "desc": "停止滚动后是否吸附到最近卡片。"
+    }
+  ],
+  "source": {
+    "title": "选题清单",
+    "url": "",
+    "license": ""
+  },
+  "author": "qwen",
+  "added": "2027-01-02",
+  "vibe": {
+    "term": "3D Carousel（3D 轮播）",
+    "prompt": "图片卡片用 3D Carousel：滚轮或触摸滚动时，12 张卡片沿半径 180px、Y 轴错开 18px 的螺旋带绕中心转动，正对卡片最大（scale 1），侧边最低 0.4 并后退、侧转、淡出；停止后以 0.94 衰减，480ms 带约 5% 过冲吸附到最近卡片。减弱动态时取消惯性和过冲，直接吸附；半径和错开按容器收窄，模糊不超过 3px。"
+  }
+}
