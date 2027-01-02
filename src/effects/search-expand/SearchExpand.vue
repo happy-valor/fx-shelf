@@ -229,6 +229,10 @@ onBeforeUnmount(() => {
   transition-duration: 220ms;
   transition-delay: 80ms;
 }
+/* 焦点由外框变色表示，里面不再套一个方框 */
+.fx-search__input:focus-visible {
+  outline: none;
+}
 .fx-search__input::placeholder {
   color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
 }

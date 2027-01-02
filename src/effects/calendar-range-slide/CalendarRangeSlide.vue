@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 
+// 透传的 data-fx-target 落在某一天上：整块的正中间是两个月之间的空隙，点了没反应
+defineOptions({ inheritAttrs: false })
+
 const props = withDefaults(
   defineProps<{
     /** 换月时月份横向滑入滑出的时长，单位毫秒 */
@@ -113,6 +116,7 @@ onBeforeUnmount(() => clearTimeout(slideTimer))
               v-for="(day, i) in daysOf(b)"
               :key="i"
               type="button"
+              v-bind="k === 1 && !day.dim && day.num === 12 ? $attrs : {}"
               class="fx-crs__cell"
               :class="{ 'fx-crs__cell--dim': day.dim, 'fx-crs__cell--cap': !day.dim && (day.iso === start || day.iso === end) }"
               :tabindex="day.dim || k === 0 || k === 3 ? -1 : 0"
@@ -157,7 +161,7 @@ onBeforeUnmount(() => clearTimeout(slideTimer))
 .fx-crs__arrow:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px; }
 .fx-crs__window { overflow: hidden; min-width: 0; }
 /* 4 列无间隙、窗口宽 = 2 列：静止时 translateX(-25%) 露中间两列，换月位移正好一列宽；
-   月份之间共用格子间隙，高亮带跨月才不断开 */
+   月份左右各留 9px，两个月的数字才不会连成一行 */
 .fx-crs__strip {
   width: 200%; display: grid; grid-template-columns: repeat(4, 1fr);
   transform: translateX(-25%);
@@ -174,7 +178,7 @@ onBeforeUnmount(() => clearTimeout(slideTimer))
 .fx-crs__week, .fx-crs__grid { display: grid; grid-template-columns: repeat(7, 1fr); }
 .fx-crs__week { margin-bottom: 3px; }
 .fx-crs__week span { font-size: 11px; text-align: center; color: color-mix(in oklab, var(--fx-ink, #16181d) 60%, transparent); }
-.fx-crs__month { min-width: 0; }
+.fx-crs__month { min-width: 0; padding-inline: 9px; }
 .fx-crs__cell {
   position: relative; min-width: 0; aspect-ratio: 1; padding: 1px; border: 0;
   background: transparent; color: inherit; font: inherit; cursor: pointer;

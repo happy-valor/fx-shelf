@@ -93,9 +93,10 @@ function cardStyle(i: number) {
   width: 100%;
   height: 64px;
   padding: 0 14px 0 16px;
+  border: 1px solid var(--fx-line, #d9dce1);
   border-radius: 10px;
   background: var(--fx-surface, #fff);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--fx-ink, #16181d) 6%, transparent);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
   transform: translateY(var(--y0, 0px));
   transition:
     transform var(--dur, 320ms) cubic-bezier(0.22, 1, 0.36, 1) var(--d-out, 0ms),
@@ -103,11 +104,11 @@ function cardStyle(i: number) {
 }
 /* 堆叠时最上面那张离眼睛最近，阴影重一档 */
 .fx-ns__card:first-child {
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--fx-ink, #16181d) 12%, transparent);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.12);
 }
 .fx-ns:hover .fx-ns__card {
   transform: translateY(var(--y1, 0px));
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--fx-ink, #16181d) 8%, transparent);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
   transition-delay: var(--d-in, 0ms);
 }
 .fx-ns__bar {
@@ -117,7 +118,12 @@ function cardStyle(i: number) {
   left: 0;
   width: 3px;
   border-radius: 0 2px 2px 0;
+  transition: opacity 120ms ease-out;
   background: var(--fx-accent, #e5482d);
+}
+/* 堆着时只有最上面那张露出色条，底下的漏出来像脏点 */
+.fx-ns:not(:hover) .fx-ns__card:not(:first-child) .fx-ns__bar {
+  opacity: 0;
 }
 .fx-ns__card.is-read .fx-ns__bar {
   background: var(--fx-line, #d9dce1);

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 
+// 透传的 data-fx-target 落在登录按钮上，不落在整张卡的空白处
+defineOptions({ inheritAttrs: false })
+
 const props = withDefaults(
   defineProps<{
     /** 登录按钮进度线从左到右的时长，单位毫秒 */
@@ -87,7 +90,7 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
       </button>
       <span class="fx-lcf__remember-label">记住我</span>
     </div>
-    <button type="submit" class="fx-lcf__submit" :disabled="phase !== 'idle'">
+    <button v-bind="$attrs" type="submit" class="fx-lcf__submit" :disabled="phase !== 'idle'">
       <span class="fx-lcf__text">登录</span>
       <span class="fx-lcf__bar" aria-hidden="true"></span>
       <svg class="fx-lcf__tick" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 27 19 34 33 14" pathLength="1" /></svg>
@@ -106,16 +109,16 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
 .fx-lcf, .fx-lcf * { box-sizing: border-box; }
 .fx-lcf {
   position: relative; display: flex; flex-direction: column;
-  width: min(280px, 100%); height: 268px; padding: 14px 18px;
+  width: min(280px, 100%); height: 280px; padding: 14px 18px;
   border: 1px solid var(--fx-line, #d9dce1); border-radius: 14px;
   background: var(--fx-surface, #fff); color: var(--fx-ink, #16181d);
   font-size: 13px; box-shadow: 0 12px 28px rgb(0 0 0 / 0.08);
   transition: height 320ms ease;
 }
-.fx-lcf--success { height: 262px; animation: fx-lcf-sink 480ms ease; }
+.fx-lcf--success { height: 274px; animation: fx-lcf-sink 480ms ease; }
 .fx-lcf--error { animation: fx-lcf-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 .fx-lcf__field {
-  position: relative; display: block; height: 36px; margin-bottom: 8px;
+  position: relative; display: block; height: 36px; margin-bottom: 12px;
   border: 1px solid var(--fx-line, #d9dce1); border-radius: 8px;
   transition: border-color 240ms ease;
 }
@@ -126,13 +129,14 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
 .fx-lcf__label {
   position: absolute; left: 7px; top: 8px; padding: 0 3px; pointer-events: none;
   color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
+  z-index: 1; line-height: 18px; transform-origin: left center;
   transform: translateY(0); transition: transform 220ms ease, color 220ms ease;
 }
 .fx-lcf__field.is-filled .fx-lcf__label,
 .fx-lcf__field:focus-within .fx-lcf__label,
 .fx-lcf--submit .fx-lcf__label,
-.fx-lcf--success .fx-lcf__label { transform: translateY(-15px); background: var(--fx-surface, #fff); }
-.fx-lcf--submit .fx-lcf__label { transform: translateY(-15px) translateX(2px); color: var(--fx-accent, #e5482d); }
+.fx-lcf--success .fx-lcf__label { transform: translateY(-18px) scale(0.85); background: var(--fx-surface, #fff); }
+.fx-lcf--submit .fx-lcf__label { transform: translate(2px, -18px) scale(0.85); color: var(--fx-accent, #e5482d); }
 .fx-lcf--success .fx-lcf__label { color: var(--fx-accent, #e5482d); }
 .fx-lcf--submit .fx-lcf__field, .fx-lcf--success .fx-lcf__field { border-color: var(--fx-accent, #e5482d); }
 .fx-lcf__dashes {
@@ -154,12 +158,12 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
 }
 .fx-lcf__eye svg { transition: transform 260ms ease; }
 .fx-lcf__eye.is-on svg { transform: rotateY(180deg); }
-.fx-lcf__remember { display: flex; align-items: center; gap: 8px; height: 22px; }
+.fx-lcf__remember { display: flex; align-items: center; gap: 8px; height: 22px; margin-bottom: 8px; }
 .fx-lcf__check { display: flex; align-items: center; padding: 2px; border: 0; background: none; cursor: pointer; }
 .fx-lcf__remember-label { color: color-mix(in srgb, var(--fx-ink, #16181d) 70%, transparent); }
 .fx-lcf__box {
   display: block; width: 16px; height: 16px;
-  border: 1.5px solid var(--fx-line, #d9dce1); border-radius: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--fx-ink, #16181d) 45%, var(--fx-surface, #fff)); border-radius: 4px;
   transition: border-color 200ms ease, transform 200ms ease;
 }
 .fx-lcf__check.is-on .fx-lcf__box { border-color: var(--fx-accent, #e5482d); }
@@ -199,7 +203,7 @@ onBeforeUnmount(() => timers.forEach(clearTimeout))
   animation: fx-lcf-fade 240ms ease both;
 }
 .fx-lcf__divider {
-  display: block; height: 1px; margin: 14px 0; background: var(--fx-line, #d9dce1);
+  display: block; height: 1px; margin: 12px 0; background: var(--fx-line, #d9dce1);
   transform: scaleX(1); transition: transform 300ms ease;
 }
 .fx-lcf--submit .fx-lcf__divider, .fx-lcf--success .fx-lcf__divider { transform: scaleX(0); }

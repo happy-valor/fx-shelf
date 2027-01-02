@@ -18,7 +18,7 @@ const props = withDefaults(
     /** 禁用：手柄不可拖动，气泡不出现，轨道和手柄降低对比度 */
     disabled?: boolean
   }>(),
-  { modelValue: 0, bubbleOffset: 18, tiltMax: 14, settleDuration: 420, hideDelay: 900, alwaysShowBubble: false, disabled: false },
+  { modelValue: 0, bubbleOffset: 32, tiltMax: 14, settleDuration: 420, hideDelay: 900, alwaysShowBubble: false, disabled: false },
 )
 const emit = defineEmits<{ 'update:modelValue': [number] }>()
 

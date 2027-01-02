@@ -127,7 +127,7 @@ function pick(index: number) {
 }
 .fx-starsr__base path {
   fill: var(--fx-surface, #fff);
-  stroke: var(--fx-line, #d9dce1);
+  stroke: color-mix(in srgb, var(--fx-ink, #16181d) 38%, var(--fx-surface, #fff));
   stroke-width: 1.6;
   stroke-linejoin: round;
 }

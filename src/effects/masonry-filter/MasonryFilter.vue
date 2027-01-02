@@ -195,7 +195,7 @@ onBeforeUnmount(() => (stop(), ro.disconnect()))
     <div class="fx-masonry__grid" :style="{ width: gridW + 'px', height: gridH + 'px' }">
       <figure v-for="n in nodes" :key="n.it.id" :ref="setCard(n.it.id)" class="fx-masonry__card"
         :style="{ left: n.x + 'px', top: n.y + 'px', width: n.w + 'px', height: n.h + 'px' }">
-        <svg class="fx-masonry__thumb" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg class="fx-masonry__thumb" viewBox="0 0 24 16" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
           <circle cx="7" cy="4.6" r="2.1" />
           <path d="M0 16 7.5 7.5l4.5 5 3-3.5L24 16z" />
         </svg>
@@ -238,7 +238,7 @@ onBeforeUnmount(() => (stop(), ro.disconnect()))
   /* 移动时要盖住旁边的卡片，底色必须不透明 */
   background: var(--fx-surface, #fff);
 }
-.fx-masonry__thumb { position: absolute; inset: 8px 8px 20px; fill: currentColor; color: color-mix(in srgb, var(--fx-ink, #16181d) 18%, transparent); }
+.fx-masonry__thumb { position: absolute; top: 8px; left: 8px; width: calc(100% - 16px); height: calc(100% - 32px); fill: currentColor; color: color-mix(in srgb, var(--fx-ink, #16181d) 18%, transparent); }
 .fx-masonry__label {
   position: absolute;
   left: 8px;

@@ -111,10 +111,11 @@ onBeforeUnmount(() => cancelAnimationFrame(fadeFrame))
   width: var(--fx-shine-w, 28%);
   height: 300%;
   margin-left: calc(var(--fx-shine-w, 28%) / -2);
+  /* 用强调色：用底色的话，深色主题里按钮是亮的，扫过去像一块污渍 */
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--fx-surface, #fff) 90%, var(--fx-ink, #16181d)),
+    var(--fx-accent, #e5482d),
     transparent
   );
   opacity: 0;

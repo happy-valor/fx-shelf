@@ -20,7 +20,7 @@ const labels = ['解析', '生成', '导出']
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  max-width: 100%;
+  width: min(280px, 100%);
 }
 .demo__tip {
   margin: 0;
@@ -28,7 +28,7 @@ const labels = ['解析', '生成', '导出']
   color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent);
 }
 .demo__steps {
-  width: min(300px, 100%);
+  width: 100%;
   margin-bottom: 22px; /* 标签悬在组件盒子外，留出它占的高度 */
 }
 </style>

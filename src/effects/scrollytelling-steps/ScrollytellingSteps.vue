@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
   opacity: 1;
   border-color: var(--fx-accent, #e5482d);
   background: var(--fx-accent, #e5482d);
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--fx-ink, #16181d) 22%, transparent);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.22);
 }
 .fx-steps__caption {
   position: relative;

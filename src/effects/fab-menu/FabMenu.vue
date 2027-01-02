@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
   background: var(--fx-accent, #e5482d);
   cursor: pointer;
   box-shadow:
-    0 8px 20px color-mix(in srgb, var(--fx-ink, #16181d) 22%, transparent),
+    0 8px 20px rgb(0 0 0 / 0.22),
     0 2px 6px color-mix(in srgb, var(--fx-ink, #16181d) 14%, var(--fx-surface, #fff));
 }
 .fx-fab--pop {
@@ -231,7 +231,7 @@ onBeforeUnmount(() => {
   transition-property: transform, opacity;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   /* 终点态才有自己的小阴影，收回到中心时阴影已淡出 */
-  box-shadow: 0 4px 10px color-mix(in srgb, var(--fx-ink, #16181d) 16%, transparent);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.16);
 }
 .fx-fab__item.is-open {
   opacity: 1;

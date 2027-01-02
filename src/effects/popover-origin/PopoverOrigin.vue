@@ -190,7 +190,7 @@ const vars = computed(() => ({
 .fx-poo--right .fx-poo__arrow { top: 50%; left: calc(100% + var(--dist) - 4px); margin-top: -4px; border-left-color: var(--fx-accent, #e5482d); }
 .fx-poo--left .fx-poo__arrow { top: 50%; right: calc(100% + var(--dist) - 4px); margin-top: -4px; border-right-color: var(--fx-accent, #e5482d); }
 
-.fx-poo__panel { position: absolute; box-sizing: content-box; width: max-content; min-width: 116px; max-width: 240px; padding: 6px; border: 1px solid var(--fx-line, #d9dce1); border-radius: 10px; background: var(--fx-surface, #fff); box-shadow: 0 10px 26px color-mix(in srgb, var(--fx-ink, #16181d) 18%, transparent); overflow: auto; visibility: hidden; transition: visibility 0s calc(var(--dur) + 80ms); }
+.fx-poo__panel { position: absolute; box-sizing: content-box; width: max-content; min-width: 116px; max-width: 240px; padding: 6px; border: 1px solid var(--fx-line, #d9dce1); border-radius: 10px; background: var(--fx-surface, #fff); box-shadow: 0 10px 26px rgb(0 0 0 / 0.18); overflow: auto; visibility: hidden; transition: visibility 0s calc(var(--dur) + 80ms); }
 .is-open .fx-poo__panel { visibility: visible; transition: visibility 0s; }
 /* 没有菜单项时只显示连接线，面板整个不参与显示 */
 .fx-poo__panel.is-empty { display: none; }

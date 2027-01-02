@@ -22,7 +22,9 @@ import FabMenu from './FabMenu.vue'
     var(--fx-surface, #fff);
 }
 .demo__subject {
-  margin: 18px 0 0 16px;
+  /* 一行正好落在两条横线之间 */
+  margin: 31px 0 0 16px;
+  line-height: 30px;
   color: var(--fx-ink, #16181d);
   font-size: 15px;
   font-weight: 600;

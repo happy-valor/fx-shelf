@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
   border-radius: 12px;
   background: var(--fx-surface, #fff);
   color: var(--fx-ink, #16181d);
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--fx-ink, #16181d) 10%, transparent);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
   cursor: pointer;
   outline: none;
 }

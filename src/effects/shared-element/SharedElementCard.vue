@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
 }
 .fx-se__card:hover {
   border-color: color-mix(in srgb, var(--fx-ink) 35%, var(--fx-line));
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--fx-ink) 12%, transparent);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
 }
 .fx-se__card:focus-visible {
   outline: 2px solid var(--fx-accent, #e5482d);

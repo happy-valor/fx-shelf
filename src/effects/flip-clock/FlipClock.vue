@@ -131,6 +131,7 @@ build()
 
 <style scoped>
 .fx-flip {
+  --fx-flip-bg: color-mix(in srgb, var(--fx-ink, #16181d) 10%, var(--fx-surface, #fff)); /* 牌面要比底色亮一点，才看得出是牌 */
   display: inline-flex;
   align-items: center;
   gap: 0.16em;
@@ -156,7 +157,7 @@ build()
   right: 0;
   top: 50%;
   height: 1px;
-  background: var(--fx-line, #d9dce1);
+  background: var(--fx-surface, #fff);
   z-index: 4;
 }
 .fx-flip__layer {
@@ -165,7 +166,7 @@ build()
   right: 0;
   height: 50%;
   overflow: hidden;
-  background: var(--fx-surface, #fff);
+  background: var(--fx-flip-bg);
 }
 .fx-flip__layer--top {
   top: 0;
@@ -197,7 +198,7 @@ build()
 .fx-flip__flap--top {
   transform-origin: center bottom;
   /* 翻落时越往下越暗，做出阴影 */
-  background: linear-gradient(to bottom, var(--fx-surface, #fff), color-mix(in srgb, var(--fx-surface, #fff) 82%, var(--fx-ink, #16181d)));
+  background: linear-gradient(to bottom, var(--fx-flip-bg), color-mix(in srgb, var(--fx-flip-bg) 82%, var(--fx-ink, #16181d)));
   animation-name: fx-flip-fold-down;
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   animation-fill-mode: forwards;
@@ -206,8 +207,8 @@ build()
   transform-origin: center top;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--fx-surface, #fff) 88%, var(--fx-ink, #16181d)),
-    var(--fx-surface, #fff)
+    color-mix(in srgb, var(--fx-flip-bg) 88%, var(--fx-ink, #16181d)),
+    var(--fx-flip-bg)
   );
   animation-name: fx-flip-fold-up;
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);

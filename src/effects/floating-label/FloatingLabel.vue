@@ -12,7 +12,7 @@ const props = withDefaults(
     /** 标签嵌入边框时左右留出的缺口宽度，单位像素 */
     gap?: number
   }>(),
-  { duration: 220, labelScale: 0.75, lift: 18, gap: 12 },
+  { duration: 220, labelScale: 0.75, lift: 24, gap: 12 },
 )
 
 // 属性（含 disabled）落到 input 上，禁用态交给 CSS :has()，组件不为此多开参数
@@ -132,6 +132,7 @@ onBeforeUnmount(() => observer?.disconnect())
   position: absolute;
   top: 50%;
   left: var(--fx-fl-pad);
+  z-index: 1; /* 压在缺口底色上面，不然上半截会被盖掉 */
   max-width: calc(100% - var(--fx-fl-pad) * 2);
   overflow: hidden;
   white-space: nowrap;
@@ -167,7 +168,7 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 /* 有内容：完整上移，颜色转强调色，缺口展开 */
 .fx-fl.is-filled .fx-fl__text {
-  transform: translateY(-50%) translateY(calc(-1 * var(--fx-fl-lift, 18px))) scale(var(--fx-fl-scale, 0.75));
+  transform: translateY(-50%) translateY(calc(-1 * var(--fx-fl-lift, 24px))) scale(var(--fx-fl-scale, 0.75));
   color: var(--fx-accent, #e5482d);
 }
 .fx-fl.is-filled .fx-fl__notch {

@@ -125,7 +125,7 @@ const pad = computed(() => Math.ceil((props.cellSize * (props.hoverScale - 1)) /
 @media (hover: hover) {
   .fx-heat__cell:hover {
     z-index: 2;
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--fx-ink, #16181d) 32%, transparent);
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.32);
     transform: translateY(-2px) scale(var(--fx-hs, 1.35));
   }
   .fx-heat__cell:hover .fx-heat__label {

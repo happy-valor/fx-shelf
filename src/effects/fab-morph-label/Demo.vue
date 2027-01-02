@@ -35,7 +35,7 @@ import FabMorphLabel from './FabMorphLabel.vue'
   border: 1px solid var(--fx-line, #d9dce1);
   border-radius: 14px;
   background: var(--fx-surface, #fff);
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--fx-ink, #16181d) 8%, transparent);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.12);
   display: grid;
   align-content: start;
   gap: 14px;

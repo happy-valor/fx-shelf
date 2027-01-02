@@ -80,9 +80,11 @@ function wave(i: number) {
       v-bind="$attrs"
       @click="revealed = !revealed"
     >
-      <span class="fx-pw__lid fx-pw__lid--top" aria-hidden="true"></span>
-      <span class="fx-pw__lid fx-pw__lid--bottom" aria-hidden="true"></span>
-      <span class="fx-pw__pupil" aria-hidden="true"></span>
+      <svg class="fx-pw__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+        <circle cx="12" cy="12" r="2.8" />
+        <path class="fx-pw__slash" pathLength="1" d="M4.5 19.5l15-15" />
+      </svg>
     </button>
   </div>
 </template>
@@ -180,60 +182,37 @@ function wave(i: number) {
   outline: 2px solid var(--fx-accent, #e5482d);
   outline-offset: 2px;
 }
-/* 上下眼睑各是半个椭圆只剩一条外凸描边，中线对齐后各自上下让开 */
-.fx-pw__lid {
-  position: absolute;
-  top: 50%;
-  left: 8px;
-  right: 8px;
-  height: 5px;
-  margin-top: -2.5px;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-radius: 50%;
-  transition: transform var(--pw-t, 260ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+.fx-pw__icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.fx-pw__lid--top {
-  border-top-color: currentColor;
-  transform: translateY(1.5px);
+/* 隐藏时眼睛上有一道斜线，显示时斜线从一头收掉 */
+.fx-pw__slash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--pw-t, 260ms) cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.1s linear;
 }
-.fx-pw__lid--bottom {
-  border-bottom-color: currentColor;
-  transform: translateY(-1.5px);
-}
-.fx-pw.is-revealed .fx-pw__lid--top {
-  transform: translateY(-2.5px);
-}
-.fx-pw.is-revealed .fx-pw__lid--bottom {
-  transform: translateY(2.5px);
-}
-.fx-pw__pupil {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: currentColor;
-  transform: scale(0);
-  transition: transform var(--pw-t, 260ms) cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.fx-pw.is-revealed .fx-pw__pupil {
-  transform: scale(1);
+.fx-pw.is-revealed .fx-pw__slash {
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition-delay: 0s, calc(var(--pw-t, 260ms) * 0.7);
 }
 @media (prefers-reduced-motion: reduce) {
   /* 显隐照样瞬间切换，内容和功能都在，只是没有过程 */
   .fx-pw,
   .fx-pw__ch,
-  .fx-pw__lid,
-  .fx-pw__pupil,
+  .fx-pw__slash,
   .fx-pw__eye {
     transition: none;
   }
   .fx-pw__ch,
-  .fx-pw__lid,
-  .fx-pw__pupil,
   .fx-pw__eye:hover,
   .fx-pw__eye:active {
     transform: none;

@@ -99,11 +99,11 @@ onMounted(() => {
     @click="start"
   >
     <svg class="fx-dl__icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path class="fx-dl__check" pathLength="100" d="M7.5 15.5l4 4 7.5-9.5" />
+      <path class="fx-dl__check" pathLength="100" d="M5 12.5l5 5 9.5-11" />
       <rect class="fx-dl__fill" x="5" y="13.5" width="14" height="3" rx="1.5" />
       <g class="fx-dl__tray">
         <path class="fx-dl__trayline" d="M5 15h14" />
-        <path d="M5 15v3M19 15v3" />
+        <path d="M5 11v4M19 11v4" />
       </g>
       <g class="fx-dl__arrow">
         <path d="M12 1v8" />
@@ -160,6 +160,8 @@ onMounted(() => {
   0%, 100% { transform: translateY(0); }
   40% { transform: translateY(2px); }
 }
+.fx-dl__tray { transition: opacity 0.15s ease; }
+.is-done .fx-dl__tray { opacity: 0; } /* 对勾要自己占满图标，托盘还在会叠成一团 */
 .fx-dl__trayline { transition: stroke-width 0.18s ease-in-out; }
 .is-loading .fx-dl__trayline { stroke-width: 3; }
 .fx-dl__fill { fill: var(--fx-accent, #e5482d); transform: scaleX(0); transform-box: fill-box; transform-origin: left center; }

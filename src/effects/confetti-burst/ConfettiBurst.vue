@@ -16,7 +16,7 @@ const props = withDefaults(
     /** 禁用按钮，点击不生成纸屑 */
     disabled?: boolean
   }>(),
-  { particleCount: 18, spread: 70, fallDistance: 88, duration: 950, hueSpread: 24, disabled: false },
+  { particleCount: 28, spread: 110, fallDistance: 110, duration: 1100, hueSpread: 24, disabled: false },
 )
 
 const root = ref<HTMLSpanElement>()
@@ -57,27 +57,31 @@ function burst() {
       el.style.background = roll < 0.8 ? 'var(--fx-ink, #16181d)' : 'var(--fx-line, #d9dce1)'
     }
     el.style.position = 'absolute'
-    el.style.width = `${5 + Math.random() * 2}px`
-    el.style.height = `${2 + Math.random() * 2}px`
+    el.style.width = `${6 + Math.random() * 4}px`
+    el.style.height = `${4 + Math.random() * 3}px`
+    el.style.borderRadius = '1px'
     el.style.left = `${br.left - wr.left + br.width / 2 + (Math.random() * 2 - 1) * half}px`
     el.style.top = `${br.top - wr.top}px`
     wrap.appendChild(el)
 
     // 初始方向以正上方为中心，落在 ±spread/2 内；sin 只决定往左偏还是往右偏
     const theta = (((Math.random() * 2 - 1) * props.spread) / 2) * (Math.PI / 180)
-    const x1 = 0.55 * fall * Math.sin(theta)
-    const x2 = 0.85 * fall * Math.sin(theta)
+    const x1 = 0.7 * fall * Math.sin(theta)
+    const x2 = 1.1 * fall * Math.sin(theta)
+    // 每片喷的高度、落的距离、快慢都不一样，否则所有纸屑会排成一条线
+    const up = fall * (0.35 + Math.random() * 0.75)
+    const down = fall * (0.6 + Math.random() * 0.4)
     const endRot = 360 + Math.random() * 360
     const keyframes = reduced
       ? [{ opacity: 1 }, { opacity: 0 }]
       : [
           { opacity: 1, transform: 'translate(0, 0) rotate(0deg)', easing: 'cubic-bezier(0.16, 0.84, 0.44, 1)' },
-          { offset: 0.22, opacity: 1, transform: `translate(${x1}px, ${-0.35 * fall}px) rotate(180deg)`, easing: 'cubic-bezier(0.36, 0, 0.66, 1)' },
-          { offset: 0.45, opacity: 1, transform: `translate(${x1 + (x2 - x1) * 0.3 + 3}px, ${-0.35 * fall + 1.35 * fall * 0.3}px) rotate(${180 + (endRot - 180) * 0.3}deg)` },
-          { offset: 0.7, opacity: 1, transform: `translate(${x1 + (x2 - x1) * 0.62 - 3}px, ${-0.35 * fall + 1.35 * fall * 0.62}px) rotate(${180 + (endRot - 180) * 0.68}deg)` },
-          { offset: 1, opacity: 0, transform: `translate(${x2}px, ${fall}px) rotate(${endRot}deg)` },
+          { offset: 0.22, opacity: 1, transform: `translate(${x1}px, ${-up}px) rotate(180deg)`, easing: 'cubic-bezier(0.36, 0, 0.66, 1)' },
+          { offset: 0.45, opacity: 1, transform: `translate(${x1 + (x2 - x1) * 0.3 + 3}px, ${-up + (up + down) * 0.3}px) rotate(${180 + (endRot - 180) * 0.3}deg)` },
+          { offset: 0.7, opacity: 1, transform: `translate(${x1 + (x2 - x1) * 0.62 - 3}px, ${-up + (up + down) * 0.62}px) rotate(${180 + (endRot - 180) * 0.68}deg)` },
+          { offset: 1, opacity: 0, transform: `translate(${x2}px, ${down}px) rotate(${endRot}deg)` },
         ]
-    const bit: Bit = { el, anim: el.animate(keyframes, { duration: dur, fill: 'forwards' }) }
+    const bit: Bit = { el, anim: el.animate(keyframes, { duration: dur * (reduced ? 1 : 0.75 + Math.random() * 0.35), fill: 'forwards' }) }
     bit.anim.onfinish = () => removeBit(bit)
     bits.push(bit)
   }
@@ -102,9 +106,6 @@ onBeforeUnmount(() => {
     <button ref="btn" type="button" class="fx-confetti__btn" :disabled="disabled" @click="burst">
       <slot>完成</slot>
     </button>
-    <!-- 静态提示：让按钮在没点击时也带一点庆祝的暗示 -->
-    <span class="fx-confetti__hint fx-confetti__hint--accent" aria-hidden="true"></span>
-    <span class="fx-confetti__hint fx-confetti__hint--line" aria-hidden="true"></span>
   </span>
 </template>
 
@@ -139,21 +140,6 @@ onBeforeUnmount(() => {
 .fx-confetti__btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-}
-.fx-confetti__hint {
-  position: absolute;
-  width: 4px;
-  height: 2px;
-}
-.fx-confetti__hint--accent {
-  top: -4px;
-  right: 10px;
-  background: var(--fx-accent, #e5482d);
-}
-.fx-confetti__hint--line {
-  top: -8px;
-  right: 18px;
-  background: var(--fx-line, #d9dce1);
 }
 @media (prefers-reduced-motion: reduce) {
   .fx-confetti__btn {

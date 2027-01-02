@@ -4,30 +4,30 @@
   "title": "液态扭曲",
   "category": "图片",
   "trigger": "move",
-  "summary": "指针在图片上移动时，画面沿轨迹被推开成水波，并拖出流动反光，停下或离开后波纹扩散回弹归位。",
+  "summary": "指针划过图片时，画面像水面一样被推开，泛起涟漪和反光，停下后慢慢平复。",
   "props": [
     {
       "name": "radius",
       "type": "number",
-      "default": "90",
-      "desc": "单个波纹的影响半径，单位 px"
+      "default": "70",
+      "desc": "单个波纹刚生成时的影响半径，单位 px，消散前会扩到 1.5 倍"
     },
     {
       "name": "strength",
       "type": "number",
-      "default": "18",
-      "desc": "切片被推开的最大距离，单位 px"
+      "default": "22",
+      "desc": "画面被推开的最大距离，单位 px"
     },
     {
       "name": "trail",
       "type": "number",
-      "default": "6",
-      "desc": "保留的拖尾扰动源数量，越大越黏"
+      "default": "16",
+      "desc": "保留的拖尾波纹数量，越大拖尾越长"
     },
     {
       "name": "duration",
       "type": "number",
-      "default": "520",
+      "default": "900",
       "desc": "单个波纹从生成到消散的毫秒数"
     }
   ],
@@ -40,6 +40,6 @@
   "added": "2027-01-02",
   "vibe": {
     "term": "Liquid Distortion（液态扭曲）",
-    "prompt": "图片卡片用 Liquid Distortion：指针移动时切成 24 片，保留 6 个扰动源，每个 520ms 从 90px 扩到 144px，切片沿速度方向最多推开 18px、垂直 0.35 倍，反光随指针拉长；停下后波纹消散，离开后 420ms 弹性曲线回弹归位。减弱动态时切片不位移，只留 0.08 反光；位移别超 18px，反光别过亮。"
+    "prompt": "图片卡片用 Liquid Distortion：图片画进 canvas，指针每走 6px 生成一个波纹，最多留 16 个；每个波纹 900ms 内从 52px 扩到 105px，沿移动方向推开画面并叠一圈向外的涟漪，位移最多 22px，按坡度加明暗当反光。位移在 10px 网格上算、像素间插值，画面必须连续，不要切片。停下后自然平复；减弱动态时画面不动。"
   }
 }

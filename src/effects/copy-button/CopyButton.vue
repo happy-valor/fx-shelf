@@ -140,10 +140,11 @@ async function onClick() {
 }
 .fx-copy__text {
   position: relative;
-  /* 按最长文案定宽（复制失败 = 4 字），切换时按钮宽度不跳动 */
-  width: 4em;
+  /* 按「已复制」三个字定宽，切换时按钮宽度不跳动 */
+  width: 3em;
   height: 1.4em;
-  text-align: left;
+  text-align: center;
+  white-space: nowrap;
 }
 .fx-copy__line {
   position: absolute;

@@ -212,9 +212,9 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
   content: '';
   position: absolute;
 }
-.is-home::before { left: 0; top: 4%; width: 100%; height: 42%; background: currentColor;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.is-home::after { left: 18%; top: 44%; width: 64%; height: 48%; border: 0.05em solid currentColor; border-radius: 0.04em; }
+.is-home::before { left: 21%; top: 20%; width: 58%; height: 58%; border: 0.05em solid currentColor; border-width: 0.05em 0 0 0.05em;
+  border-radius: 0.06em 0 0; transform: rotate(45deg); }
+.is-home::after { left: 20%; top: 46%; width: 60%; height: 42%; border: 0.05em solid currentColor; border-top: 0; border-radius: 0 0 0.08em 0.08em; }
 .is-search::before { left: 8%; top: 8%; width: 62%; height: 62%; border: 0.05em solid currentColor; border-radius: 50%; }
 .is-search::after { left: 62%; top: 64%; width: 32%; height: 0.07em; border-radius: 0.04em; background: currentColor;
   transform: rotate(45deg); transform-origin: 0 50%; }

@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
   font-size: 17px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--fx-ink, #16181d) 14%, transparent);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.14);
   transition:
     width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 0.12s ease-out,
@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
 .fx-sp--pressed {
   transform: scale(var(--sp-down, 0.94));
   box-shadow:
-    0 2px 6px color-mix(in srgb, var(--fx-ink, #16181d) 6%, transparent),
+    0 2px 6px rgb(0 0 0 / 0.12),
     inset 0 2px 6px color-mix(in srgb, var(--fx-ink, #16181d) 12%, transparent);
 }
 .fx-sp--rebound {
@@ -192,9 +192,7 @@ onBeforeUnmount(() => {
 }
 .fx-sp__label {
   display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* 按钮收窄时文字正在淡出，不截成省略号 */
   white-space: nowrap;
   transition:
     opacity 0.2s ease-out,

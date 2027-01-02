@@ -15,7 +15,7 @@
     {
       "name": "bubbleOffset",
       "type": "number",
-      "default": "18",
+      "default": "32",
       "desc": "气泡中心到手柄中心的垂直距离，单位 px。"
     },
     {

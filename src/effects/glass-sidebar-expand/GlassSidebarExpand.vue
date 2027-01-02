@@ -152,13 +152,15 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 .fx-glass__brand { font-size: 15px; font-weight: 600; white-space: nowrap; }
 .fx-glass__search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--fx-line, #d9dce1) 55%, transparent); background: color-mix(in srgb, var(--fx-ink, #16181d) 4%, transparent); color: color-mix(in srgb, var(--fx-ink, #16181d) 65%, transparent); }
 .fx-glass__search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--fx-ink, #16181d); }
+.fx-glass__search input:focus-visible { outline: none; }
+.fx-glass__search:focus-within { border-color: var(--fx-accent, #e5482d); }
 .fx-glass__search input::placeholder { color: color-mix(in srgb, var(--fx-ink, #16181d) 55%, transparent); }
 .fx-glass__list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fx-line, #d9dce1) 70%, transparent) transparent; }
 .fx-glass__menu { position: relative; width: 100%; text-align: left; padding: 9px 12px; border-radius: 8px; transition: background-color 0.2s; }
 .fx-glass__menu:hover { background: color-mix(in srgb, var(--fx-ink, #16181d) 6%, transparent); }
 .fx-glass__menu.is-active { color: var(--fx-accent, #e5482d); background: color-mix(in srgb, var(--fx-accent, #e5482d) 12%, transparent); }
 .fx-glass__menu.is-active::before { content: ''; position: absolute; left: 2px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fx-accent, #e5482d) 70%, transparent); }
-.fx-glass__toggle:focus-visible, .fx-glass__icon:focus-visible, .fx-glass__menu:focus-visible, .fx-glass__search input:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px; }
+.fx-glass__toggle:focus-visible, .fx-glass__icon:focus-visible, .fx-glass__menu:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   /* 减弱动态：取消滑入滑出和错开，只留透明度和宽度变化 */
   .fx-glass__item { transform: none !important; transition-duration: 120ms !important; transition-delay: 0ms !important; }

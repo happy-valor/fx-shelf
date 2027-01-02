@@ -30,7 +30,7 @@ const shelf = ref<InstanceType<typeof SlideInToast> | null>(null)
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--fx-ink, #16181d) 14%, transparent);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .demo > button:hover {

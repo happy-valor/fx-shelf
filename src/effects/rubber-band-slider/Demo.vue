@@ -16,7 +16,7 @@ const volume = ref(60)
 .demo {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 48px;
   width: min(420px, 100%);
   color: var(--fx-ink, #16181d);
 }

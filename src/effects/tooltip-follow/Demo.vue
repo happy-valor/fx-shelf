@@ -46,7 +46,7 @@ import TooltipFollow from './TooltipFollow.vue'
   border: 1px solid var(--fx-line, #d9dce1);
   border-radius: 12px;
   background: var(--fx-surface, #fff);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--fx-ink, #16181d) 12%, transparent);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
 }
 .bar__btn {
   display: grid;

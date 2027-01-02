@@ -181,7 +181,7 @@ const prevAnimStyle = computed(() => ({
   border-radius: 8px;
   background: var(--fx-surface, #fff);
   color: var(--fx-ink, #16181d);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--fx-ink, #16181d) 16%, transparent);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.16);
   font-size: 13px;
   line-height: 1.4;
   white-space: nowrap;

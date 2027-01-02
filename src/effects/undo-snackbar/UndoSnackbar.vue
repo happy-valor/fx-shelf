@@ -85,8 +85,8 @@ function del(i: number) {
     r.dead = true // 高度收 0、文字淡出上移，其他行同时补位
     pending = { row: r, bar: null }
     showAt = after(reduced.value ? 0 : props.duration, () => {
-      const bar: Bar = { id: ++seq, state: 'in', secs: Math.max(1, Math.ceil(props.undoWindow / 1000)), ring: {} }
-      bars.value.push(bar)
+      bars.value.push({ id: ++seq, state: 'in', secs: Math.max(1, Math.ceil(props.undoWindow / 1000)), ring: {} })
+      const bar = bars.value[bars.value.length - 1]! // 要用数组里取出的响应式对象：倒计时才会刷新，撤销时也才认得出是同一条
       pending!.bar = bar
       tick = setInterval(() => (bar.secs = Math.max(0, bar.secs - 1)), 1000)
       expireAt = after(props.undoWindow, settle) // 窗口用完仍未撤销，删除生效
@@ -203,7 +203,7 @@ onBeforeUnmount(() => {
   display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px;
   border: 1px solid var(--fx-line, #d9dce1); border-radius: 12px; color: var(--fx-ink, #16181d);
   background: color-mix(in srgb, var(--fx-surface, #fff) 91%, var(--fx-ink, #16181d));
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--fx-ink, #16181d) 16%, transparent);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.16);
 }
 .fx-usb__bar.is-in { animation: fx-usb-bar-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 .fx-usb__bar.is-out-left { --fx-usb-out: translateX(-24px); }

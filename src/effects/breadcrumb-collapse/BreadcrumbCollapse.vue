@@ -38,6 +38,7 @@ let reduced = false
 let mq: MediaQueryList | null = null
 let ro: ResizeObserver | null = null
 let timer = 0
+let moving = false // 动画中元素带着位移，量出来的宽度偏大，不能拿来判断放不放得下
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 // v-if 关闭时函数 ref 会收到占位注释节点，只留真正挂着的元素
@@ -50,13 +51,13 @@ async function toggle() {
   const D = props.expandDuration
   if (reduced) {
     // 减弱动态：内容和功能照常切换，只是不播动画
-    expanded.value = !expanded.value; closing.value = false
-    return
+    return void (expanded.value = !expanded.value, closing.value = false)
   }
   const root = rootEl.value
   const ell = ellEl.value
   if (!root || !ell) return
   const open = !expanded.value
+  moving = true
   // 先记下每个元素此刻的视觉位置（可能停在上一段动画中途），清掉内联样式后
   // 布局直接切到目标态，再用 FLIP 从记录位置补回来：连点时从当前位置反向，不跳位不叠加
   const vis = new Map<HTMLElement, { l: number; t: number; w: number; o: string }>()
@@ -157,7 +158,7 @@ async function toggle() {
   }
   timer = window.setTimeout(() => {
     // 动画结束：首尾项清掉 transform 回到正常布局；隐藏层级随 closing 撤出文档，无需清理
-    closing.value = false
+    moving = closing.value = false
     for (const c of live()) if (!c.dataset.mid) reset(c)
     reset(ell)
     if (colEl.value) reset(colEl.value)
@@ -183,7 +184,7 @@ const onMq = (e: MediaQueryListEvent) => (reduced = e.matches)
 // 窗口变窄导致展开态放不下时自动回到折叠态
 function checkFit() {
   const root = rootEl.value
-  if (expanded.value && !closing.value && root && root.scrollWidth > root.clientWidth + 1) expanded.value = false
+  if (!moving && expanded.value && root && root.scrollWidth > root.clientWidth + 1) expanded.value = false
 }
 
 watch([() => props.items.length, () => props.maxVisible], ([n, m]) => {

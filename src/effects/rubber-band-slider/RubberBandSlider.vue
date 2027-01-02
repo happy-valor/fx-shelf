@@ -14,7 +14,7 @@ const props = withDefaults(
     /** 端点外最大拉伸像素距离，防止拖出过远 */
     maxOvershoot?: number
   }>(),
-  { modelValue: 60, min: 0, max: 100, rubberFactor: 0.45, maxOvershoot: 72 },
+  { modelValue: 60, min: 0, max: 100, rubberFactor: 0.45, maxOvershoot: 26 },
 )
 
 const emit = defineEmits<{ 'update:modelValue': [number] }>()
@@ -172,7 +172,7 @@ onBeforeUnmount(() => {
 .fx-rbs {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 28px; /* 右边留出拉伸的空间，别压到数字 */
   min-width: 0;
   color: var(--fx-ink, #16181d);
 }
@@ -180,8 +180,8 @@ onBeforeUnmount(() => {
   position: relative;
   flex: 1;
   min-width: 0;
-  height: 2px;
-  border-radius: 1px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--fx-line, #d9dce1);
 }
 .fx-rbs__fill {
@@ -205,7 +205,8 @@ onBeforeUnmount(() => {
   top: calc(50% - 9px);
   width: 18px;
   height: 18px;
-  border: 1.5px solid var(--fx-line, #d9dce1);
+  border: 2px solid var(--fx-accent, #e5482d);
+  box-sizing: border-box;
   border-radius: 50%;
   background: var(--fx-surface, #fff);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);

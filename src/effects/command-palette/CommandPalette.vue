@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
   background: transparent; color: var(--fx-ink, #16181d); font: inherit; font-size: 15px;
 }
 .fx-cp__input::placeholder { color: color-mix(in srgb, var(--fx-ink, #16181d) 60%, transparent); }
-.fx-cp__input:focus-visible { outline: 2px solid var(--fx-accent, #e5482d); outline-offset: -2px; }
+.fx-cp__input:focus-visible { outline: none; border-bottom-color: var(--fx-accent, #e5482d); }
 .fx-cp__list {
   position: relative; box-sizing: border-box; max-height: var(--fx-cp-max, 216px);
   transition: height 0.2s ease-out;

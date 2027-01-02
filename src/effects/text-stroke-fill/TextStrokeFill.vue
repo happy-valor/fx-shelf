@@ -73,8 +73,9 @@ onMounted(() => {
   position: relative;
   z-index: 1;
   color: transparent;
+  transition: -webkit-text-stroke-color var(--fx-sf-out) cubic-bezier(0.4, 0, 0.2, 1);
   /* 0.06em 上限防止描边相对小字号过粗、笔画粘连 */
-  -webkit-text-stroke: var(--fx-sf-stroke) var(--fx-line, #d9dce1);
+  -webkit-text-stroke: var(--fx-sf-stroke) color-mix(in srgb, var(--fx-ink, #16181d) 50%, var(--fx-surface, #fff));
 }
 .fx-sf__fill {
   position: absolute;
@@ -83,6 +84,11 @@ onMounted(() => {
   color: var(--fx-sf-fill-color);
   clip-path: inset(100% 0 0 0);
   transition: clip-path var(--fx-sf-out) cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* 填满后描边跟着变色，不留一圈灰边 */
+.fx-sf:hover .fx-sf__text,
+.fx-sf:focus-visible .fx-sf__text {
+  -webkit-text-stroke-color: var(--fx-sf-fill-color);
 }
 .fx-sf:hover .fx-sf__fill,
 .fx-sf:focus-visible .fx-sf__fill {

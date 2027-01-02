@@ -21,7 +21,7 @@
     {
       "name": "expandedWidth",
       "type": "number",
-      "default": "160",
+      "default": "128",
       "desc": "展开成药丸形后的总宽度，单位 px"
     },
     {

@@ -194,7 +194,7 @@ onBeforeUnmount(clearTimers)
   background: color-mix(in srgb, var(--fx-accent, #e5482d) 10%, var(--fx-surface, #fff));
 }
 .fx-del.is-pending .fx-del__lid {
-  transform: rotate(-75deg);
+  transform: translateY(-2px) rotate(-26deg);
 }
 .fx-del.is-pending .fx-del__bin {
   animation: fx-del-dip var(--dur) ease-out;

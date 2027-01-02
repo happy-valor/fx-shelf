@@ -153,7 +153,7 @@ defineExpose({ push })
   border-radius: 10px;
   background: var(--fx-surface, #fff);
   color: var(--fx-ink, #16181d);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--fx-ink, #16181d) 14%, transparent);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
   pointer-events: auto;
 }
 .fx-toast__card.is-in {

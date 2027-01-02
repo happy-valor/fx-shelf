@@ -142,12 +142,12 @@ onBeforeUnmount(() => ro?.disconnect())
   font-weight: 600;
   cursor: pointer;
   transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--s, 1));
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--fx-ink, #16181d) 12%, transparent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
   transition: transform var(--tdur, 300ms) cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow var(--sdur, 300ms) cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .fx-ava__btn.is-lift {
-  box-shadow: 0 8px 18px color-mix(in srgb, var(--fx-ink, #16181d) 22%, transparent);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.22);
 }
 .fx-ava__btn:focus-visible {
   outline: 2px solid var(--fx-accent, #e5482d);

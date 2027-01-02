@@ -1,15 +1,23 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import VoiceWave from './VoiceWave.vue'
 
 const paused = ref(false)
+const secs = ref(12)
+const time = computed(() => `${String(Math.floor(secs.value / 60)).padStart(2, '0')}:${String(secs.value % 60).padStart(2, '0')}`)
+let timer = 0
+onMounted(() => {
+  // 减弱动态时画面保持静止，秒数也不走
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => !paused.value && secs.value++, 1000)
+})
+onBeforeUnmount(() => window.clearInterval(timer))
 </script>
 
 <template>
   <div class="demo">
     <div class="rec">
       <VoiceWave class="rec__wave" data-fx-target :paused="paused" />
-      <p class="rec__status">{{ paused ? '已暂停' : '正在录音 00:12' }}</p>
+      <p class="rec__status">{{ `${paused ? '已暂停' : '正在录音'} ${time}` }}</p>
     </div>
     <button type="button" @click="paused = !paused">{{ paused ? '继续录音' : '暂停' }}</button>
   </div>
@@ -20,10 +28,11 @@ const paused = ref(false)
   display: grid;
   justify-items: center;
   gap: 14px;
-  max-width: 100%;
+  width: min(260px, 100%);
 }
 .rec {
-  width: min(320px, 100%);
+  box-sizing: border-box;
+  width: 100%;
   padding: 16px 16px 12px;
   border: 1px solid var(--fx-line, #d9dce1);
   border-radius: 12px;

@@ -12,7 +12,7 @@ const props = withDefaults(
     /** 一次展开或收回的总动画时长，单位 ms */
     duration?: number
   }>(),
-  { label: '新建', size: 56, expandedWidth: 160, duration: 320 },
+  { label: '新建', size: 56, expandedWidth: 128, duration: 320 },
 )
 
 // idle 是从未展开过（标签待命位置偏右 12px），collapsed 是收回后（标签停在偏右 8px）
@@ -61,7 +61,7 @@ const cssVars = computed(() => ({
   border: 0;
   border-radius: calc(var(--fx-fab-size) / 2);
   background: var(--fx-accent, #e5482d);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--fx-ink, #16181d) 22%, transparent);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.22);
   font: inherit;
   cursor: pointer;
   transition-property: width;
@@ -129,9 +129,10 @@ const cssVars = computed(() => ({
 }
 .fx-fab__label {
   position: absolute;
+  left: calc(var(--fx-fab-pad) + var(--fx-fab-isz) + 10px);
   right: var(--fx-fab-pad);
   top: 50%;
-  max-width: calc(var(--fx-fab-ew) - var(--fx-fab-pad) * 2 - var(--fx-fab-isz) - 12px);
+  text-align: center;
   color: var(--fx-ink, #16181d);
   font-size: calc(var(--fx-fab-size) * 0.32);
   font-weight: 600;

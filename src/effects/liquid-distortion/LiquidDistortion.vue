@@ -1,171 +1,189 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const props = withDefaults(
   defineProps<{
-    /** 单个波纹的影响半径，单位 px */
+    /** 单个波纹刚生成时的影响半径，单位 px，消散前会扩到 1.5 倍 */
     radius?: number
-    /** 切片被推开的最大距离，单位 px */
+    /** 画面被推开的最大距离，单位 px */
     strength?: number
-    /** 保留的拖尾扰动源数量，越大越黏 */
+    /** 保留的拖尾波纹数量，越大拖尾越长 */
     trail?: number
     /** 单个波纹从生成到消散的毫秒数 */
     duration?: number
   }>(),
-  { radius: 90, strength: 18, trail: 6, duration: 520 },
+  { radius: 70, strength: 22, trail: 16, duration: 900 },
 )
 
+const CELL = 10 // 位移只在 10px 网格上算，像素之间插值：既连续又省
+type Wave = { x: number; y: number; vx: number; vy: number; t0: number }
+
 const root = ref<HTMLDivElement>()
-const reflectEl = ref<HTMLDivElement>()
-const size = ref({ w: 420, h: 240 })
-// 极小尺寸时切片过密会互相重叠出抖动，自动降到 8 片
-const sliceCount = computed(() => (size.value.w < 200 ? 8 : 24))
-const step = computed(() => size.value.w / sliceCount.value)
+const canvas = ref<HTMLCanvasElement>()
+let ctx: CanvasRenderingContext2D | null = null
+let src: ImageData | null = null
+let out: ImageData | null = null
+let waves: Wave[] = []
+let w = 0, h = 0, scale = 1, frame = 0
+let lastX = 0, lastY = 0, reduced = false
+let ro: ResizeObserver | undefined
+let mo: MutationObserver | undefined
+let mq: MediaQueryList | undefined
 
-const sliceEls: HTMLElement[] = []
-const bindSlice = (i: number) => (el: unknown) => { if (el) sliceEls[i] = el as HTMLElement }
-
-type Source = { x: number; y: number; ux: number; uy: number; sp: number; t0: number }
-let sources: Source[] = []
-let frame = 0, reduced = false, inside = false, hasMove = false, hasLast = false
-// 采样按事件存、扰动源按帧生成：一帧内多次 pointermove 只留最后一个
-let mx = 0, my = 0, px = 0, py = 0, sp = 0, ux = 0, uy = 1, angle = 90
-let lastX = 0, lastY = 0, lastMove = 0
-
-function sample(x: number, y: number) {
-  // sp 归一到 0~1：相邻采样走满 60px 计满，越快振幅越大、反光拉得越长
-  if (hasLast) {
-    const dx = x - lastX, dy = y - lastY, dist = Math.hypot(dx, dy)
-    if (dist > 0.5) {
-      ux = dx / dist
-      uy = dy / dist
-      angle = (Math.atan2(uy, ux) * 180) / Math.PI
-    }
-    sp = Math.min(dist / 60, 1)
+// 画一张海报存成原图，之后每帧都从它取样。颜色读计算值，主题切换后重画
+function paint() {
+  const el = root.value, cv = canvas.value
+  if (!el || !cv) return
+  w = el.clientWidth
+  h = el.clientHeight
+  if (!w || !h) return
+  // 像素总数封顶，高分屏大图也不卡
+  scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(600000 / (w * h)))
+  cv.width = Math.round(w * scale)
+  cv.height = Math.round(h * scale)
+  const c = (ctx = cv.getContext('2d', { willReadFrequently: true }))
+  if (!c) return
+  const cs = getComputedStyle(el)
+  const ink = cs.color, surface = cs.backgroundColor, accent = cs.outlineColor
+  const fill = (color: string, alpha: number) => { c.globalAlpha = alpha; c.fillStyle = color }
+  c.setTransform(scale, 0, 0, scale, 0, 0)
+  fill(surface, 1)
+  c.fillRect(0, 0, w, h)
+  // 太阳和它的光晕
+  for (const [r, a] of [[h * 0.42, 0.1], [h * 0.3, 0.16], [h * 0.18, 0.9]] as const) {
+    fill(accent, a)
+    c.beginPath()
+    c.arc(w * 0.5, h * 0.44, r, 0, Math.PI * 2)
+    c.fill()
   }
-  mx = x, my = y, lastX = x, lastY = y, hasMove = true, hasLast = true
-  lastMove = performance.now()
-  loop()
+  // 远近两层山，越近越亮
+  const hill = (base: number, amp: number, k: number, shift: number, alpha: number) => {
+    fill(surface, 1)
+    c.beginPath()
+    c.moveTo(0, h)
+    for (let x = 0; x <= w; x += 4) c.lineTo(x, h * base - Math.sin(x * k + shift) * h * amp - Math.sin(x * k * 2.3 + shift) * h * amp * 0.4)
+    c.lineTo(w, h)
+    c.closePath()
+    c.fill()
+    fill(ink, alpha)
+    c.fill()
+  }
+  hill(0.56, 0.09, 0.014, 1, 0.16)
+  hill(0.66, 0.06, 0.02, 3.2, 0.28)
+  // 水面：横线让波纹一眼看得出
+  fill(surface, 1)
+  c.fillRect(0, h * 0.72, w, h)
+  fill(ink, 0.08)
+  c.fillRect(0, h * 0.72, w, h)
+  for (let y = h * 0.72; y < h; y += 9) {
+    fill(ink, 0.3)
+    c.fillRect(0, y, w, 1)
+    fill(accent, 0.55)
+    c.fillRect(w * 0.5 - h * 0.15, y + 3, h * 0.3, 2)
+  }
+  c.globalAlpha = 1
+  src = c.getImageData(0, 0, cv.width, cv.height)
+  out = c.createImageData(cv.width, cv.height)
 }
-
-const loop = () => { if (!frame) frame = requestAnimationFrame(tick) }
 
 function tick() {
   frame = 0
   const now = performance.now()
-  if (!reduced && hasMove) {
-    sources.push({ x: mx, y: my, ux, uy, sp, t0: now })
-    if (sources.length > props.trail) sources.shift()
-  }
-  hasMove = false
-  sources = sources.filter((s) => now - s.t0 < props.duration)
-
-  const h = size.value.h
-  const st = step.value
-  if (!reduced) {
-    for (let i = 0; i < sliceCount.value; i++) {
-      const el = sliceEls[i]
-      if (!el) continue
-      const cx = i * st + st / 2
-      let tx = 0, ty = 0, bulge = 0
-      for (const s of sources) {
-        const p = (now - s.t0) / props.duration
-        const cr = props.radius * 1.6 * p
-        const d = Math.hypot(cx - s.x, h / 2 - s.y)
-        if (d >= cr) continue
-        const fall = (1 - d / cr) ** 2
-        // 振幅沿生命周期指数衰减；沿速度方向推开、垂直方向 0.35 倍，多个源叠加
-        const a = props.strength * (0.55 + s.sp * 0.45) * fall * Math.exp(-2.4 * p)
-        tx += s.ux * a - s.uy * a * 0.35
-        ty += s.uy * a + s.ux * a * 0.35
-        bulge += fall * (0.55 + s.sp * 0.45)
+  waves = waves.filter((v) => now - v.t0 < props.duration)
+  if (!ctx || !src || !out) return
+  if (!waves.length) return ctx.putImageData(src, 0, 0)
+  const cols = Math.ceil(w / CELL) + 1, rows = Math.ceil(h / CELL) + 1
+  const dx = new Float32Array(cols * rows), dy = new Float32Array(cols * rows), lit = new Float32Array(cols * rows)
+  for (const v of waves) {
+    const p = (now - v.t0) / props.duration
+    const r = props.radius * (0.75 + p * 0.75)
+    const amp = props.strength * (1 - p) ** 2
+    for (let j = 0, n = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++, n++) {
+        const ox = i * CELL - v.x, oy = j * CELL - v.y, d = Math.hypot(ox, oy)
+        if (d > r * 2.2) continue
+        const env = amp * Math.exp(-((d / r) ** 2))
+        // 沿手指方向推开，再叠一圈往外走的涟漪
+        const ring = (Math.sin(d * 0.13 - p * 14) * env * 0.4) / (d + 1)
+        dx[n] += v.vx * env * 0.5 + ox * ring
+        dy[n] += v.vy * env * 0.5 + oy * ring
       }
-      el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scaleY(${(1 + 0.08 * Math.min(1, bulge)).toFixed(3)})`
     }
   }
-
-  const r = reflectEl.value
-  if (r) {
-    const fresh = now - lastMove < 250
-    r.style.transform = `translate(${(px - 70).toFixed(1)}px, ${(py - 35).toFixed(1)}px) rotate(${angle.toFixed(1)}deg) scaleX(${(reduced ? 1 : 1 + sp * 1.4).toFixed(3)})`
-    r.style.opacity = inside ? String(reduced ? (fresh ? 0.08 : 0) : fresh ? 0.16 : 0) : '0'
+  // 多个波纹叠加后仍不超过 strength；坡度当成反光的明暗
+  for (let n = 0; n < dx.length; n++) {
+    const k = Math.hypot(dx[n], dy[n]) / props.strength
+    if (k > 1) { dx[n] /= k; dy[n] /= k }
   }
-
-  if (sources.length || (inside && now - lastMove < 300)) loop()
+  for (let n = cols + 1; n < lit.length - cols - 1; n++) lit[n] = Math.max(-12, Math.min(44, (dx[n - 1] - dx[n + 1] + dy[n - cols] - dy[n + cols]) * 2.6))
+  const W = src.width, H = src.height, a = src.data, b = out.data, cell = CELL * scale
+  for (let y = 0, o = 0; y < H; y++) {
+    const gy = y / cell, j = Math.floor(gy), fy = gy - j
+    for (let x = 0; x < W; x++, o += 4) {
+      const gx = x / cell, i = Math.floor(gx), fx = gx - i, n = j * cols + i
+      const A = (1 - fx) * (1 - fy), B = fx * (1 - fy), C = (1 - fx) * fy, D = fx * fy, m = n + cols
+      const sx = Math.round(x - (dx[n] * A + dx[n + 1] * B + dx[m] * C + dx[m + 1] * D) * scale)
+      const sy = Math.round(y - (dy[n] * A + dy[n + 1] * B + dy[m] * C + dy[m + 1] * D) * scale)
+      const s = ((sy < 0 ? 0 : sy >= H ? H - 1 : sy) * W + (sx < 0 ? 0 : sx >= W ? W - 1 : sx)) * 4
+      const l = lit[n] * A + lit[n + 1] * B + lit[m] * C + lit[m + 1] * D
+      b[o] = a[s] + l
+      b[o + 1] = a[s + 1] + l
+      b[o + 2] = a[s + 2] + l
+      b[o + 3] = 255
+    }
+  }
+  ctx.putImageData(out, 0, 0)
+  frame = requestAnimationFrame(tick)
 }
 
-function enter(x: number, y: number) {
-  inside = true
-  hasLast = false
-  // 回弹靠 CSS 弹簧曲线，重新进来时摘掉，逐帧写 transform 才不被过渡拖慢
-  root.value?.classList.remove('fx-liquid--settle')
-  px = x, py = y, lastMove = performance.now()
-  loop()
+function at(e: PointerEvent) {
+  const r = root.value!.getBoundingClientRect()
+  return [e.clientX - r.left, e.clientY - r.top] as const
 }
 
-function leave() {
-  inside = false, sources = [], hasMove = false, hasLast = false
-  root.value?.classList.add('fx-liquid--settle')
-  for (const el of sliceEls) if (el) el.style.transform = ''
-  if (reflectEl.value) reflectEl.value.style.opacity = '0'
+function onEnter(e: PointerEvent) {
+  ;[lastX, lastY] = at(e)
 }
 
-function local(e: { clientX: number; clientY: number }) {
-  const rect = root.value!.getBoundingClientRect()
-  return { x: e.clientX - rect.left, y: e.clientY - rect.top }
+function onMove(e: PointerEvent) {
+  if (reduced) return
+  const [x, y] = at(e)
+  const mx = x - lastX, my = y - lastY, dist = Math.hypot(mx, my)
+  if (dist < 6) return // 走够 6px 才记一个，慢慢挪也不会堆满
+  const speed = Math.min(dist / 30, 1) * 0.6 + 0.4 // 越快推得越开
+  waves.push({ x, y, vx: (mx / dist) * speed, vy: (my / dist) * speed, t0: performance.now() })
+  if (waves.length > props.trail) waves.shift()
+  lastX = x
+  lastY = y
+  if (!frame) frame = requestAnimationFrame(tick)
 }
 
-// 触屏走 touch*（pointermove 在触屏上会被浏览器合成得不连续）
-const onEnter = (e: PointerEvent) => { if (e.pointerType !== 'touch') { const p = local(e); enter(p.x, p.y) } }
-const onMove = (e: PointerEvent) => { if (e.pointerType !== 'touch') { const p = local(e); sample(p.x, p.y) } }
-const onTouchStart = (e: TouchEvent) => { const p = local(e.touches[0]!); enter(p.x, p.y) }
-const onTouchMove = (e: TouchEvent) => { const p = local(e.touches[0]!); sample(p.x, p.y) }
-
-let ro: ResizeObserver | undefined
+const onMq = (e: MediaQueryListEvent) => { reduced = e.matches }
 
 onMounted(() => {
-  reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const el = root.value!
-  size.value = { w: el.clientWidth, h: el.clientHeight }
+  mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+  reduced = mq.matches
+  mq.addEventListener('change', onMq)
+  paint()
   ro = new ResizeObserver(() => {
-    const w = el.clientWidth, h = el.clientHeight
-    if (w === size.value.w && h === size.value.h) return
-    // 已有扰动源按新尺寸比例迁移，尺寸变了波纹不至于错位
-    for (const s of sources) {
-      s.x *= w / size.value.w
-      s.y *= h / size.value.h
-    }
-    size.value = { w, h }
+    if (root.value && (root.value.clientWidth !== w || root.value.clientHeight !== h)) paint()
   })
-  ro.observe(el)
+  ro.observe(root.value!)
+  mo = new MutationObserver(paint)
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
 })
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(frame)
   ro?.disconnect()
+  mo?.disconnect()
+  mq?.removeEventListener('change', onMq)
 })
 </script>
 
 <template>
-  <div
-    ref="root" class="fx-liquid" role="img" aria-label="玻璃瓶海报"
-    @pointerenter="onEnter" @pointermove="onMove" @pointerleave="leave"
-    @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="leave"
-  >
-    <!-- 切片只改 transform，不动布局尺寸，避免页面抖动；每片多 1px 让相邻重叠 -->
-    <div
-      v-for="i in sliceCount" :key="i" :ref="bindSlice(i - 1)" aria-hidden="true"
-      class="fx-liquid__slice"
-      :style="{ left: `${(i - 1) * step}px`, width: `${step + 1}px` }"
-    >
-      <div class="fx-liquid__art" :style="{ width: `${size.w}px`, left: `${-(i - 1) * step}px` }">
-        <div class="fx-liquid__bottle">
-          <div class="fx-liquid__cap"></div>
-          <div class="fx-liquid__body"><div class="fx-liquid__liquid"></div></div>
-        </div>
-      </div>
-    </div>
-    <div ref="reflectEl" class="fx-liquid__reflect" aria-hidden="true"></div>
+  <div ref="root" class="fx-liquid" role="img" aria-label="日落海面" @pointerenter="onEnter" @pointerdown="onEnter" @pointermove="onMove">
+    <canvas ref="canvas" class="fx-liquid__canvas" aria-hidden="true"></canvas>
   </div>
 </template>
 
@@ -177,77 +195,15 @@ onBeforeUnmount(() => {
   overflow: hidden;
   border: 1px solid var(--fx-line, #d9dce1);
   border-radius: 12px;
+  /* 画布里用不了 var()，这三个属性只用来把变量变成读得到的颜色；轮廓宽 0，不显示 */
+  color: var(--fx-ink, #16181d);
   background: var(--fx-surface, #fff);
+  outline: 0 solid var(--fx-accent, #e5482d);
+  touch-action: pan-y;
 }
-.fx-liquid__slice {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  overflow: hidden;
-  will-change: transform;
-}
-/* 只有离开后才挂弹簧过渡；波纹进行中逐帧写 transform，过渡会把它拖糊 */
-.fx-liquid--settle .fx-liquid__slice {
-  transition: transform 0.42s cubic-bezier(0.22, 1.2, 0.36, 1);
-}
-.fx-liquid__art {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  /* 底部横向线条是静态水纹，提示这块图片可交互 */
-  background:
-    repeating-linear-gradient(180deg, color-mix(in srgb, var(--fx-ink, #16181d) 10%, transparent) 0 1px, transparent 1px 16px) left bottom / 100% 46% no-repeat,
-    linear-gradient(165deg, color-mix(in srgb, var(--fx-accent, #e5482d) 8%, var(--fx-surface, #fff)), var(--fx-surface, #fff) 55%);
-}
-.fx-liquid__bottle {
-  position: absolute;
-  bottom: 6%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 30%;
-  height: 72%;
-}
-.fx-liquid__cap {
-  width: 36%;
-  height: 12px;
-  border-radius: 3px 3px 0 0;
-  background: var(--fx-accent, #e5482d);
-}
-.fx-liquid__body {
-  position: relative;
-  flex: 1;
+.fx-liquid__canvas {
+  display: block;
   width: 100%;
-  border: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 35%, transparent);
-  border-radius: 10px 10px 14px 14px;
-  background: color-mix(in srgb, var(--fx-ink, #16181d) 7%, var(--fx-surface, #fff));
-  overflow: hidden;
-}
-.fx-liquid__liquid {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 44%;
-  border-top: 1px solid color-mix(in srgb, var(--fx-ink, #16181d) 20%, transparent);
-  background: color-mix(in srgb, var(--fx-accent, #e5482d) 24%, var(--fx-surface, #fff));
-}
-.fx-liquid__reflect {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 140px;
-  height: 70px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--fx-ink, #16181d) 45%, var(--fx-surface, #fff)), transparent);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  /* 切片不再位移，只留低强度反光跟随 */
-  .fx-liquid__slice {
-    transition: none;
-  }
+  height: 100%;
 }
 </style>

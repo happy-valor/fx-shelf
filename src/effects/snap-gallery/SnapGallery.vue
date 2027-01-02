@@ -185,8 +185,8 @@ onBeforeUnmount(() => {
 .fx-snap__list :deep(.fx-snap__card--active) {
   z-index: 1;
   transform: scale(var(--fx-snap-scale, 1.12));
-  /* 选中态只用文字色调出的低透明度阴影，不新增颜色 */
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--fx-ink, #16181d) 14%, transparent);
+  /* 深色主题里黑色投影看不出来，再加一圈淡淡的文字色描边标出选中 */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fx-ink, #16181d) 24%, transparent), 0 6px 18px rgb(0 0 0 / 0.18);
 }
 @media (prefers-reduced-motion: reduce) {
   .fx-snap__list :deep(.fx-snap__card) {

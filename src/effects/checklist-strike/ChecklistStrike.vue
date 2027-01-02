@@ -43,7 +43,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
     @click="emit('update:modelValue', !modelValue)"
   >
     <span class="fx-strike__box" aria-hidden="true">
-      <span class="fx-strike__dot" />
+      <span class="fx-strike__tick" />
     </span>
     <span class="fx-strike__text">
       {{ label }}
@@ -87,21 +87,23 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
   flex: none;
   width: 18px;
   height: 18px;
-  border: 2px solid var(--fx-line, #d9dce1);
+  border: 2px solid color-mix(in srgb, var(--fx-ink, #16181d) 45%, var(--fx-surface, #fff));
   border-radius: 5px;
   transition-property: border-color;
   transition-duration: var(--fx-strike-dur, 360ms);
   transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.fx-strike__dot {
+.fx-strike__tick {
   position: absolute;
-  inset: 50% auto auto 50%;
-  width: 8px;
+  /* 两条边转 45 度就是对勾 */
+  left: 4px;
+  top: 0;
+  box-sizing: content-box;
+  width: 4px;
   height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  background: var(--fx-accent, #e5482d);
-  transform: scale(0);
+  border: solid var(--fx-accent, #e5482d);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
   transition-property: transform;
   transition-duration: var(--fx-strike-dur, 360ms);
   transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -135,8 +137,8 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 .fx-strike--done .fx-strike__box {
   border-color: var(--fx-accent, #e5482d);
 }
-.fx-strike--done .fx-strike__dot {
-  transform: scale(1);
+.fx-strike--done .fx-strike__tick {
+  transform: rotate(45deg) scale(1);
 }
 .fx-strike--done .fx-strike__text {
   opacity: var(--fx-strike-fo, 0.45);
@@ -147,7 +149,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 }
 @media (prefers-reduced-motion: reduce) {
   .fx-strike__box,
-  .fx-strike__dot,
+  .fx-strike__tick,
   .fx-strike__text,
   .fx-strike__line {
     transition: none;

@@ -131,6 +131,7 @@ function onDown(e: PointerEvent) {
   if (dragging) return
   pid = e.pointerId
   const el = fab.value!
+  measure() // 页面可能滚动过，画布的位置每次按下时重新量，否则按钮会跳开
   el.setPointerCapture(e.pointerId)
   const m = el.style.transform === 'none' ? null : new DOMMatrixReadOnly(getComputedStyle(el).transform)
   // 吸附动画中途被抓住时从画面上的当前位置继续，不跳回起点
@@ -234,12 +235,12 @@ onBeforeUnmount(() => {
   border-radius: 50%; background: transparent; cursor: grab;
   /* 手机上按住拖动不被浏览器手势抢走 */
   touch-action: none;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--fx-ink, #16181d) 18%, transparent);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
   transition-property: transform, box-shadow;
   transition-duration: 0ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.fx-dock__fab.is-dragging { cursor: grabbing; --fx-dock-scale: 1.06; box-shadow: 0 12px 28px color-mix(in srgb, var(--fx-ink, #16181d) 32%, transparent); }
+.fx-dock__fab.is-dragging { cursor: grabbing; --fx-dock-scale: 1.06; box-shadow: 0 12px 28px rgb(0 0 0 / 0.32); }
 .fx-dock__face {
   display: grid; place-items: center; width: var(--fx-d, 56px); height: var(--fx-d, 56px);
   border-radius: 50%; background: var(--fx-accent, #e5482d); color: var(--fx-ink, #16181d);

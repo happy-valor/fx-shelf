@@ -17,6 +17,14 @@ import StickyNavShrink from './StickyNavShrink.vue'
       <p class="demo__line">安装依赖后在页面里引入组件</p>
       <p class="demo__line">按 props 调整尺寸与节奏</p>
       <p class="demo__line">深色主题自动跟随四个颜色变量</p>
+      <p class="demo__heading">常用写法</p>
+      <p class="demo__line">导航放在能滚动的容器最上面</p>
+      <p class="demo__line">链接多的时候在导航里横向滑</p>
+      <p class="demo__line">向上滚回顶部会恢复原来的高度</p>
+      <p class="demo__heading">更新记录</p>
+      <p class="demo__line">收窄时品牌字号跟着变小</p>
+      <p class="demo__line">减弱动态时直接切换，不再过渡</p>
+      <p class="demo__line">手机上点击区域不小于 44 像素</p>
     </div>
   </div>
 </template>
@@ -44,11 +52,9 @@ import StickyNavShrink from './StickyNavShrink.vue'
 }
 .demo__body {
   padding: 16px;
-  /* 撑出可滚动高度，让滚轮真的能滚过阈值 */
-  min-height: 420px;
 }
 .demo__heading {
-  margin: 0 0 8px;
+  margin: 18px 0 8px;
   font-size: 14px;
   font-weight: 600;
   color: var(--fx-ink, #16181d);
